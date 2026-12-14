@@ -1,16 +1,29 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+	<main
+		class="mx-auto flex min-h-screen max-w-2xl flex-col justify-center px-6 py-16"
+	>
+		<p
+			class="mb-4 text-sm font-semibold tracking-wide text-teal-800 uppercase"
+		>
+			Website coming soon!
+		</p>
+		<h1 class="mb-6 text-4xl leading-tight font-semibold text-balance sm:text-5xl">
+			Kind Psychology official opening January 2028!
+		</h1>
+		<p class="text-lg leading-relaxed text-stone-700">
+			Visit the clinic in person at
+			<a
+				href="https://www.google.com/maps/search/?api=1&query=347+Jane+Street+Suite+6+Toronto"
+				class="font-medium text-teal-900 underline decoration-teal-700/40 underline-offset-2 hover:decoration-teal-800"
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				347 Jane Street, Suite No. 6 in Toronto
+			</a>.
+		</p>
+	</main>
+</BaseLayout>
