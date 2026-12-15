@@ -1,0 +1,219 @@
+---
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
+const maxEnquiry = 500;
+
+const hearAboutOptions = [
+	{ value: "google", label: "Google search" },
+	{
+		value: "ai_assistant",
+		label: "AI assistant (e.g. ChatGPT, Perplexity, Gemini)",
+	},
+	{ value: "word_of_mouth", label: "Word of mouth" },
+	{ value: "social_media", label: "Social media" },
+	{
+		value: "professional_referral",
+		label: "Healthcare or professional referral",
+	},
+	{ value: "insurance_benefits", label: "Insurance or benefits program" },
+	{ value: "print", label: "Flyer, poster, or print" },
+	{ value: "event", label: "Community event or talk" },
+	{ value: "other", label: "Other" },
+];
+
+const inputClass =
+	"w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-stone-900 shadow-sm outline-none ring-teal-700/30 focus:border-teal-700 focus:ring-2";
+const labelClass = "mb-1.5 block text-sm font-medium text-stone-800";
+---
+
+<section
+	id="contact"
+	class="mt-16 border-t border-stone-200 pt-12"
+	aria-labelledby="contact-heading"
+>
+	<h2
+		id="contact-heading"
+		class="mb-2 text-2xl font-normal text-stone-800 sm:text-3xl"
+	>
+		Contact the Clinic
+	</h2>
+	<p class="mb-8 text-stone-600">
+		All fields are required. We will respond as soon as we can.
+	</p>
+
+	{
+		!siteKey ? (
+			<p class="text-stone-600" role="status">
+				The contact form is temporarily unavailable.
+			</p>
+		) : (
+			<>
+				<form id="contact-form" class="space-y-5" novalidate>
+					<div>
+						<label for="contact-name" class={labelClass}>
+							Name <span class="text-teal-800">*</span>
+						</label>
+						<input
+							id="contact-name"
+							name="name"
+							type="text"
+							required
+							autocomplete="name"
+							class={inputClass}
+						/>
+					</div>
+					<div>
+						<label for="contact-email" class={labelClass}>
+							Email <span class="text-teal-800">*</span>
+						</label>
+						<input
+							id="contact-email"
+							name="email"
+							type="email"
+							required
+							autocomplete="email"
+							class={inputClass}
+						/>
+					</div>
+					<div>
+						<label for="contact-phone" class={labelClass}>
+							Phone <span class="text-teal-800">*</span>
+						</label>
+						<input
+							id="contact-phone"
+							name="phone"
+							type="tel"
+							required
+							autocomplete="tel"
+							class={inputClass}
+						/>
+					</div>
+					<div>
+						<label for="contact-enquiry" class={labelClass}>
+							What&apos;s your enquiry?{" "}
+							<span class="text-teal-800">*</span>
+						</label>
+						<textarea
+							id="contact-enquiry"
+							name="enquiry"
+							required
+							maxlength={maxEnquiry}
+							rows="4"
+							class={`${inputClass} resize-y`}
+							placeholder="Brief summary of your enquiry"
+						></textarea>
+						<p class="mt-1 text-xs text-stone-500">
+							Up to {maxEnquiry} characters.
+						</p>
+					</div>
+					<div>
+						<label for="contact-hear-about" class={labelClass}>
+							How did you find out about us?{" "}
+							<span class="text-teal-800">*</span>
+						</label>
+						<select
+							id="contact-hear-about"
+							name="hear_about"
+							required
+							class={inputClass}
+						>
+							<option value="" disabled selected hidden>
+								Select one
+							</option>
+							{hearAboutOptions.map((opt) => (
+								<option value={opt.value}>{opt.label}</option>
+							))}
+						</select>
+					</div>
+					<div id="contact-turnstile" data-sitekey={siteKey}></div>
+					<p
+						id="contact-status"
+						class="hidden text-sm"
+						role="status"
+						aria-live="polite"
+					></p>
+					<button
+						type="submit"
+						class="rounded-lg bg-teal-800 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-900 disabled:cursor-not-allowed disabled:opacity-60"
+					>
+						Send message
+					</button>
+				</form>
+				<script
+					is:inline
+					src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+					defer></script>
+				<script is:inline define:vars={{ siteKey }}>
+					(function () {
+						const form = document.getElementById("contact-form");
+						const container = document.getElementById("contact-turnstile");
+						const statusEl = document.getElementById("contact-status");
+						const submitBtn = form?.querySelector('button[type="submit"]');
+						if (!form || !container || !statusEl || !submitBtn) return;
+
+						let widgetId;
+
+						function showStatus(message, isError) {
+							statusEl.textContent = message;
+							statusEl.classList.remove(
+								"hidden",
+								"text-red-700",
+								"text-teal-800",
+							);
+							statusEl.classList.add(isError ? "text-red-700" : "text-teal-800");
+						}
+
+						function renderWidget() {
+							if (!window.turnstile || widgetId !== undefined) return;
+							widgetId = window.turnstile.render(container, {
+								sitekey: siteKey,
+								action: "contact",
+							});
+						}
+
+						if (window.turnstile) renderWidget();
+						else {
+							const s = document.querySelector(
+								'script[src*="turnstile/v0/api.js"]',
+							);
+							s?.addEventListener("load", renderWidget, { once: true });
+						}
+
+						form.addEventListener("submit", async (event) => {
+							event.preventDefault();
+							if (!form.checkValidity()) {
+								form.reportValidity();
+								return;
+							}
+							submitBtn.disabled = true;
+							statusEl.classList.add("hidden");
+
+							try {
+								const res = await fetch("/api/contact", {
+									method: "POST",
+									body: new FormData(form),
+								});
+								const data = await res.json().catch(() => ({}));
+								if (!res.ok) {
+									showStatus(
+										data.error || "Something went wrong. Please try again.",
+										true,
+									);
+									return;
+								}
+								form.reset();
+								showStatus("Thanks — your message was sent.", false);
+							} catch {
+								showStatus("Network error. Please try again.", true);
+							} finally {
+								submitBtn.disabled = false;
+								if (widgetId !== undefined && window.turnstile) {
+									window.turnstile.reset(widgetId);
+								}
+							}
+						});
+					})();
+				</script>
+			</>
+		)
+	}
+</section>
