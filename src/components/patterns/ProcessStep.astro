@@ -52,13 +52,11 @@ const {
 				<h3 class="path-step__title type-h3">{title}</h3>
 				<p class="path-step__duration">{duration}</p>
 				{summary && <p class="path-step__summary">{summary}</p>}
-				{showExperience && experience ? (
+				{showExperience && experience && (
 					<details class="path-details path-step__details">
 						<summary>What my child will experience</summary>
 						<p>{experience}</p>
 					</details>
-				) : (
-					<div class="path-step__spacer" aria-hidden="true" />
 				)}
 			</article>
 		</li>
@@ -139,10 +137,9 @@ const {
 
 	.path-step__card--desktop {
 		display: flex;
-		min-height: 100%;
 		flex-direction: column;
 		margin-top: 0;
-		padding: 1rem 0.875rem 0.875rem;
+		padding: 0.875rem 0.75rem 0.75rem;
 	}
 
 	.path-step__title {
@@ -178,7 +175,7 @@ const {
 	}
 
 	.path-step__details {
-		margin-top: 0.75rem;
+		margin-top: 0.625rem;
 		border-radius: 0.5rem;
 		border: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
 		background: color-mix(in srgb, var(--color-secondary) 65%, var(--color-card));
@@ -200,8 +197,4 @@ const {
 		color: var(--color-muted-foreground);
 	}
 
-	.path-step__spacer {
-		flex: 1;
-		min-height: 0.5rem;
-	}
 </style>

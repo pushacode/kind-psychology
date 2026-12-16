@@ -17,7 +17,8 @@ interface Props {
 const { variant = "full", steps } = Astro.props;
 
 const showExperience = (i: number) => variant === "full" || i < 3;
-const showSummary = (variant === "full") as boolean;
+/** Short homepage variant still shows summaries so step cards stay even in height. */
+const showSummary = true;
 ---
 
 <div class="path-timeline">
@@ -64,18 +65,22 @@ const showSummary = (variant === "full") as boolean;
 	}
 
 	.path-timeline__desktop {
+		--path-gap: 0.75rem;
 		display: grid;
 		position: relative;
 		grid-template-columns: repeat(6, minmax(0, 1fr));
-		gap: 0.75rem;
+		gap: var(--path-gap);
+		align-items: start;
 		padding-top: 0.25rem;
+		padding-bottom: 0;
 	}
 
+	/* Connect centre of step 1 to centre of step 6 (accounts for column gap). */
 	.path-timeline__rail {
 		position: absolute;
 		top: 1.375rem;
-		left: calc(100% / 12);
-		right: calc(100% / 12);
+		left: calc((100% - 5 * var(--path-gap)) / 12);
+		width: calc((100% - 5 * var(--path-gap)) * 10 / 12 + 5 * var(--path-gap));
 		height: 1px;
 		background: color-mix(in srgb, var(--color-primary) 28%, transparent);
 		pointer-events: none;
