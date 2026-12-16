@@ -102,18 +102,18 @@ Same HTML as Google. **Default recommendation:** production `robots.txt` does **
 
 ### Phase 1 — Crawl + form (staging branch, build as for prod)
 
-- [ ] `PUBLIC_INDEXABLE` wired in `SiteLayout` (false on Preview, true tested via production env before launch).
-- [ ] Contact: HTML POST + Turnstile-only script; extend `functions/api/contact.ts` for browser forms + redirect.
-- [ ] Remove `fetch` from `ContactPageForm`; remove any other site scripts from full-site pages.
-- [ ] `<details>` mobile nav in `SiteHeader`.
-- [ ] Production-shaped `robots.txt` + `sitemap` in repo (generated only when `PUBLIC_INDEXABLE=true` or always in `public/` with thank-you excluded).
+- [x] `PUBLIC_INDEXABLE` wired in `SiteLayout` (false on Preview, true tested via production env before launch).
+- [x] Contact: HTML POST + Turnstile-only script; extend `functions/api/contact.ts` for browser forms + redirect.
+- [x] Remove `fetch` from `ContactPageForm`; remove any other site scripts from full-site pages.
+- [x] `<details>` mobile nav in `SiteHeader`.
+- [x] Production-shaped `robots.txt` + `sitemap` in repo (generated only when `PUBLIC_INDEXABLE=true`).
 
 ### Phase 2 — Structure + SEO content shell
 
-- [ ] `ui/` / `patterns/` refactor (timeline, route cards, prose).
-- [ ] JSON-LD: `LocalBusiness` on home/contact; `FAQPage` when FAQ copy is real.
-- [ ] Canonical URLs + OG tags per page.
-- [ ] Transparent logo asset.
+- [x] `ui/` / `patterns/` refactor (timeline, route cards, prose, `FaqList`).
+- [x] JSON-LD: `MedicalBusiness` on home/contact; `WebSite` on home. **FAQPage** deferred until FAQ copy is real (not placeholders).
+- [x] Canonical (apex) + Open Graph / Twitter tags on all `SiteLayout` pages.
+- [ ] Transparent logo asset (client); update `og:image` / `SiteLogo` when ready.
 
 ### Phase 3 — Launch (`staging` → `main`)
 

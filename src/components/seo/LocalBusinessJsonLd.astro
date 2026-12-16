@@ -1,0 +1,35 @@
+---
+import { CLINIC_ADDRESS, PRACTICE_NAME, PROVIDER_NAME, SITE_ORIGIN } from "../../data/site";
+import JsonLd from "./JsonLd.astro";
+
+/** Static LocalBusiness + Physician-ish profile for launch SEO. */
+const data = {
+	"@context": "https://schema.org",
+	"@type": "MedicalBusiness",
+	"@id": `${SITE_ORIGIN}/#organization`,
+	name: PRACTICE_NAME,
+	url: SITE_ORIGIN,
+	description:
+		"Child autism assessments and psychotherapy in Toronto. Kind Psychology.",
+	image: `${SITE_ORIGIN}/brand/logo.svg`,
+	address: {
+		"@type": "PostalAddress",
+		streetAddress: CLINIC_ADDRESS.street,
+		addressLocality: CLINIC_ADDRESS.locality,
+		addressRegion: CLINIC_ADDRESS.region,
+		addressCountry: CLINIC_ADDRESS.country,
+	},
+	medicalSpecialty: "Psychology",
+	employee: {
+		"@type": "Person",
+		name: PROVIDER_NAME,
+		jobTitle: "Licensed Clinical and School Psychologist",
+	},
+	areaServed: {
+		"@type": "City",
+		name: "Toronto",
+	},
+};
+---
+
+<JsonLd data={data} />

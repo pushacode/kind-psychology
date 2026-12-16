@@ -1,5 +1,6 @@
 ---
 import { MapPin } from "lucide-astro";
+import LocalBusinessJsonLd from "../../components/seo/LocalBusinessJsonLd.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import ContactPageForm from "../../components/site/ContactPageForm.astro";
 import PageIntro from "../../components/site/PageIntro.astro";
@@ -12,6 +13,7 @@ import Section from "../../components/ui/Section.astro";
 	title="Contact Kind Psychology"
 	description="Contact Kind Psychology in Toronto about autism assessment or psychotherapy."
 >
+	<LocalBusinessJsonLd slot="head" />
 	<PageIntro
 		h1="Contact Kind Psychology"
 		lead="[Placeholder: when she will reply and how to reach the clinic.]"

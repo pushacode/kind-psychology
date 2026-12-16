@@ -1,0 +1,38 @@
+---
+import Container from "../ui/Container.astro";
+import Section from "../ui/Section.astro";
+
+interface FaqItem {
+	question: string;
+	answer: string;
+}
+
+interface Props {
+	heading: string;
+	items: FaqItem[];
+	id?: string;
+	tone?: "background" | "card" | "secondary";
+}
+
+const { heading, items, id = "faq", tone = "background" } = Astro.props;
+---
+
+<Section tone={tone} aria-labelledby={id}>
+	<Container width="prose">
+		<h2 id={id} class="type-h2 mb-8">
+			{heading}
+		</h2>
+		<div class="space-y-3">
+			{
+				items.map((item, i) => (
+					<details class="path-details rounded-[var(--radius-card)] border border-input/40 bg-card px-4 py-3">
+						<summary class="cursor-pointer text-base font-semibold text-foreground">
+							{item.question}
+						</summary>
+						<p class="mt-2 text-muted-foreground leading-relaxed">{item.answer}</p>
+					</details>
+				))
+			}
+		</div>
+	</Container>
+</Section>

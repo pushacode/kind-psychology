@@ -1,0 +1,15 @@
+---
+import { PRACTICE_NAME, SITE_ORIGIN } from "../../data/site";
+import JsonLd from "./JsonLd.astro";
+
+const data = {
+	"@context": "https://schema.org",
+	"@type": "WebSite",
+	"@id": `${SITE_ORIGIN}/#website`,
+	url: SITE_ORIGIN,
+	name: PRACTICE_NAME,
+	inLanguage: "en-CA",
+};
+---
+
+<JsonLd data={data} />

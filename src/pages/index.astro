@@ -1,4 +1,6 @@
 ---
+import LocalBusinessJsonLd from "../components/seo/LocalBusinessJsonLd.astro";
+import WebSiteJsonLd from "../components/seo/WebSiteJsonLd.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import AssessmentPath from "../components/site/AssessmentPath.astro";
 import HeroHome from "../components/site/HeroHome.astro";
@@ -14,6 +16,8 @@ import Section from "../components/ui/Section.astro";
 	title="Kind Psychology"
 	description="Child autism assessments and psychotherapy in Toronto."
 >
+	<WebSiteJsonLd slot="head" />
+	<LocalBusinessJsonLd slot="head" />
 	<HeroHome h1="Child autism assessments and psychotherapy in Toronto" />
 
 	<TwoRoutes />

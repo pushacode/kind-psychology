@@ -1,4 +1,5 @@
 ---
+import FaqList from "../../components/patterns/FaqList.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import AssessmentPath from "../../components/site/AssessmentPath.astro";
 import PageIntro from "../../components/site/PageIntro.astro";
@@ -6,6 +7,7 @@ import PlaceholderSection from "../../components/site/PlaceholderSection.astro";
 import Button from "../../components/ui/Button.astro";
 import Container from "../../components/ui/Container.astro";
 import Section from "../../components/ui/Section.astro";
+import { assessmentFaqPlaceholders } from "../../data/faq-placeholders";
 ---
 
 <SiteLayout
@@ -35,32 +37,37 @@ import Section from "../../components/ui/Section.astro";
 
 	<PlaceholderSection
 		id="child-experience"
+		tone="card"
 		heading="What your child will experience"
 		placeholder="[Placeholder: room, activities, breaks, sensory supports.]"
 	/>
 
 	<PlaceholderSection
 		id="diagnosing"
+		tone="background"
 		heading="Who diagnoses"
 		placeholder="[diagnosing clinician and college]"
 	/>
 
 	<PlaceholderSection
 		id="report"
+		tone="secondary"
 		heading="What's in the report"
 		placeholder="[Placeholder: report contents and uses.]"
 	/>
 
 	<PlaceholderSection
 		id="fees-timeline"
+		tone="card"
 		heading="Fee and timeline"
 		placeholder="[Placeholder: fee and timeline — see /fees/.]"
 	/>
 
-	<PlaceholderSection
+	<FaqList
 		id="faq"
 		heading="Questions parents ask"
-		placeholder="[Placeholder: FAQ items for this page — plain list, no accordion spam.]"
+		tone="background"
+		items={[...assessmentFaqPlaceholders]}
 	/>
 
 	<Section tone="card">
