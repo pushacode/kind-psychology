@@ -160,6 +160,10 @@
 		display: none;
 	}
 
+	.site-brand .path-details[open] summary::after {
+		content: "";
+	}
+
 	.site-brand .path-details summary::after {
 		content: " (show more)";
 		font-weight: 400;

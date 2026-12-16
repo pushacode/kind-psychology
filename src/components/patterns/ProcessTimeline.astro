@@ -17,63 +17,67 @@ interface Props {
 const { variant = "full", steps } = Astro.props;
 
 const showExperience = (i: number) => variant === "full" || i < 3;
+const showSummary = (variant === "full") as boolean;
 ---
 
-<Container>
-	<div class="relative lg:mx-auto lg:max-w-[1080px]">
-		<ol
-			class="path-steps-vertical mx-auto max-w-[42.5rem] lg:hidden"
-			aria-label="Assessment steps"
-		>
-			{
-				steps.map((step, i) => (
-					<ProcessStep
-						index={i + 1}
-						title={step.title}
-						duration={step.duration}
-						summary={variant === "full" ? step.summary : undefined}
-						experience={step.experience}
-						showExperience={showExperience(i)}
-						layout="vertical"
-						isLast={i === steps.length - 1}
-					/>
-				))
-			}
-		</ol>
-
-		<div class="hidden lg:block" aria-label="Assessment steps">
-			<div class="relative px-2">
-				<div
-					class="pointer-events-none absolute top-[1.375rem] right-[8%] left-[8%] h-px bg-primary/30"
-					aria-hidden="true"
+<div class="path-timeline">
+	<ol class="path-timeline__mobile lg:hidden" aria-label="Assessment steps">
+		{
+			steps.map((step, i) => (
+				<ProcessStep
+					index={i + 1}
+					title={step.title}
+					duration={step.duration}
+					summary={showSummary ? step.summary : undefined}
+					experience={step.experience}
+					showExperience={showExperience(i)}
+					layout="mobile"
+					isLast={i === steps.length - 1}
 				/>
-				<ul class="relative grid grid-cols-6 gap-2">
-					{
-						steps.map((_, i) => (
-							<li class="flex justify-center">
-								<span class="flex h-11 w-11 items-center justify-center rounded-full border border-primary/50 bg-background text-sm font-semibold text-primary">
-									{i + 1}
-								</span>
-							</li>
-						))
-					}
-				</ul>
-			</div>
-			<ul class="mt-8 grid grid-cols-6 gap-3 px-2">
-				{
-					steps.map((step, i) => (
-						<ProcessStep
-							index={i + 1}
-							title={step.title}
-							duration={step.duration}
-							summary={variant === "full" ? step.summary : undefined}
-							experience={step.experience}
-							showExperience={showExperience(i)}
-							layout="horizontal"
-						/>
-					))
-				}
-			</ul>
-		</div>
+			))
+		}
+	</ol>
+
+	<div class="path-timeline__desktop-wrap hidden lg:block">
+		<div class="path-timeline__rail" aria-hidden="true" />
+		<ol class="path-timeline__desktop" aria-label="Assessment steps">
+		{
+			steps.map((step, i) => (
+				<ProcessStep
+					index={i + 1}
+					title={step.title}
+					duration={step.duration}
+					summary={showSummary ? step.summary : undefined}
+					experience={step.experience}
+					showExperience={showExperience(i)}
+					layout="desktop"
+				/>
+			))
+		}
+		</ol>
 	</div>
-</Container>
+</div>
+
+<style>
+	.path-timeline__desktop-wrap {
+		position: relative;
+	}
+
+	.path-timeline__desktop {
+		display: grid;
+		position: relative;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		gap: 0.75rem;
+		padding-top: 0.25rem;
+	}
+
+	.path-timeline__rail {
+		position: absolute;
+		top: 1.375rem;
+		left: calc(100% / 12);
+		right: calc(100% / 12);
+		height: 1px;
+		background: color-mix(in srgb, var(--color-primary) 28%, transparent);
+		pointer-events: none;
+	}
+</style>

@@ -19,29 +19,119 @@ const { variant = "full" } = Astro.props;
 	id="assessment-path"
 	aria-labelledby="assessment-path-heading"
 >
-	<Container width="prose" class="mb-10 lg:mb-14">
-		<h2 id="assessment-path-heading" class="type-h2">
-			How an assessment works
-		</h2>
-		{
-			variant === "short" && (
-				<p class="mt-4">
-					<Button href="/autism-assessment/" variant="link">
-						See the full assessment path
-					</Button>
+	<Container>
+		<div class="assessment-path-panel">
+			<div class="assessment-path-panel__head">
+				<p class="assessment-path-panel__eyebrow">The assessment path</p>
+				<h2 id="assessment-path-heading" class="type-h2">
+					How an assessment works
+				</h2>
+				{
+					variant === "short" && (
+						<p class="mt-4">
+							<Button href="/autism-assessment/" variant="link">
+								See the full assessment path
+							</Button>
+						</p>
+					)
+				}
+			</div>
+
+			<ProcessTimeline variant={variant} steps={[...assessmentSteps]} />
+
+			<div class="assessment-path-panel__foot">
+				<p class="text-muted-foreground">{assessmentPathFooter}</p>
+				<p class="mt-2 text-sm text-muted-foreground">
+					<a href="/fees/" class="font-medium text-primary underline underline-offset-4">
+						Fees and what is included
+					</a>
 				</p>
-			)
-		}
-	</Container>
-
-	<ProcessTimeline variant={variant} steps={[...assessmentSteps]} />
-
-	<Container width="prose" class="mt-14 border-t border-input/30 pt-8 text-center lg:mt-16">
-		<p class="text-muted-foreground">{assessmentPathFooter}</p>
-		<p class="mt-2 text-sm text-muted-foreground">
-			<a href="/fees/" class="font-medium text-primary underline underline-offset-4">
-				Fees and what is included
-			</a>
-		</p>
+			</div>
+		</div>
 	</Container>
 </Section>
+
+<style>
+	.assessment-path-panel {
+		position: relative;
+		overflow: hidden;
+		border-radius: 1.25rem;
+		border: 1px solid color-mix(in srgb, var(--color-primary) 14%, transparent);
+		background-color: var(--color-card);
+		padding: 2rem 1.25rem 2.25rem;
+		box-shadow:
+			0 1px 0 color-mix(in srgb, white 80%, transparent) inset,
+			0 24px 56px -32px color-mix(in srgb, var(--color-primary) 38%, transparent);
+	}
+
+	@media (min-width: 640px) {
+		.assessment-path-panel {
+			padding: 2.75rem 2rem 2.5rem;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.assessment-path-panel {
+			padding: 3rem 2.25rem 2.75rem;
+		}
+	}
+
+	.assessment-path-panel::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background-image: radial-gradient(
+			circle,
+			color-mix(in srgb, var(--color-primary) 7%, transparent) 1px,
+			transparent 1px
+		);
+		background-size: 14px 14px;
+		mask-image: linear-gradient(to bottom, black 0%, transparent 55%);
+		pointer-events: none;
+	}
+
+	.assessment-path-panel__head,
+	.assessment-path-panel__foot {
+		position: relative;
+		z-index: 1;
+	}
+
+	.assessment-path-panel__head {
+		max-width: 42.5rem;
+		margin-bottom: 2rem;
+	}
+
+	@media (min-width: 1024px) {
+		.assessment-path-panel__head {
+			margin-bottom: 2.5rem;
+		}
+	}
+
+	.assessment-path-panel__eyebrow {
+		margin-bottom: 0.5rem;
+		font-family: var(--font-sans);
+		font-size: 0.6875rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-primary);
+	}
+
+	.assessment-path-panel__foot {
+		margin-top: 2.5rem;
+		padding-top: 1.75rem;
+		border-top: 1px solid color-mix(in srgb, var(--color-input) 30%, transparent);
+		text-align: center;
+	}
+
+	@media (min-width: 1024px) {
+		.assessment-path-panel__foot {
+			margin-top: 3rem;
+		}
+	}
+
+	.assessment-path-panel :global(.path-timeline) {
+		position: relative;
+		z-index: 1;
+	}
+</style>
