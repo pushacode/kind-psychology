@@ -90,30 +90,6 @@
 		}
 	}
 
-	.site-brand .type-editorial {
-		font-family: var(--font-heading);
-		font-size: 1.875rem;
-		line-height: 1.12;
-		letter-spacing: 0.01em;
-		text-wrap: balance;
-	}
-
-	@media (min-width: 640px) {
-		.site-brand .type-editorial {
-			font-size: 2.5rem;
-		}
-	}
-
-	.site-brand .type-editorial__strong {
-		color: var(--color-foreground);
-		font-weight: 500;
-	}
-
-	.site-brand .type-editorial__muted {
-		color: var(--color-muted-foreground);
-		font-weight: 400;
-	}
-
 	.site-brand .type-lead {
 		font-size: 1.1875rem;
 		line-height: 1.55;

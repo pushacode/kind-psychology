@@ -1,6 +1,5 @@
 ---
 import RouteCard from "../patterns/RouteCard.astro";
-import EditorialHeading from "../ui/EditorialHeading.astro";
 import Container from "../ui/Container.astro";
 import Section from "../ui/Section.astro";
 import { routeAssessment, routeTherapy } from "../../data/staging-copy";
@@ -8,10 +7,9 @@ import { routeAssessment, routeTherapy } from "../../data/staging-copy";
 
 <Section tone="background" class="border-t border-primary/8" aria-labelledby="two-routes-heading">
 	<Container>
-		<p class="home-section-eyebrow">Start here</p>
-		<div class="mb-10 max-w-[42.5rem]">
-			<EditorialHeading id="two-routes-heading" strong="Two routes," muted=" one clinic." />
-		</div>
+		<h2 id="two-routes-heading" class="type-h2 mb-10 max-w-[42.5rem]">
+			Two routes
+		</h2>
 		<div class="grid gap-6 lg:grid-cols-2 lg:gap-10">
 			<RouteCard
 				href="/autism-assessment/"

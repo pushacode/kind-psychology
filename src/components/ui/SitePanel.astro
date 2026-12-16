@@ -1,12 +1,13 @@
 ---
 interface Props {
+	variant?: "elevated" | "muted";
 	class?: string;
 }
 
-const { class: className = "" } = Astro.props;
+const { variant = "elevated", class: className = "" } = Astro.props;
 ---
 
-<div class:list={["site-panel", className]}>
+<div class:list={["site-panel", `site-panel--${variant}`, className]}>
 	<slot />
 </div>
 
@@ -15,13 +16,21 @@ const { class: className = "" } = Astro.props;
 		position: relative;
 		border-radius: 1.25rem;
 		border: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
+	}
+
+	.site-panel--elevated {
 		background-color: var(--color-card);
 		box-shadow:
 			0 1px 0 color-mix(in srgb, white 78%, transparent) inset,
 			0 22px 48px -30px color-mix(in srgb, var(--color-primary) 34%, transparent);
 	}
 
-	.site-panel::before {
+	.site-panel--muted {
+		background-color: color-mix(in srgb, var(--color-secondary) 55%, var(--color-card));
+		box-shadow: 0 12px 40px -28px color-mix(in srgb, var(--color-primary) 22%, transparent);
+	}
+
+	.site-panel--elevated::before {
 		content: "";
 		position: absolute;
 		inset: 0;

@@ -55,7 +55,11 @@ import { assessmentIntro, assessmentSections, CTA_BOOK } from "../../data/stagin
 		placeholder={assessmentSections.feesTimeline}
 	/>
 
-	<FaqList id="faq" items={[...assessmentFaqPlaceholders]} />
+	<FaqList
+		id="faq"
+		heading="Questions parents ask"
+		items={[...assessmentFaqPlaceholders]}
+	/>
 
 	<Section class="border-t border-primary/8">
 		<Container width="prose" class="text-center md:text-left">

@@ -1,9 +1,10 @@
 ---
-import { ArrowRight, Receipt } from "lucide-astro";
-import FeatureStack from "../patterns/FeatureStack.astro";
-import SplitSection from "../patterns/SplitSection.astro";
+import type { AstroComponentFactory } from "astro/runtime/server/index.js";
+import { ArrowRight, FileText, HeartHandshake, Receipt, ShieldCheck, Sparkles, Users } from "lucide-astro";
 import Button from "../ui/Button.astro";
-import EditorialHeading from "../ui/EditorialHeading.astro";
+import Container from "../ui/Container.astro";
+import Section from "../ui/Section.astro";
+import SitePanel from "../ui/SitePanel.astro";
 
 interface Highlight {
 	label: string;
@@ -13,8 +14,7 @@ interface Highlight {
 interface Props {
 	id: string;
 	eyebrow: string;
-	headingStrong: string;
-	headingMuted: string;
+	title: string;
 	body: string;
 	href: string;
 	linkLabel: string;
@@ -22,105 +22,174 @@ interface Props {
 	variant: "therapy" | "fees";
 }
 
-const { id, eyebrow, headingStrong, headingMuted, body, href, linkLabel, highlights, variant } =
-	Astro.props;
+const { id, eyebrow, title, body, href, linkLabel, highlights, variant } = Astro.props;
+
+const iconSet: Record<typeof variant, AstroComponentFactory[]> = {
+	therapy: [Sparkles, Users, HeartHandshake],
+	fees: [Receipt, FileText, ShieldCheck],
+};
+
+const icons = iconSet[variant];
 ---
 
-<SplitSection labelledBy={id}>
-	<div slot="intro">
-		<p class="home-section-eyebrow">{eyebrow}</p>
-		<EditorialHeading id={id} strong={headingStrong} muted={headingMuted} />
-		<p class="mt-4 text-sm leading-relaxed text-muted-foreground">{body}</p>
-		<div class="mt-6">
-			<Button href={href} variant="link" class="!inline-flex items-center gap-1.5 !text-base">
-				{linkLabel}
-				<ArrowRight size={16} stroke-width={2} aria-hidden="true" />
-			</Button>
-		</div>
-	</div>
-
-	<div class="service-spotlight">
-		{
-			variant === "therapy" ? (
-				<figure class="service-spotlight__visual">
-					<img
-						src="/therapy-room.webp"
-						alt=""
-						width={640}
-						height={480}
-						class="service-spotlight__img"
-						loading="lazy"
-						decoding="async"
-					/>
-					<figcaption class="service-spotlight__caption">A calm room for children and families</figcaption>
-				</figure>
-			) : (
-				<div class="service-spotlight__visual service-spotlight__visual--fees" aria-hidden="true">
-					<Receipt size={40} stroke-width={1.25} class="text-primary" />
-					<p class="service-spotlight__fees-title">Fees and receipts</p>
-					<p class="service-spotlight__fees-text">Clear pricing and documentation for insurance.</p>
+<Section class="border-t border-primary/8" aria-labelledby={id}>
+	<Container>
+		<SitePanel class="home-service-teaser">
+			<div class="home-service-teaser__lead">
+				<p class="home-section-eyebrow">{eyebrow}</p>
+				<h2 id={id} class="type-h2 max-w-[36rem]">
+					{title}
+				</h2>
+				<p class="mt-4 max-w-[40rem] text-muted-foreground leading-relaxed">{body}</p>
+				<div class="mt-6">
+					<Button href={href} variant="link" class="!inline-flex items-center gap-1.5">
+						{linkLabel}
+						<ArrowRight size={16} stroke-width={2} aria-hidden="true" />
+					</Button>
 				</div>
-			)
-		}
-		<FeatureStack href={href} items={highlights} />
-	</div>
-</SplitSection>
+			</div>
+
+			<div class="home-service-teaser__rail" role="list">
+				{
+					highlights.map((item, i) => {
+						const Icon = icons[i] ?? FileText;
+						return (
+							<a href={href} class="home-service-card" role="listitem">
+								<span class="home-service-card__icon" aria-hidden="true">
+									<Icon size={18} stroke-width={1.75} />
+								</span>
+								<span class="home-service-card__copy">
+									<span class="home-service-card__label">{item.label}</span>
+									<span class="home-service-card__text">{item.text}</span>
+								</span>
+								<ArrowRight
+									class="home-service-card__arrow"
+									size={16}
+									stroke-width={2}
+									aria-hidden="true"
+								/>
+							</a>
+						);
+					})
+				}
+			</div>
+		</SitePanel>
+	</Container>
+</Section>
 
 <style>
-	.service-spotlight {
+	.home-service-teaser {
+		padding: 1.75rem 1.25rem 1.25rem;
+	}
+
+	@media (min-width: 640px) {
+		.home-service-teaser {
+			padding: 2.25rem 2rem 1.5rem;
+		}
+	}
+
+	.home-service-teaser__lead {
+		max-width: 46rem;
+		padding-bottom: 1.25rem;
+		border-bottom: 1px solid color-mix(in srgb, var(--color-input) 28%, transparent);
+	}
+
+	.home-service-teaser__rail {
 		display: grid;
-		gap: 1rem;
+		gap: 0;
+		margin-top: 0;
 	}
 
-	.service-spotlight__visual {
-		margin: 0;
-		overflow: hidden;
-		border-radius: 1rem;
-		border: 1px solid color-mix(in srgb, var(--color-input) 25%, transparent);
-		background: var(--color-card);
-		box-shadow: 0 16px 40px -28px color-mix(in srgb, var(--color-primary) 32%, transparent);
+	@media (min-width: 768px) {
+		.home-service-teaser__rail {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
 	}
 
-	.service-spotlight__img {
-		display: block;
-		aspect-ratio: 16 / 10;
-		width: 100%;
-		object-fit: cover;
+	.home-service-card {
+		display: grid;
+		grid-template-columns: auto 1fr auto;
+		gap: 0.75rem;
+		align-items: start;
+		padding: 1rem 0.25rem;
+		text-decoration: none;
+		color: inherit;
+		border-top: 1px solid color-mix(in srgb, var(--color-input) 22%, transparent);
+		transition:
+			background-color 0.2s ease,
+			border-color 0.2s ease;
 	}
 
-	.service-spotlight__caption {
-		padding: 0.75rem 1rem;
-		font-family: var(--font-sans);
-		font-size: 0.75rem;
-		color: var(--color-muted-foreground);
+	@media (min-width: 768px) {
+		.home-service-card {
+			border-top: none;
+			border-right: 1px solid color-mix(in srgb, var(--color-input) 22%, transparent);
+			padding: 1.25rem 1rem 0.5rem;
+		}
+
+		.home-service-card:last-child {
+			border-right: none;
+		}
 	}
 
-	.service-spotlight__visual--fees {
+	.home-service-card:hover,
+	.home-service-card:focus-visible {
+		background: color-mix(in srgb, var(--color-secondary) 45%, var(--color-card));
+		outline: none;
+	}
+
+	.home-service-card__icon {
+		display: flex;
+		height: 2.25rem;
+		width: 2.25rem;
+		align-items: center;
+		justify-content: center;
+		border-radius: 0.5rem;
+		border: 1px solid color-mix(in srgb, var(--color-primary) 18%, transparent);
+		background: color-mix(in srgb, var(--color-secondary) 50%, var(--color-card));
+		color: var(--color-primary);
+	}
+
+	.home-service-card__copy {
 		display: flex;
 		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.5rem;
-		aspect-ratio: 16 / 10;
-		justify-content: flex-end;
-		padding: 1.25rem;
-		background: linear-gradient(
-			145deg,
-			color-mix(in srgb, var(--color-secondary) 70%, var(--color-card)),
-			var(--color-card)
-		);
+		gap: 0.25rem;
+		min-width: 0;
 	}
 
-	.service-spotlight__fees-title {
+	.home-service-card__label {
 		font-family: var(--font-sans);
-		font-size: 0.875rem;
+		font-size: 0.8125rem;
 		font-weight: 700;
 		color: var(--color-foreground);
 	}
 
-	.service-spotlight__fees-text {
+	.home-service-card__text {
 		font-size: 0.8125rem;
 		line-height: 1.45;
 		color: var(--color-muted-foreground);
-		max-width: 14rem;
+	}
+
+	.home-service-card__arrow {
+		margin-top: 0.35rem;
+		color: var(--color-primary);
+		opacity: 0;
+		transform: translateX(-4px);
+		transition:
+			opacity 0.2s ease,
+			transform 0.2s ease;
+	}
+
+	.home-service-card:hover .home-service-card__arrow,
+	.home-service-card:focus-visible .home-service-card__arrow {
+		opacity: 1;
+		transform: translateX(0);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.home-service-card__arrow {
+			opacity: 1;
+			transform: none;
+		}
 	}
 </style>
