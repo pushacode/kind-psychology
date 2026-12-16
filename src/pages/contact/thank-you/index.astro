@@ -1,16 +1,18 @@
 ---
 import SiteLayout from "../../../layouts/SiteLayout.astro";
+import PageIntro from "../../../components/site/PageIntro.astro";
+import Container from "../../../components/ui/Container.astro";
+import Section from "../../../components/ui/Section.astro";
 import { contact } from "../../../data/staging-copy";
 ---
 
 <SiteLayout title="Thank you" noindex={true}>
-	<section class="section-pad">
-		<div class="mx-auto max-w-[680px] px-6">
-			<h1 class="type-h1">Thank you</h1>
-			<p class="mt-6 text-muted-foreground leading-relaxed">{contact.thankYou}</p>
-			<a href="/" class="mt-8 inline-block font-semibold text-primary underline underline-offset-4">
+	<PageIntro eyebrow="Message sent" h1Strong="Thank you" h1Muted="." lead={contact.thankYou} />
+	<Section>
+		<Container width="prose">
+			<a href="/" class="inline-block font-semibold text-primary underline underline-offset-4">
 				Back to home
 			</a>
-		</div>
-	</section>
+		</Container>
+	</Section>
 </SiteLayout>

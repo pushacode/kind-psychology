@@ -114,6 +114,17 @@
 		font-weight: 400;
 	}
 
+	.site-brand .type-editorial--page {
+		font-size: 2.25rem;
+		line-height: 1.1;
+	}
+
+	@media (min-width: 640px) {
+		.site-brand .type-editorial--page {
+			font-size: 3.5rem;
+		}
+	}
+
 	.site-brand .type-lead {
 		font-size: 1.1875rem;
 		line-height: 1.55;

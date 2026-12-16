@@ -1,0 +1,25 @@
+---
+import SplitSection from "../patterns/SplitSection.astro";
+import TopicStack from "../patterns/TopicStack.astro";
+import EditorialHeading from "../ui/EditorialHeading.astro";
+import {
+	psychotherapyTopicsHeading,
+	psychotherapyTopicsIntro,
+	therapyTopics,
+} from "../../data/staging-copy";
+---
+
+<SplitSection labelledBy="therapy-topics-heading">
+	<div slot="intro">
+		<p class="home-section-eyebrow">How therapy works</p>
+		<EditorialHeading
+			id="therapy-topics-heading"
+			strong={psychotherapyTopicsHeading.strong}
+			muted={psychotherapyTopicsHeading.muted}
+		/>
+		<p class="mt-4 text-sm leading-relaxed text-muted-foreground">
+			{psychotherapyTopicsIntro}
+		</p>
+	</div>
+	<TopicStack items={therapyTopics} />
+</SplitSection>

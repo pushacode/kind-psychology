@@ -1,0 +1,67 @@
+---
+interface Item {
+	label: string;
+	text: string;
+}
+
+interface Props {
+	items: readonly Item[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="topic-stack" role="list">
+	{
+		items.map((item, i) => (
+			<li
+				class:list={[
+					"topic-stack__item",
+					i === 0 && "topic-stack__item--featured",
+				]}
+			>
+				<span class="topic-stack__label">{item.label}</span>
+				<span class="topic-stack__text">{item.text}</span>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.topic-stack {
+		display: grid;
+		gap: 0.625rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.topic-stack__item {
+		display: block;
+		border-radius: 0.875rem;
+		border: 1px solid color-mix(in srgb, var(--color-input) 28%, transparent);
+		background: var(--color-card);
+		padding: 0.875rem 1rem;
+	}
+
+	.topic-stack__item--featured {
+		border-color: color-mix(in srgb, var(--color-primary) 32%, transparent);
+		background: color-mix(in srgb, var(--color-secondary) 45%, var(--color-card));
+	}
+
+	.topic-stack__label {
+		display: block;
+		font-family: var(--font-sans);
+		font-size: 0.875rem;
+		font-weight: 700;
+		color: var(--color-foreground);
+	}
+
+	.topic-stack__text {
+		display: block;
+		margin-top: 0.25rem;
+		font-size: 0.8125rem;
+		line-height: 1.5;
+		color: var(--color-muted-foreground);
+	}
+</style>

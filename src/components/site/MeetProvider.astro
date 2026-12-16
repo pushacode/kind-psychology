@@ -1,9 +1,10 @@
 ---
 import Button from "../ui/Button.astro";
 import Container from "../ui/Container.astro";
+import EditorialHeading from "../ui/EditorialHeading.astro";
 import Prose from "../ui/Prose.astro";
 import Section from "../ui/Section.astro";
-import { meetProvider } from "../../data/staging-copy";
+import { meetProvider, meetProviderHeading } from "../../data/staging-copy";
 
 interface Props {
 	compact?: boolean;
@@ -28,9 +29,12 @@ const { compact = false } = Astro.props;
 				</p>
 			</div>
 			<div class="max-w-[42.5rem]">
-				<h2 id="meet-provider-heading" class="type-h2">
-					Meet Dr. Hilary Scott-Row, C.Psych.
-				</h2>
+				<p class="home-section-eyebrow">Your psychologist</p>
+				<EditorialHeading
+					id="meet-provider-heading"
+					strong={meetProviderHeading.strong}
+					muted={meetProviderHeading.muted}
+				/>
 				<p class="mt-2 text-lg font-sans font-medium text-primary">
 					Licensed Clinical and School Psychologist
 				</p>

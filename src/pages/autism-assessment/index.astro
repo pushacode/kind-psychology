@@ -1,65 +1,85 @@
 ---
+import ContentSection from "../../components/patterns/ContentSection.astro";
 import FaqList from "../../components/patterns/FaqList.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import AssessmentPath from "../../components/site/AssessmentPath.astro";
+import PageCta from "../../components/site/PageCta.astro";
 import PageIntro from "../../components/site/PageIntro.astro";
-import PlaceholderSection from "../../components/site/PlaceholderSection.astro";
-import Button from "../../components/ui/Button.astro";
-import Container from "../../components/ui/Container.astro";
-import Section from "../../components/ui/Section.astro";
+import {
+	assessmentContentHeadings,
+	assessmentIntro,
+	assessmentPageCta,
+	assessmentPageTitle,
+	assessmentSections,
+} from "../../data/staging-copy";
 import { assessmentFaqPlaceholders } from "../../data/faq-placeholders";
-import { assessmentIntro, assessmentSections, CTA_BOOK } from "../../data/staging-copy";
 ---
 
 <SiteLayout
 	title="Child autism assessment in Toronto"
 	description="Child autism assessment in Toronto at Kind Psychology."
 >
-	<PageIntro h1="Child autism assessment in Toronto" lead={assessmentIntro} />
-
-	<PlaceholderSection
-		id="who-for"
-		heading="Who it's for"
-		placeholder={assessmentSections.whoFor}
+	<PageIntro
+		eyebrow="Autism assessment"
+		h1Strong={assessmentPageTitle.strong}
+		h1Muted={assessmentPageTitle.muted}
+		lead={assessmentIntro}
 	/>
 
-	<PlaceholderSection
+	<ContentSection
+		id="who-for"
+		eyebrow="Families"
+		headingStrong={assessmentContentHeadings.whoFor.strong}
+		headingMuted={assessmentContentHeadings.whoFor.muted}
+		body={assessmentSections.whoFor}
+	/>
+
+	<ContentSection
 		id="signs"
-		heading="Signs parents notice"
-		placeholder={assessmentSections.signs}
+		eyebrow="Before you call"
+		headingStrong={assessmentContentHeadings.signs.strong}
+		headingMuted={assessmentContentHeadings.signs.muted}
+		body={assessmentSections.signs}
 	/>
 
 	<AssessmentPath variant="full" />
 
-	<PlaceholderSection
+	<ContentSection
 		id="child-experience"
-		heading="What your child will experience"
-		placeholder={assessmentSections.childExperience}
+		eyebrow="For children"
+		headingStrong={assessmentContentHeadings.childExperience.strong}
+		headingMuted={assessmentContentHeadings.childExperience.muted}
+		body={assessmentSections.childExperience}
 	/>
 
-	<PlaceholderSection
+	<ContentSection
 		id="diagnosing"
-		heading="Who diagnoses"
-		placeholder={assessmentSections.diagnosing}
+		eyebrow="Clinical team"
+		headingStrong={assessmentContentHeadings.diagnosing.strong}
+		headingMuted={assessmentContentHeadings.diagnosing.muted}
+		body={assessmentSections.diagnosing}
 	/>
 
-	<PlaceholderSection
+	<ContentSection
 		id="report"
-		heading="What's in the report"
-		placeholder={assessmentSections.report}
+		eyebrow="After assessment"
+		headingStrong={assessmentContentHeadings.report.strong}
+		headingMuted={assessmentContentHeadings.report.muted}
+		body={assessmentSections.report}
 	/>
 
-	<PlaceholderSection
+	<ContentSection
 		id="fees-timeline"
-		heading="Fee and timeline"
-		placeholder={assessmentSections.feesTimeline}
+		eyebrow="Planning"
+		headingStrong={assessmentContentHeadings.feesTimeline.strong}
+		headingMuted={assessmentContentHeadings.feesTimeline.muted}
+		body={assessmentSections.feesTimeline}
 	/>
 
 	<FaqList id="faq" items={[...assessmentFaqPlaceholders]} />
 
-	<Section class="border-t border-primary/8">
-		<Container width="prose" class="text-center md:text-left">
-			<Button href="/contact/">{CTA_BOOK}</Button>
-		</Container>
-	</Section>
+	<PageCta
+		headingStrong={assessmentPageCta.strong}
+		headingMuted={assessmentPageCta.muted}
+	/>
 </SiteLayout>

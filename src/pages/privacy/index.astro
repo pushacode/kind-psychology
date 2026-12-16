@@ -1,22 +1,55 @@
 ---
+import ContentSection from "../../components/patterns/ContentSection.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import PageIntro from "../../components/site/PageIntro.astro";
-import PlaceholderSection from "../../components/site/PlaceholderSection.astro";
-import { privacySections } from "../../data/staging-copy";
+import { privacyContentHeadings, privacyPageTitle, privacySections } from "../../data/staging-copy";
 ---
 
 <SiteLayout title="Privacy policy" description="Privacy policy for Kind Psychology.">
-	<PageIntro h1="Privacy policy" />
-
-	<PlaceholderSection heading="What we collect" placeholder={privacySections.collect} />
-	<PlaceholderSection heading="Why we collect it" placeholder={privacySections.why} />
-	<PlaceholderSection heading="Who sees information" placeholder={privacySections.who} />
-	<PlaceholderSection heading="Storage and retention" placeholder={privacySections.storage} />
-	<PlaceholderSection heading="Your rights" placeholder={privacySections.rights} />
-	<PlaceholderSection
-		heading="Parents, children, and confidentiality"
-		placeholder={privacySections.confidentiality}
+	<PageIntro
+		eyebrow="Privacy"
+		h1Strong={privacyPageTitle.strong}
+		h1Muted={privacyPageTitle.muted}
 	/>
-	<PlaceholderSection heading="Analytics and cookies" placeholder={privacySections.analytics} />
-	<PlaceholderSection heading="Complaints" placeholder={privacySections.commission} />
+
+	<ContentSection
+		headingStrong={privacyContentHeadings.collect.strong}
+		headingMuted={privacyContentHeadings.collect.muted}
+		body={privacySections.collect}
+	/>
+	<ContentSection
+		headingStrong={privacyContentHeadings.why.strong}
+		headingMuted={privacyContentHeadings.why.muted}
+		body={privacySections.why}
+	/>
+	<ContentSection
+		headingStrong={privacyContentHeadings.who.strong}
+		headingMuted={privacyContentHeadings.who.muted}
+		body={privacySections.who}
+	/>
+	<ContentSection
+		headingStrong={privacyContentHeadings.storage.strong}
+		headingMuted={privacyContentHeadings.storage.muted}
+		body={privacySections.storage}
+	/>
+	<ContentSection
+		headingStrong={privacyContentHeadings.rights.strong}
+		headingMuted={privacyContentHeadings.rights.muted}
+		body={privacySections.rights}
+	/>
+	<ContentSection
+		headingStrong={privacyContentHeadings.confidentiality.strong}
+		headingMuted={privacyContentHeadings.confidentiality.muted}
+		body={privacySections.confidentiality}
+	/>
+	<ContentSection
+		headingStrong={privacyContentHeadings.analytics.strong}
+		headingMuted={privacyContentHeadings.analytics.muted}
+		body={privacySections.analytics}
+	/>
+	<ContentSection
+		headingStrong={privacyContentHeadings.commission.strong}
+		headingMuted={privacyContentHeadings.commission.muted}
+		body={privacySections.commission}
+	/>
 </SiteLayout>

@@ -1,25 +1,64 @@
 ---
+import ContentSection from "../../components/patterns/ContentSection.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import PageIntro from "../../components/site/PageIntro.astro";
-import PlaceholderSection from "../../components/site/PlaceholderSection.astro";
-import { feesSections } from "../../data/staging-copy";
+import {
+	feesContentHeadings,
+	feesPageIntro,
+	feesPageTitle,
+	feesSections,
+} from "../../data/staging-copy";
 ---
 
 <SiteLayout
 	title="Autism assessment fees in Toronto"
 	description="Autism assessment fees and psychotherapy fees at Kind Psychology, Toronto."
 >
-	<PageIntro h1="Autism assessment fees in Toronto" />
+	<PageIntro
+		eyebrow="Fees"
+		h1Strong={feesPageTitle.strong}
+		h1Muted={feesPageTitle.muted}
+		lead={feesPageIntro}
+	/>
 
-	<PlaceholderSection heading="Assessment price" placeholder={feesSections.assessment} />
-	<PlaceholderSection heading="What's included" placeholder={feesSections.covers} />
-	<PlaceholderSection heading="What may cost extra" placeholder={feesSections.extras} />
-	<PlaceholderSection heading="Psychotherapy fees" placeholder={feesSections.therapy} />
-	<PlaceholderSection heading="Insurance and receipts" placeholder={feesSections.receipts} />
-	<PlaceholderSection heading="Deposits and payment plans" placeholder={feesSections.deposits} />
-	<PlaceholderSection heading="Cancellations" placeholder={feesSections.cancellations} />
-	<PlaceholderSection
-		heading="Medical expense tax credit"
-		placeholder={feesSections.tax}
+	<ContentSection
+		headingStrong={feesContentHeadings.assessment.strong}
+		headingMuted={feesContentHeadings.assessment.muted}
+		body={feesSections.assessment}
+	/>
+	<ContentSection
+		headingStrong={feesContentHeadings.covers.strong}
+		headingMuted={feesContentHeadings.covers.muted}
+		body={feesSections.covers}
+	/>
+	<ContentSection
+		headingStrong={feesContentHeadings.extras.strong}
+		headingMuted={feesContentHeadings.extras.muted}
+		body={feesSections.extras}
+	/>
+	<ContentSection
+		headingStrong={feesContentHeadings.therapy.strong}
+		headingMuted={feesContentHeadings.therapy.muted}
+		body={feesSections.therapy}
+	/>
+	<ContentSection
+		headingStrong={feesContentHeadings.receipts.strong}
+		headingMuted={feesContentHeadings.receipts.muted}
+		body={feesSections.receipts}
+	/>
+	<ContentSection
+		headingStrong={feesContentHeadings.deposits.strong}
+		headingMuted={feesContentHeadings.deposits.muted}
+		body={feesSections.deposits}
+	/>
+	<ContentSection
+		headingStrong={feesContentHeadings.cancellations.strong}
+		headingMuted={feesContentHeadings.cancellations.muted}
+		body={feesSections.cancellations}
+	/>
+	<ContentSection
+		headingStrong={feesContentHeadings.tax.strong}
+		headingMuted={feesContentHeadings.tax.muted}
+		body={feesSections.tax}
 	/>
 </SiteLayout>

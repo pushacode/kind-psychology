@@ -1,0 +1,45 @@
+---
+import SplitSection from "./SplitSection.astro";
+import EditorialHeading from "../ui/EditorialHeading.astro";
+
+interface Props {
+	id?: string;
+	eyebrow?: string;
+	headingStrong: string;
+	headingMuted?: string;
+	body: string;
+}
+
+const {
+	id,
+	eyebrow,
+	headingStrong,
+	headingMuted = "",
+	body,
+} = Astro.props;
+
+const labelId = id ?? headingStrong.toLowerCase().replace(/\s+/g, "-");
+---
+
+<SplitSection labelledBy={labelId}>
+	<div slot="intro">
+		{eyebrow && <p class="home-section-eyebrow">{eyebrow}</p>}
+		<EditorialHeading id={labelId} strong={headingStrong} muted={headingMuted} />
+	</div>
+	<p class="content-section__body">{body}</p>
+</SplitSection>
+
+<style>
+	.content-section__body {
+		margin: 0;
+		font-size: 1rem;
+		line-height: 1.65;
+		color: var(--color-muted-foreground);
+	}
+
+	@media (min-width: 640px) {
+		.content-section__body {
+			font-size: 1.0625rem;
+		}
+	}
+</style>

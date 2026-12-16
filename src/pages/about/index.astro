@@ -1,9 +1,9 @@
 ---
+import ContentSection from "../../components/patterns/ContentSection.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import MeetProvider from "../../components/site/MeetProvider.astro";
 import PageIntro from "../../components/site/PageIntro.astro";
-import PlaceholderSection from "../../components/site/PlaceholderSection.astro";
-import { aboutSections } from "../../data/staging-copy";
+import { aboutContentHeadings, aboutPageTitle, aboutSections } from "../../data/staging-copy";
 ---
 
 <SiteLayout
@@ -11,18 +11,37 @@ import { aboutSections } from "../../data/staging-copy";
 	description="About Dr. Hilary Scott-Row, Licensed Clinical and School Psychologist, Kind Psychology."
 >
 	<PageIntro
-		h1="Dr. Hilary Scott-Row, C.Psych."
+		eyebrow="About"
+		h1Strong={aboutPageTitle.strong}
+		h1Muted={aboutPageTitle.muted}
 		lead="Licensed Clinical and School Psychologist"
 	/>
 
 	<MeetProvider />
 
-	<PlaceholderSection heading="Registration" placeholder={aboutSections.registration} />
-	<PlaceholderSection heading="Training" placeholder={aboutSections.training} />
-	<PlaceholderSection heading="Experience with children" placeholder={aboutSections.experience} />
-	<PlaceholderSection heading="Languages" placeholder={aboutSections.languages} />
-	<PlaceholderSection
-		heading="Professionals she works with"
-		placeholder={aboutSections.collaboration}
+	<ContentSection
+		headingStrong={aboutContentHeadings.registration.strong}
+		headingMuted={aboutContentHeadings.registration.muted}
+		body={aboutSections.registration}
+	/>
+	<ContentSection
+		headingStrong={aboutContentHeadings.training.strong}
+		headingMuted={aboutContentHeadings.training.muted}
+		body={aboutSections.training}
+	/>
+	<ContentSection
+		headingStrong={aboutContentHeadings.experience.strong}
+		headingMuted={aboutContentHeadings.experience.muted}
+		body={aboutSections.experience}
+	/>
+	<ContentSection
+		headingStrong={aboutContentHeadings.languages.strong}
+		headingMuted={aboutContentHeadings.languages.muted}
+		body={aboutSections.languages}
+	/>
+	<ContentSection
+		headingStrong={aboutContentHeadings.collaboration.strong}
+		headingMuted={aboutContentHeadings.collaboration.muted}
+		body={aboutSections.collaboration}
 	/>
 </SiteLayout>

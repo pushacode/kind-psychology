@@ -1,0 +1,38 @@
+---
+import Button from "../ui/Button.astro";
+import Container from "../ui/Container.astro";
+import EditorialHeading from "../ui/EditorialHeading.astro";
+import Section from "../ui/Section.astro";
+import { CTA_BOOK } from "../../data/staging-copy";
+
+interface Props {
+	id?: string;
+	eyebrow?: string;
+	headingStrong: string;
+	headingMuted?: string;
+	body?: string;
+	buttonHref?: string;
+	buttonLabel?: string;
+}
+
+const {
+	id = "page-cta",
+	eyebrow = "Next step",
+	headingStrong,
+	headingMuted = "",
+	body,
+	buttonHref = "/contact/",
+	buttonLabel = CTA_BOOK,
+} = Astro.props;
+---
+
+<Section class="border-t border-primary/8" aria-labelledby={id}>
+	<Container width="prose">
+		<p class="home-section-eyebrow">{eyebrow}</p>
+		<EditorialHeading id={id} strong={headingStrong} muted={headingMuted} />
+		{body && <p class="mt-5 text-muted-foreground leading-relaxed">{body}</p>}
+		<div class="mt-8">
+			<Button href={buttonHref}>{buttonLabel}</Button>
+		</div>
+	</Container>
+</Section>

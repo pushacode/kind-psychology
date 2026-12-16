@@ -3,16 +3,32 @@ import Container from "../ui/Container.astro";
 import Section from "../ui/Section.astro";
 
 interface Props {
-	h1: string;
+	h1?: string;
+	h1Strong?: string;
+	h1Muted?: string;
+	eyebrow?: string;
 	lead?: string;
 }
 
-const { h1, lead } = Astro.props;
+const { h1, h1Strong, h1Muted = "", eyebrow, lead } = Astro.props;
+
+const useEditorial = Boolean(h1Strong);
+const titleStrong = h1Strong ?? h1 ?? "";
 ---
 
-<Section tone="card" class="border-b border-primary/10 !pb-12 sm:!pb-16">
+<Section class="border-b border-primary/8 !pb-12 sm:!pb-16">
 	<Container width="prose">
-		<h1 class="type-h1">{h1}</h1>
+		{eyebrow && <p class="home-section-eyebrow">{eyebrow}</p>}
+		{
+			useEditorial ? (
+				<h1 class="type-editorial type-editorial--page">
+					<span class="type-editorial__strong">{titleStrong}</span>
+					<span class="type-editorial__muted">{h1Muted}</span>
+				</h1>
+			) : (
+				<h1 class="type-h1">{titleStrong}</h1>
+			)
+		}
 		{lead && <p class="type-lead mt-6 text-muted-foreground">{lead}</p>}
 	</Container>
 </Section>

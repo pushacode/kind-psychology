@@ -1,13 +1,12 @@
 ---
 import { MapPin } from "lucide-astro";
 import LocalBusinessJsonLd from "../../components/seo/LocalBusinessJsonLd.astro";
+import SplitSection from "../../components/patterns/SplitSection.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import ContactPageForm from "../../components/site/ContactPageForm.astro";
 import PageIntro from "../../components/site/PageIntro.astro";
-import Container from "../../components/ui/Container.astro";
-import Prose from "../../components/ui/Prose.astro";
-import Section from "../../components/ui/Section.astro";
-import { contact } from "../../data/staging-copy";
+import EditorialHeading from "../../components/ui/EditorialHeading.astro";
+import { contact, contactPageTitle } from "../../data/staging-copy";
 ---
 
 <SiteLayout
@@ -15,34 +14,34 @@ import { contact } from "../../data/staging-copy";
 	description="Contact Kind Psychology in Toronto about autism assessment or psychotherapy."
 >
 	<LocalBusinessJsonLd slot="head" />
-	<PageIntro h1="Contact Kind Psychology" lead={contact.lead} />
+	<PageIntro
+		eyebrow="Contact"
+		h1Strong={contactPageTitle.strong}
+		h1Muted={contactPageTitle.muted}
+		lead={contact.lead}
+	/>
 
-	<Section>
-		<Container>
-			<div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
-				<ContactPageForm />
-				<aside class="max-w-md">
-					<h2 class="type-h3 text-foreground">Clinic details</h2>
-					<Prose class="mt-4">
-						<p>{contact.phoneEmail}</p>
-					</Prose>
-					<div class="mt-6 flex gap-3 border border-input/35 p-5">
-						<MapPin
-							class="mt-0.5 shrink-0 text-primary"
-							size={22}
-							stroke-width={1.5}
-							aria-hidden="true"
-						/>
-						<div class="text-sm leading-relaxed text-muted-foreground">
-							<strong class="font-semibold text-foreground">347 Jane Street, Suite No. 6</strong>
-							<br />
-							Toronto
-							<p class="mt-3">{contact.location}</p>
-						</div>
-					</div>
-					<p class="mt-6 text-sm text-muted-foreground">{contact.crisis}</p>
-				</aside>
+	<SplitSection labelledBy="contact-form-heading">
+		<div slot="intro">
+			<p class="home-section-eyebrow">Clinic details</p>
+			<EditorialHeading id="contact-aside-heading" strong="Reach us" muted=" in Toronto." />
+			<p class="mt-4 text-sm text-muted-foreground">{contact.phoneEmail}</p>
+			<div class="mt-6 flex gap-3 rounded-xl border border-input/35 bg-card p-5">
+				<MapPin
+					class="mt-0.5 shrink-0 text-primary"
+					size={22}
+					stroke-width={1.5}
+					aria-hidden="true"
+				/>
+				<div class="text-sm leading-relaxed text-muted-foreground">
+					<strong class="font-semibold text-foreground">347 Jane Street, Suite No. 6</strong>
+					<br />
+					Toronto
+					<p class="mt-3">{contact.location}</p>
+				</div>
 			</div>
-		</Container>
-	</Section>
+			<p class="mt-6 text-sm text-muted-foreground">{contact.crisis}</p>
+		</div>
+		<ContactPageForm />
+	</SplitSection>
 </SiteLayout>

@@ -175,6 +175,41 @@ export const homeBookSection =
 export const assessmentIntro =
 	"Child autism assessments for families in Toronto who want a careful, neuroaffirming process with clear communication at every step.";
 
+export const assessmentPageTitle = {
+	strong: "Child autism assessment",
+	muted: " in Toronto.",
+};
+
+export const assessmentContentHeadings = {
+	whoFor: { strong: "Who it's for", muted: "." },
+	signs: { strong: "Signs parents notice", muted: "." },
+	childExperience: { strong: "What your child will experience", muted: "." },
+	diagnosing: { strong: "Who diagnoses", muted: "." },
+	report: { strong: "What's in the report", muted: "." },
+	feesTimeline: { strong: "Fee and timeline", muted: "." },
+} as const;
+
+export const assessmentPageCta = {
+	strong: "Book a consultation.",
+	muted: " Ask about the assessment path.",
+};
+
+export const psychotherapyIntro =
+	"Therapy for children and support for parents, with clear goals and a pace that respects your family's capacity.";
+
+export const psychotherapyPageTitle = {
+	strong: "Psychotherapy",
+	muted: " in Toronto.",
+};
+
+export const psychotherapyTopicsHeading = {
+	strong: "What therapy includes",
+	muted: " at Kind Psychology.",
+};
+
+export const psychotherapyTopicsIntro =
+	"Each topic below will be expanded with clinic-approved copy. Use it as a map of what to expect when you enquire.";
+
 export const assessmentSections = {
 	whoFor:
 		"Families with questions about autism, development, or school and social concerns. Age ranges and referral questions accepted at intake will be listed here.",
@@ -203,6 +238,79 @@ export const therapySections = {
 	parentSupport: "How parent sessions complement child therapy will be described here.",
 	afterAssessment:
 		"Support following a completed autism assessment, when offered, will be explained here.",
+};
+
+export const therapyTopics = [
+	{ label: "Who she sees", text: therapySections.who },
+	{ label: "Issues", text: therapySections.issues },
+	{ label: "Approach", text: therapySections.approach },
+	{ label: "A first session", text: therapySections.firstSession },
+	{ label: "Format and length", text: therapySections.format },
+	{ label: "Parent support", text: therapySections.parentSupport },
+	{ label: "After an assessment", text: therapySections.afterAssessment },
+] as const;
+
+export const psychotherapyPageCta = {
+	strong: "Book a consultation.",
+	muted: " Enquire about therapy.",
+};
+
+export const feesPageTitle = {
+	strong: "Autism assessment fees",
+	muted: " in Toronto.",
+};
+
+export const feesPageIntro =
+	"Assessment and psychotherapy fees, what each fee includes, and how receipts are issued for insurance.";
+
+export const feesContentHeadings = {
+	assessment: { strong: "Assessment price", muted: "." },
+	covers: { strong: "What's included", muted: "." },
+	extras: { strong: "What may cost extra", muted: "." },
+	therapy: { strong: "Psychotherapy fees", muted: "." },
+	receipts: { strong: "Insurance and receipts", muted: "." },
+	deposits: { strong: "Deposits and payment plans", muted: "." },
+	cancellations: { strong: "Cancellations", muted: "." },
+	tax: { strong: "Medical expense tax credit", muted: "." },
+} as const;
+
+export const aboutPageTitle = {
+	strong: "Dr. Hilary Scott-Row",
+	muted: ", C.Psych.",
+};
+
+export const aboutContentHeadings = {
+	registration: { strong: "Registration", muted: "." },
+	training: { strong: "Training", muted: "." },
+	experience: { strong: "Experience with children", muted: "." },
+	languages: { strong: "Languages", muted: "." },
+	collaboration: { strong: "Professionals she works with", muted: "." },
+} as const;
+
+export const privacyPageTitle = {
+	strong: "Privacy policy",
+	muted: ".",
+};
+
+export const contactPageTitle = {
+	strong: "Contact Kind Psychology",
+	muted: ".",
+};
+
+export const privacyContentHeadings = {
+	collect: { strong: "What we collect", muted: "." },
+	why: { strong: "Why we collect it", muted: "." },
+	who: { strong: "Who sees information", muted: "." },
+	storage: { strong: "Storage and retention", muted: "." },
+	rights: { strong: "Your rights", muted: "." },
+	confidentiality: { strong: "Parents, children, and confidentiality", muted: "." },
+	analytics: { strong: "Analytics and cookies", muted: "." },
+	commission: { strong: "Complaints", muted: "." },
+} as const;
+
+export const meetProviderHeading = {
+	strong: "Meet Dr. Hilary Scott-Row,",
+	muted: " C.Psych.",
 };
 
 export const meetProvider = {

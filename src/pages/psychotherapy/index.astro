@@ -1,37 +1,34 @@
 ---
 import FaqList from "../../components/patterns/FaqList.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import PageCta from "../../components/site/PageCta.astro";
 import PageIntro from "../../components/site/PageIntro.astro";
-import PlaceholderSection from "../../components/site/PlaceholderSection.astro";
-import Button from "../../components/ui/Button.astro";
-import Container from "../../components/ui/Container.astro";
-import Section from "../../components/ui/Section.astro";
+import TherapyTopicsSection from "../../components/site/TherapyTopicsSection.astro";
+import {
+	psychotherapyIntro,
+	psychotherapyPageCta,
+	psychotherapyPageTitle,
+} from "../../data/staging-copy";
 import { psychotherapyFaqPlaceholders } from "../../data/faq-placeholders";
-import { CTA_BOOK, therapySections } from "../../data/staging-copy";
 ---
 
 <SiteLayout
 	title="Psychotherapy in Toronto"
 	description="Psychotherapy for children and families in Toronto."
 >
-	<PageIntro h1="Psychotherapy in Toronto" />
-
-	<PlaceholderSection heading="Who she sees" placeholder={therapySections.who} />
-	<PlaceholderSection heading="Issues" placeholder={therapySections.issues} />
-	<PlaceholderSection heading="Approach" placeholder={therapySections.approach} />
-	<PlaceholderSection heading="A first session" placeholder={therapySections.firstSession} />
-	<PlaceholderSection heading="Format and length" placeholder={therapySections.format} />
-	<PlaceholderSection heading="Parent support" placeholder={therapySections.parentSupport} />
-	<PlaceholderSection
-		heading="After an assessment"
-		placeholder={therapySections.afterAssessment}
+	<PageIntro
+		eyebrow="Psychotherapy"
+		h1Strong={psychotherapyPageTitle.strong}
+		h1Muted={psychotherapyPageTitle.muted}
+		lead={psychotherapyIntro}
 	/>
+
+	<TherapyTopicsSection />
 
 	<FaqList items={[...psychotherapyFaqPlaceholders]} />
 
-	<Section class="border-t border-primary/8">
-		<Container width="prose" class="text-center md:text-left">
-			<Button href="/contact/">{CTA_BOOK}</Button>
-		</Container>
-	</Section>
+	<PageCta
+		headingStrong={psychotherapyPageCta.strong}
+		headingMuted={psychotherapyPageCta.muted}
+	/>
 </SiteLayout>
