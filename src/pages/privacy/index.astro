@@ -2,23 +2,21 @@
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import PageIntro from "../../components/site/PageIntro.astro";
 import PlaceholderSection from "../../components/site/PlaceholderSection.astro";
+import { privacySections } from "../../data/staging-copy";
 ---
 
 <SiteLayout title="Privacy policy" description="Privacy policy for Kind Psychology.">
 	<PageIntro h1="Privacy policy" />
 
-	<PlaceholderSection heading="What we collect" placeholder="[Placeholder: PHIPA-oriented summary.]" />
-	<PlaceholderSection heading="Why we collect it" placeholder="[Placeholder.]" />
-	<PlaceholderSection heading="Who sees information" placeholder="[Placeholder.]" />
-	<PlaceholderSection heading="Storage and retention" placeholder="[Placeholder.]" />
-	<PlaceholderSection heading="Your rights" placeholder="[Placeholder: PHIPA rights.]" />
+	<PlaceholderSection heading="What we collect" placeholder={privacySections.collect} />
+	<PlaceholderSection heading="Why we collect it" placeholder={privacySections.why} />
+	<PlaceholderSection heading="Who sees information" placeholder={privacySections.who} />
+	<PlaceholderSection heading="Storage and retention" placeholder={privacySections.storage} />
+	<PlaceholderSection heading="Your rights" placeholder={privacySections.rights} />
 	<PlaceholderSection
 		heading="Parents, children, and confidentiality"
-		placeholder="[Placeholder.]"
+		placeholder={privacySections.confidentiality}
 	/>
-	<PlaceholderSection heading="Analytics and cookies" placeholder="[Placeholder.]" />
-	<PlaceholderSection
-		heading="Complaints"
-		placeholder="[Placeholder: Information and Privacy Commissioner of Ontario.]"
-	/>
+	<PlaceholderSection heading="Analytics and cookies" placeholder={privacySections.analytics} />
+	<PlaceholderSection heading="Complaints" placeholder={privacySections.commission} />
 </SiteLayout>

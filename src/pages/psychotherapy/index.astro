@@ -7,6 +7,7 @@ import Button from "../../components/ui/Button.astro";
 import Container from "../../components/ui/Container.astro";
 import Section from "../../components/ui/Section.astro";
 import { psychotherapyFaqPlaceholders } from "../../data/faq-placeholders";
+import { CTA_BOOK, therapySections } from "../../data/staging-copy";
 ---
 
 <SiteLayout
@@ -15,51 +16,22 @@ import { psychotherapyFaqPlaceholders } from "../../data/faq-placeholders";
 >
 	<PageIntro h1="Psychotherapy in Toronto" />
 
+	<PlaceholderSection heading="Who she sees" placeholder={therapySections.who} />
+	<PlaceholderSection heading="Issues" placeholder={therapySections.issues} />
+	<PlaceholderSection heading="Approach" placeholder={therapySections.approach} />
+	<PlaceholderSection heading="A first session" placeholder={therapySections.firstSession} />
+	<PlaceholderSection heading="Format and length" placeholder={therapySections.format} />
+	<PlaceholderSection heading="Parent support" placeholder={therapySections.parentSupport} />
 	<PlaceholderSection
-		tone="background"
-		heading="Who she sees"
-		placeholder="[Placeholder: ages and presentations.]"
-	/>
-	<PlaceholderSection
-		tone="secondary"
-		heading="Issues"
-		placeholder="[Placeholder: issues addressed in therapy.]"
-	/>
-	<PlaceholderSection
-		tone="card"
-		heading="Approach"
-		placeholder="[Placeholder: therapeutic approach.]"
-	/>
-	<PlaceholderSection
-		tone="background"
-		heading="A first session"
-		placeholder="[Placeholder: what the first session looks like.]"
-	/>
-	<PlaceholderSection
-		tone="secondary"
-		heading="Format and length"
-		placeholder="[Placeholder: in person, virtual across Ontario — confirm]."
-	/>
-	<PlaceholderSection
-		tone="card"
-		heading="Parent support"
-		placeholder="[Placeholder: parent support offering.]"
-	/>
-	<PlaceholderSection
-		tone="background"
 		heading="After an assessment"
-		placeholder="[Placeholder: support following assessment.]"
+		placeholder={therapySections.afterAssessment}
 	/>
 
-	<FaqList
-		heading="Questions parents ask"
-		tone="secondary"
-		items={[...psychotherapyFaqPlaceholders]}
-	/>
+	<FaqList heading="Questions parents ask" items={[...psychotherapyFaqPlaceholders]} />
 
-	<Section tone="secondary">
+	<Section class="border-t border-primary/8">
 		<Container width="prose" class="text-center md:text-left">
-			<Button href="/contact/">[Book a free consultation]</Button>
+			<Button href="/contact/">{CTA_BOOK}</Button>
 		</Container>
 	</Section>
 </SiteLayout>

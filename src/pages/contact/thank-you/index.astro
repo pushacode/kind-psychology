@@ -1,14 +1,13 @@
 ---
 import SiteLayout from "../../../layouts/SiteLayout.astro";
+import { contact } from "../../../data/staging-copy";
 ---
 
 <SiteLayout title="Thank you" noindex={true}>
 	<section class="section-pad">
 		<div class="mx-auto max-w-[680px] px-6">
-			<h1 class="text-[2.25rem] sm:text-[3.5rem]">Thank you</h1>
-			<p class="mt-6 text-muted-foreground leading-relaxed">
-				[Placeholder: confirmation message and expected response time.]
-			</p>
+			<h1 class="type-h1">Thank you</h1>
+			<p class="mt-6 text-muted-foreground leading-relaxed">{contact.thankYou}</p>
 			<a href="/" class="mt-8 inline-block font-semibold text-primary underline underline-offset-4">
 				Back to home
 			</a>

@@ -12,13 +12,13 @@ interface Props {
 
 const {
 	heading,
-	placeholder = "[Placeholder: section content]",
+	placeholder = "Copy for this section will be added when the clinic reviews staging content.",
 	id,
 	tone = "background",
 } = Astro.props;
 ---
 
-<Section tone={tone} aria-labelledby={id}>
+<Section tone={tone} class="border-t border-primary/8" aria-labelledby={id}>
 	<Container width="prose">
 		<h2 id={id} class="type-h2 mb-5">
 			{heading}

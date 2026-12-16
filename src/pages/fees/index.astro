@@ -2,6 +2,7 @@
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import PageIntro from "../../components/site/PageIntro.astro";
 import PlaceholderSection from "../../components/site/PlaceholderSection.astro";
+import { feesSections } from "../../data/staging-copy";
 ---
 
 <SiteLayout
@@ -10,33 +11,15 @@ import PlaceholderSection from "../../components/site/PlaceholderSection.astro";
 >
 	<PageIntro h1="Autism assessment fees in Toronto" />
 
-	<PlaceholderSection
-		heading="Assessment price"
-		placeholder="[Placeholder: assessment fee.]"
-	/>
-	<PlaceholderSection
-		heading="What's included"
-		placeholder="[Placeholder: what the fee covers.]"
-	/>
-	<PlaceholderSection
-		heading="What may cost extra"
-		placeholder="[Placeholder: school meetings, letters, etc.]"
-	/>
-	<PlaceholderSection
-		heading="Psychotherapy fees"
-		placeholder="[Placeholder: psychotherapy fee structure.]"
-	/>
-	<PlaceholderSection
-		heading="Insurance and receipts"
-		placeholder="[Placeholder: insurance and credential on receipts.]"
-	/>
-	<PlaceholderSection
-		heading="Deposits and payment plans"
-		placeholder="[Placeholder: deposits and payment plans — confirm]."
-	/>
-	<PlaceholderSection heading="Cancellations" placeholder="[Placeholder: cancellation policy.]" />
+	<PlaceholderSection heading="Assessment price" placeholder={feesSections.assessment} />
+	<PlaceholderSection heading="What's included" placeholder={feesSections.covers} />
+	<PlaceholderSection heading="What may cost extra" placeholder={feesSections.extras} />
+	<PlaceholderSection heading="Psychotherapy fees" placeholder={feesSections.therapy} />
+	<PlaceholderSection heading="Insurance and receipts" placeholder={feesSections.receipts} />
+	<PlaceholderSection heading="Deposits and payment plans" placeholder={feesSections.deposits} />
+	<PlaceholderSection heading="Cancellations" placeholder={feesSections.cancellations} />
 	<PlaceholderSection
 		heading="Medical expense tax credit"
-		placeholder="[Placeholder: general information — not tax advice.]"
+		placeholder={feesSections.tax}
 	/>
 </SiteLayout>

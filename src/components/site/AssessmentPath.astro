@@ -4,6 +4,7 @@ import Button from "../ui/Button.astro";
 import Container from "../ui/Container.astro";
 import Section from "../ui/Section.astro";
 import { assessmentSteps } from "../../data/assessment-steps";
+import { assessmentPathFooter } from "../../data/staging-copy";
 
 interface Props {
 	variant?: "short" | "full";
@@ -12,7 +13,12 @@ interface Props {
 const { variant = "full" } = Astro.props;
 ---
 
-<Section tone="secondary" id="assessment-path" aria-labelledby="assessment-path-heading">
+<Section
+	tone="background"
+	class="border-t border-primary/8"
+	id="assessment-path"
+	aria-labelledby="assessment-path-heading"
+>
 	<Container width="prose" class="mb-10 lg:mb-14">
 		<h2 id="assessment-path-heading" class="type-h2">
 			How an assessment works
@@ -30,15 +36,12 @@ const { variant = "full" } = Astro.props;
 
 	<ProcessTimeline variant={variant} steps={[...assessmentSteps]} />
 
-	<Container width="prose" class="mt-14 border-t border-primary/15 pt-8 text-center lg:mt-16">
-		<p class="type-lead font-medium text-foreground">
-			[Placeholder: total timeline] · [Placeholder: assessment fee]
-		</p>
+	<Container width="prose" class="mt-14 border-t border-input/30 pt-8 text-center lg:mt-16">
+		<p class="text-muted-foreground">{assessmentPathFooter}</p>
 		<p class="mt-2 text-sm text-muted-foreground">
-			Details on the{" "}
 			<a href="/fees/" class="font-medium text-primary underline underline-offset-4">
-				fees page
-			</a>.
+				Fees and what is included
+			</a>
 		</p>
 	</Container>
 </Section>

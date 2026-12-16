@@ -32,7 +32,7 @@ const {
 				/>
 			)}
 			<span
-				class="relative z-[1] flex h-11 w-11 items-center justify-center rounded-full border-2 border-primary bg-card text-sm font-bold text-primary shadow-sm"
+				class="relative z-[1] flex h-11 w-11 items-center justify-center rounded-full border border-primary/50 bg-background text-sm font-semibold text-primary"
 				aria-hidden="true"
 			>
 				{index}
@@ -46,7 +46,7 @@ const {
 					</p>
 				)}
 				{showExperience && experience && (
-					<details class="path-details mt-3 rounded-[var(--radius-card)] border border-input/40 bg-card p-3">
+					<details class="path-details mt-3 border-t border-input/30 pt-3">
 						<summary class="cursor-pointer text-sm font-semibold text-primary">
 							What my child will experience
 						</summary>
@@ -60,7 +60,7 @@ const {
 	) : (
 		<li class="flex min-h-full flex-col border-t border-primary/12 pt-5 text-left">
 			<div class="mb-3 flex justify-center lg:justify-start">
-				<span class="flex h-11 w-11 items-center justify-center rounded-full border-2 border-primary bg-card text-sm font-bold text-primary shadow-sm">
+				<span class="flex h-11 w-11 items-center justify-center rounded-full border border-primary/50 bg-background text-sm font-semibold text-primary">
 					{index}
 				</span>
 			</div>
@@ -74,7 +74,7 @@ const {
 				</p>
 			)}
 			{showExperience && experience ? (
-				<details class="path-details mt-3 rounded-[var(--radius-card)] border border-input/40 bg-card p-2.5">
+				<details class="path-details mt-3 border-t border-input/30 pt-3">
 					<summary class="cursor-pointer text-xs font-semibold text-primary">
 						What my child will experience
 					</summary>

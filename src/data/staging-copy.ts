@@ -1,0 +1,210 @@
+/**
+ * Bracket-free staging filler until client copy. Swap per page at launch.
+ */
+
+export const CTA_BOOK = "Book a consultation";
+
+export const heroLead =
+	"You know your child. We will help you understand them and plan sensible next steps.";
+
+export const heroMeta = {
+	ages: "Ages served: to be confirmed",
+	wait: "Current wait time: to be confirmed",
+	format: "In person and virtual options: to be confirmed",
+};
+
+export const photoRoom =
+	"Clinic photography will appear here. The assessment room will be shown in daylight, without identifiable children.";
+
+export const routeAssessment =
+	"Learn how a child autism assessment works, what is included, and what you receive at the end.";
+export const routeTherapy =
+	"Ongoing psychotherapy for children and support for parents, with clear expectations for sessions and format.";
+
+export const parentWorries = [
+	"I notice patterns other people dismiss, and I am not sure where to start.",
+	"I worry about waitlists, school support, and how to explain this to my child.",
+	"I want a thorough process with plain language, not rushed labels.",
+];
+
+export const assessmentSteps = [
+	{
+		title: "Talk with us",
+		duration: "Length, format, and fee confirmed before you commit",
+		summary:
+			"A brief conversation to understand your concerns and whether an assessment is the right next step.",
+		experience:
+			"Details for families about how children are supported before the first in-person visit will be added here.",
+	},
+	{
+		title: "Parent interview",
+		duration: "Length and preparation guidance provided when you book",
+		summary:
+			"A structured interview about development, health, and daily life, with space for your questions.",
+		experience:
+			"How children wait, what they can bring, and how breaks are handled will be described here.",
+	},
+	{
+		title: "Time with your child",
+		duration: "Number and length of sessions confirmed for your child",
+		summary:
+			"Play-based and structured activities suited to your child's age and comfort, with pauses as needed.",
+		experience:
+			"What the room feels like, how staff introduce activities, and how sensory needs are supported.",
+	},
+	{
+		title: "School and other input",
+		duration: "When applicable, with your consent",
+		summary:
+			"Information from school or other providers may be requested to understand your child in context.",
+		experience:
+			"How information is collected and shared with you before it is included in the assessment.",
+	},
+	{
+		title: "Feedback meeting",
+		duration: "Scheduled after assessment activities are complete",
+		summary:
+			"A meeting to discuss findings, answer questions, and talk through recommended next steps.",
+		experience:
+			"Who typically attends, how findings are explained, and how children are involved when appropriate.",
+	},
+	{
+		title: "Your report and next steps",
+		duration: "Report turnaround stated in your fee information",
+		summary:
+			"A written report suitable for school, medical, and funding processes, explained in plain language.",
+		experience:
+			"How the report is delivered and what follow-up support is available through Kind Psychology.",
+	},
+] as const;
+
+export const assessmentFaq = [
+	{
+		question: "How long does a child autism assessment take?",
+		answer:
+			"Typical timelines and what happens in each stage are outlined on this page. Exact timing for your family is confirmed when you book.",
+	},
+	{
+		question: "What should we bring to the first visit?",
+		answer:
+			"A preparation checklist will be provided before your appointment. It will include any school reports or prior assessments you wish to share.",
+	},
+	{
+		question: "Can we use the report for school or funding?",
+		answer:
+			"Reports are written for clinical and educational planning. Specific uses depend on program requirements; we explain this at the feedback meeting.",
+	},
+];
+
+export const assessmentPathFooter =
+	"Total timeline and assessment fee will be stated here once confirmed. See the fees page for the latest information.";
+
+export const homePsychotherapyTeaser =
+	"Psychotherapy for children and support for parents, with attention to regulation, relationships, and practical goals. Session length and format are confirmed when you enquire.";
+
+export const homeFeesTeaser =
+	"Assessment and psychotherapy fees, what each fee includes, and how receipts are issued will be summarized here.";
+
+export const homeBookSection =
+	"Clinic address, transit and parking notes, and accessibility details will be listed here. A map link will be added when the location is published.";
+
+export const assessmentIntro =
+	"Child autism assessments for families in Toronto who want a careful, neuroaffirming process with clear communication at every step.";
+
+export const assessmentSections = {
+	whoFor:
+		"Families with questions about autism, development, or school and social concerns. Age ranges and referral questions accepted at intake will be listed here.",
+	signs:
+		"Common reasons parents reach out include differences in communication, sensory needs, routines, or social understanding. Specific language will be reviewed with the clinic.",
+	childExperience:
+		"The clinic room, pace of activities, break options, and sensory supports will be described here so children know what to expect.",
+	diagnosing:
+		"Information about the diagnosing clinician, college registration, and scope of practice will appear here.",
+	report:
+		"Report sections, plain-language summary, and typical uses for school and clinical follow-up will be outlined here.",
+	feesTimeline:
+		"Typical length of the assessment pathway and fee structure are on the fees page; a short summary will sit here.",
+};
+
+export const therapySections = {
+	who:
+		"Ages, presentations, and when therapy is a good fit will be described here once confirmed with the clinic.",
+	issues: "Themes commonly addressed in therapy will be listed in consultation with Dr. Scott-Row.",
+	approach:
+		"Therapeutic approach, collaboration with parents, and how goals are set will be summarized here.",
+	firstSession:
+		"What happens in a first session, including consent and planning, will be outlined here.",
+	format:
+		"In-person and virtual session options across Ontario will be confirmed here.",
+	parentSupport: "How parent sessions complement child therapy will be described here.",
+	afterAssessment:
+		"Support following a completed autism assessment, when offered, will be explained here.",
+};
+
+export const meetProvider = {
+	bio: "Registration with the College of Psychologists of Ontario, training background, and experience working with children and families will be expanded here.",
+	stance:
+		"Neuroaffirming and strengths-based language used in assessment and therapy will be stated here once finalized with the clinic.",
+};
+
+export const footerTagline =
+	"Kind Psychology · Toronto · Child autism assessments and psychotherapy";
+
+export const contact = {
+	lead: "Use the form for non-urgent enquiries. Response times and clinic hours will be listed here.",
+	phoneEmail: "Phone number and clinic email will appear here.",
+	location:
+		"Directions, transit, parking, and accessibility notes for the office will be added here.",
+	crisis:
+		"This form is not for emergencies. If you or someone else is in immediate danger, call 911 or go to the nearest emergency department.",
+	formUnavailable:
+		"The contact form is temporarily unavailable on this preview. Please check back or use the email address listed above when it is published.",
+	agePlaceholder: "Child's age or age range",
+	thankYou:
+		"Thank you for your message. You can expect a reply within the timeframe stated on this page once clinic hours are confirmed.",
+};
+
+export const feesSections = {
+	assessment: "Assessment fee amount will be published here.",
+	covers: "What the assessment fee includes, by stage, will be listed here.",
+	extras: "School meetings, letters, and other additional services will be described here.",
+	therapy: "Psychotherapy session fees and billing rhythm will be outlined here.",
+	receipts: "How receipts reflect registration and credentials for insurance purposes.",
+	deposits: "Deposits, payment methods, and any payment plans will be confirmed here.",
+	cancellations: "Cancellation and rescheduling policy will be stated here.",
+	tax: "General information about fees and taxes, not individual tax advice.",
+};
+
+export const privacySections = {
+	collect: "Personal health information collected through the clinic and website will be summarized in line with PHIPA.",
+	why: "Purposes for collecting and using personal health information will be explained here.",
+	who: "Circumstances in which information is shared, with consent or as required by law.",
+	storage: "How records are stored, protected, and retained.",
+	rights: "Your rights under PHIPA and how to make a request or complaint.",
+	confidentiality:
+		"How information is handled when parents, children, or teens are involved in care will be explained here.",
+	contact: "How to contact the clinic about privacy questions.",
+	analytics: "Use of cookies or analytics on this website, if any, will be disclosed here.",
+	commission: "Contact information for the Information and Privacy Commissioner of Ontario.",
+};
+
+export const aboutSections = {
+	registration: "College register link and registration number will be provided here.",
+	training: "Education and professional training background.",
+	experience: "Clinical experience with children, families, and schools.",
+	languages: "Languages offered for assessment and therapy.",
+	collaboration: "How Kind Psychology works with schools, physicians, and other professionals.",
+};
+
+export const therapyFaq = [
+	{
+		question: "Who do you see in psychotherapy?",
+		answer:
+			"Age ranges and presentations accepted in therapy will be listed here once confirmed with the clinic.",
+	},
+	{
+		question: "Are virtual sessions available?",
+		answer:
+			"Session format and whether virtual care is offered across Ontario will be confirmed here.",
+	},
+];

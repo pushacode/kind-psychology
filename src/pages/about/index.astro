@@ -3,6 +3,7 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 import MeetProvider from "../../components/site/MeetProvider.astro";
 import PageIntro from "../../components/site/PageIntro.astro";
 import PlaceholderSection from "../../components/site/PlaceholderSection.astro";
+import { aboutSections } from "../../data/staging-copy";
 ---
 
 <SiteLayout
@@ -16,18 +17,12 @@ import PlaceholderSection from "../../components/site/PlaceholderSection.astro";
 
 	<MeetProvider />
 
-	<PlaceholderSection
-		heading="Registration"
-		placeholder="[Placeholder: college register link and registration number.]"
-	/>
-	<PlaceholderSection heading="Training" placeholder="[Placeholder: training background.]" />
-	<PlaceholderSection
-		heading="Experience with children"
-		placeholder="[Placeholder: clinical experience.]"
-	/>
-	<PlaceholderSection heading="Languages" placeholder="[Placeholder: languages offered.]" />
+	<PlaceholderSection heading="Registration" placeholder={aboutSections.registration} />
+	<PlaceholderSection heading="Training" placeholder={aboutSections.training} />
+	<PlaceholderSection heading="Experience with children" placeholder={aboutSections.experience} />
+	<PlaceholderSection heading="Languages" placeholder={aboutSections.languages} />
 	<PlaceholderSection
 		heading="Professionals she works with"
-		placeholder="[Placeholder: schools, physicians, and other professionals.]"
+		placeholder={aboutSections.collaboration}
 	/>
 </SiteLayout>

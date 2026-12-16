@@ -3,6 +3,7 @@ import { Menu } from "lucide-astro";
 import SiteLogo from "./SiteLogo.astro";
 import Button from "../ui/Button.astro";
 import Container from "../ui/Container.astro";
+import { CTA_BOOK } from "../../data/staging-copy";
 
 const nav = [
 	{ href: "/autism-assessment/", label: "Autism assessment" },
@@ -48,7 +49,7 @@ const linkClass = (href: string) =>
 						}
 						<li class="mt-2 border-t border-input/30 pt-3">
 							<Button href="/contact/" class="w-full">
-								[Book a consultation]
+								{CTA_BOOK}
 							</Button>
 						</li>
 					</ul>
@@ -67,7 +68,7 @@ const linkClass = (href: string) =>
 				))
 			}
 			<Button href="/contact/" class="!min-h-11 !py-2 !text-sm">
-				[Book a consultation]
+				{CTA_BOOK}
 			</Button>
 		</nav>
 	</Container>

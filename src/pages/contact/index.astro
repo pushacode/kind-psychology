@@ -7,6 +7,7 @@ import PageIntro from "../../components/site/PageIntro.astro";
 import Container from "../../components/ui/Container.astro";
 import Prose from "../../components/ui/Prose.astro";
 import Section from "../../components/ui/Section.astro";
+import { contact } from "../../data/staging-copy";
 ---
 
 <SiteLayout
@@ -14,10 +15,7 @@ import Section from "../../components/ui/Section.astro";
 	description="Contact Kind Psychology in Toronto about autism assessment or psychotherapy."
 >
 	<LocalBusinessJsonLd slot="head" />
-	<PageIntro
-		h1="Contact Kind Psychology"
-		lead="[Placeholder: when she will reply and how to reach the clinic.]"
-	/>
+	<PageIntro h1="Contact Kind Psychology" lead={contact.lead} />
 
 	<Section>
 		<Container>
@@ -26,11 +24,9 @@ import Section from "../../components/ui/Section.astro";
 				<aside class="max-w-md">
 					<h2 class="type-h3 text-foreground">Clinic details</h2>
 					<Prose class="mt-4">
-						<p>[Placeholder: phone and email]</p>
+						<p>{contact.phoneEmail}</p>
 					</Prose>
-					<div
-						class="mt-6 flex gap-3 rounded-2xl border border-input/35 bg-secondary p-5"
-					>
+					<div class="mt-6 flex gap-3 border border-input/35 p-5">
 						<MapPin
 							class="mt-0.5 shrink-0 text-primary"
 							size={22}
@@ -41,14 +37,10 @@ import Section from "../../components/ui/Section.astro";
 							<strong class="font-semibold text-foreground">347 Jane Street, Suite No. 6</strong>
 							<br />
 							Toronto
-							<p class="mt-3">
-								[Placeholder: transit, parking, accessibility, sensory notes]
-							</p>
+							<p class="mt-3">{contact.location}</p>
 						</div>
 					</div>
-					<p class="mt-6 text-sm text-muted-foreground">
-						[Placeholder: crisis resources — do not use this form for emergencies.]
-					</p>
+					<p class="mt-6 text-sm text-muted-foreground">{contact.crisis}</p>
 				</aside>
 			</div>
 		</Container>

@@ -44,14 +44,14 @@ const showExperience = (i: number) => variant === "full" || i < 3;
 		<div class="hidden lg:block" aria-label="Assessment steps">
 			<div class="relative px-2">
 				<div
-					class="pointer-events-none absolute top-[1.375rem] right-[6%] left-[6%] h-0.5 bg-primary/28"
+					class="pointer-events-none absolute top-[1.375rem] right-[8%] left-[8%] h-px bg-primary/30"
 					aria-hidden="true"
 				/>
 				<ul class="relative grid grid-cols-6 gap-2">
 					{
 						steps.map((_, i) => (
 							<li class="flex justify-center">
-								<span class="flex h-11 w-11 items-center justify-center rounded-full border-2 border-primary bg-card text-sm font-bold text-primary shadow-sm">
+								<span class="flex h-11 w-11 items-center justify-center rounded-full border border-primary/50 bg-background text-sm font-semibold text-primary">
 									{i + 1}
 								</span>
 							</li>

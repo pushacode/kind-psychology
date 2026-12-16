@@ -8,71 +8,62 @@ import Button from "../../components/ui/Button.astro";
 import Container from "../../components/ui/Container.astro";
 import Section from "../../components/ui/Section.astro";
 import { assessmentFaqPlaceholders } from "../../data/faq-placeholders";
+import { assessmentIntro, assessmentSections, CTA_BOOK } from "../../data/staging-copy";
 ---
 
 <SiteLayout
 	title="Child autism assessment in Toronto"
 	description="Child autism assessment in Toronto at Kind Psychology."
 >
-	<PageIntro
-		h1="Child autism assessment in Toronto"
-		lead="[Placeholder: who this assessment is for and how Kind Psychology supports families.]"
-	/>
+	<PageIntro h1="Child autism assessment in Toronto" lead={assessmentIntro} />
 
 	<PlaceholderSection
 		id="who-for"
-		tone="background"
 		heading="Who it's for"
-		placeholder="[Placeholder: ages, concerns, and when parents reach out.]"
+		placeholder={assessmentSections.whoFor}
 	/>
 
 	<PlaceholderSection
 		id="signs"
-		tone="secondary"
 		heading="Signs parents notice"
-		placeholder="[Placeholder: common worries — confirm language with client.]"
+		placeholder={assessmentSections.signs}
 	/>
 
 	<AssessmentPath variant="full" />
 
 	<PlaceholderSection
 		id="child-experience"
-		tone="card"
 		heading="What your child will experience"
-		placeholder="[Placeholder: room, activities, breaks, sensory supports.]"
+		placeholder={assessmentSections.childExperience}
 	/>
 
 	<PlaceholderSection
 		id="diagnosing"
-		tone="background"
 		heading="Who diagnoses"
-		placeholder="[diagnosing clinician and college]"
+		placeholder={assessmentSections.diagnosing}
 	/>
 
 	<PlaceholderSection
 		id="report"
-		tone="secondary"
 		heading="What's in the report"
-		placeholder="[Placeholder: report contents and uses.]"
+		placeholder={assessmentSections.report}
 	/>
 
 	<PlaceholderSection
 		id="fees-timeline"
-		tone="card"
 		heading="Fee and timeline"
-		placeholder="[Placeholder: fee and timeline — see /fees/.]"
+		placeholder={assessmentSections.feesTimeline}
 	/>
 
 	<FaqList
 		id="faq"
 		heading="Questions parents ask"
-		tone="background"
 		items={[...assessmentFaqPlaceholders]}
 	/>
 
-	<Section tone="card">
+	<Section class="border-t border-primary/8">
 		<Container width="prose" class="text-center md:text-left">
-			<Button href="/contact/">[Book a free consultation]</Button>
+			<Button href="/contact/">{CTA_BOOK}</Button>
 		</Container>
 	</Section>
 </SiteLayout>

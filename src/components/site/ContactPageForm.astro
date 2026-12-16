@@ -1,5 +1,6 @@
 ---
 import { Mail, Phone } from "lucide-astro";
+import { contact } from "../../data/staging-copy";
 
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
 ---
@@ -15,7 +16,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
 	{
 		!siteKey ? (
 			<p class="text-muted-foreground" role="status">
-				[Placeholder: form unavailable until Turnstile preview keys are set on staging.]
+				{contact.formUnavailable}
 			</p>
 		) : (
 			<form
@@ -89,7 +90,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
 						type="text"
 						required
 						class="field-input"
-						placeholder="[Placeholder: age or range]"
+						placeholder={contact.agePlaceholder}
 					/>
 				</div>
 				<div>
