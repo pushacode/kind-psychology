@@ -1,0 +1,195 @@
+---
+import type { AstroComponentFactory } from "astro/runtime/server/index.js";
+import { ArrowRight, FileText, HeartHandshake, Receipt, ShieldCheck, Sparkles, Users } from "lucide-astro";
+import Button from "../ui/Button.astro";
+import Container from "../ui/Container.astro";
+import Section from "../ui/Section.astro";
+import SitePanel from "../ui/SitePanel.astro";
+
+interface Highlight {
+	label: string;
+	text: string;
+}
+
+interface Props {
+	id: string;
+	eyebrow: string;
+	title: string;
+	body: string;
+	href: string;
+	linkLabel: string;
+	highlights: readonly Highlight[];
+	variant: "therapy" | "fees";
+}
+
+const { id, eyebrow, title, body, href, linkLabel, highlights, variant } = Astro.props;
+
+const iconSet: Record<typeof variant, AstroComponentFactory[]> = {
+	therapy: [Sparkles, Users, HeartHandshake],
+	fees: [Receipt, FileText, ShieldCheck],
+};
+
+const icons = iconSet[variant];
+---
+
+<Section class="border-t border-primary/8" aria-labelledby={id}>
+	<Container>
+		<SitePanel class="home-service-teaser">
+			<div class="home-service-teaser__lead">
+				<p class="home-section-eyebrow">{eyebrow}</p>
+				<h2 id={id} class="type-h2 max-w-[36rem]">
+					{title}
+				</h2>
+				<p class="mt-4 max-w-[40rem] text-muted-foreground leading-relaxed">{body}</p>
+				<div class="mt-6">
+					<Button href={href} variant="link" class="!inline-flex items-center gap-1.5">
+						{linkLabel}
+						<ArrowRight size={16} stroke-width={2} aria-hidden="true" />
+					</Button>
+				</div>
+			</div>
+
+			<div class="home-service-teaser__rail" role="list">
+				{
+					highlights.map((item, i) => {
+						const Icon = icons[i] ?? FileText;
+						return (
+							<a href={href} class="home-service-card" role="listitem">
+								<span class="home-service-card__icon" aria-hidden="true">
+									<Icon size={18} stroke-width={1.75} />
+								</span>
+								<span class="home-service-card__copy">
+									<span class="home-service-card__label">{item.label}</span>
+									<span class="home-service-card__text">{item.text}</span>
+								</span>
+								<ArrowRight
+									class="home-service-card__arrow"
+									size={16}
+									stroke-width={2}
+									aria-hidden="true"
+								/>
+							</a>
+						);
+					})
+				}
+			</div>
+		</SitePanel>
+	</Container>
+</Section>
+
+<style>
+	.home-service-teaser {
+		padding: 1.75rem 1.25rem 1.25rem;
+	}
+
+	@media (min-width: 640px) {
+		.home-service-teaser {
+			padding: 2.25rem 2rem 1.5rem;
+		}
+	}
+
+	.home-service-teaser__lead {
+		max-width: 46rem;
+		padding-bottom: 1.25rem;
+		border-bottom: 1px solid color-mix(in srgb, var(--color-input) 28%, transparent);
+	}
+
+	.home-service-teaser__rail {
+		display: grid;
+		gap: 0;
+		margin-top: 0;
+	}
+
+	@media (min-width: 768px) {
+		.home-service-teaser__rail {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	.home-service-card {
+		display: grid;
+		grid-template-columns: auto 1fr auto;
+		gap: 0.75rem;
+		align-items: start;
+		padding: 1rem 0.25rem;
+		text-decoration: none;
+		color: inherit;
+		border-top: 1px solid color-mix(in srgb, var(--color-input) 22%, transparent);
+		transition:
+			background-color 0.2s ease,
+			border-color 0.2s ease;
+	}
+
+	@media (min-width: 768px) {
+		.home-service-card {
+			border-top: none;
+			border-right: 1px solid color-mix(in srgb, var(--color-input) 22%, transparent);
+			padding: 1.25rem 1rem 0.5rem;
+		}
+
+		.home-service-card:last-child {
+			border-right: none;
+		}
+	}
+
+	.home-service-card:hover,
+	.home-service-card:focus-visible {
+		background: color-mix(in srgb, var(--color-secondary) 45%, var(--color-card));
+		outline: none;
+	}
+
+	.home-service-card__icon {
+		display: flex;
+		height: 2.25rem;
+		width: 2.25rem;
+		align-items: center;
+		justify-content: center;
+		border-radius: 0.5rem;
+		border: 1px solid color-mix(in srgb, var(--color-primary) 18%, transparent);
+		background: color-mix(in srgb, var(--color-secondary) 50%, var(--color-card));
+		color: var(--color-primary);
+	}
+
+	.home-service-card__copy {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		min-width: 0;
+	}
+
+	.home-service-card__label {
+		font-family: var(--font-sans);
+		font-size: 0.8125rem;
+		font-weight: 700;
+		color: var(--color-foreground);
+	}
+
+	.home-service-card__text {
+		font-size: 0.8125rem;
+		line-height: 1.45;
+		color: var(--color-muted-foreground);
+	}
+
+	.home-service-card__arrow {
+		margin-top: 0.35rem;
+		color: var(--color-primary);
+		opacity: 0;
+		transform: translateX(-4px);
+		transition:
+			opacity 0.2s ease,
+			transform 0.2s ease;
+	}
+
+	.home-service-card:hover .home-service-card__arrow,
+	.home-service-card:focus-visible .home-service-card__arrow {
+		opacity: 1;
+		transform: translateX(0);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.home-service-card__arrow {
+			opacity: 1;
+			transform: none;
+		}
+	}
+</style>

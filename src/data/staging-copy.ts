@@ -27,6 +27,45 @@ export const parentWorries = [
 	"I want a thorough process with plain language, not rushed labels.",
 ];
 
+export const parentWorryIntro =
+	"Parents often arrive unsure whether they are overreacting or finally naming something important. These are the themes we hear most.";
+
+export const parentWorryItems = [
+	{ label: "Where to start", quote: parentWorries[0] },
+	{ label: "Support and timing", quote: parentWorries[1] },
+	{ label: "Clarity over speed", quote: parentWorries[2] },
+] as const;
+
+export const homeTherapyHighlights = [
+	{
+		label: "Regulation",
+		text: "Attention to nervous systems, emotions, and what helps your child feel safe.",
+	},
+	{
+		label: "Relationships",
+		text: "Work that includes family context, school, and the stories you already carry.",
+	},
+	{
+		label: "Practical goals",
+		text: "Session length and format confirmed up front, with goals you can recognize week to week.",
+	},
+] as const;
+
+export const homeFeesHighlights = [
+	{
+		label: "Assessment fee",
+		text: "What the autism assessment includes, stated before you commit.",
+	},
+	{
+		label: "Therapy sessions",
+		text: "How psychotherapy is billed and what appears on receipts.",
+	},
+	{
+		label: "Insurance",
+		text: "Information for submitting claims, without promising specific coverage.",
+	},
+] as const;
+
 export const assessmentSteps = [
 	{
 		title: "Talk with us",

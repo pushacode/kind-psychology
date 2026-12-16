@@ -4,18 +4,16 @@ import WebSiteJsonLd from "../components/seo/WebSiteJsonLd.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import AssessmentPath from "../components/site/AssessmentPath.astro";
 import HeroHome from "../components/site/HeroHome.astro";
+import HomeBookCta from "../components/site/HomeBookCta.astro";
+import HomeParentWorries from "../components/site/HomeParentWorries.astro";
+import HomeServiceTeaser from "../components/site/HomeServiceTeaser.astro";
 import MeetProvider from "../components/site/MeetProvider.astro";
 import TwoRoutes from "../components/site/TwoRoutes.astro";
-import Button from "../components/ui/Button.astro";
-import Container from "../components/ui/Container.astro";
-import Prose from "../components/ui/Prose.astro";
-import Section from "../components/ui/Section.astro";
 import {
-	CTA_BOOK,
-	homeBookSection,
+	homeFeesHighlights,
 	homeFeesTeaser,
 	homePsychotherapyTeaser,
-	parentWorries,
+	homeTherapyHighlights,
 } from "../data/staging-copy";
 ---
 
@@ -29,70 +27,33 @@ import {
 
 	<TwoRoutes />
 
-	<Section class="border-t border-primary/8" aria-labelledby="parent-worries-heading">
-		<Container width="prose">
-			<h2 id="parent-worries-heading" class="type-h2">
-				Parent worries, in their own words
-			</h2>
-			<ul class="mt-8 space-y-6">
-				{
-					parentWorries.map((quote) => (
-						<li>
-							<blockquote class="text-muted-foreground italic">"{quote}"</blockquote>
-						</li>
-					))
-				}
-			</ul>
-		</Container>
-	</Section>
+	<HomeParentWorries />
 
 	<AssessmentPath variant="short" />
 
-	<Section class="border-t border-primary/8" aria-labelledby="psychotherapy-teaser">
-		<Container width="prose">
-			<h2 id="psychotherapy-teaser" class="type-h2">
-				Psychotherapy
-			</h2>
-			<Prose class="mt-5">
-				<p>{homePsychotherapyTeaser}</p>
-			</Prose>
-			<div class="mt-6">
-				<Button href="/psychotherapy/" variant="link">
-					Psychotherapy in Toronto
-				</Button>
-			</div>
-		</Container>
-	</Section>
+	<HomeServiceTeaser
+		id="psychotherapy-teaser"
+		eyebrow="Ongoing support"
+		title="Psychotherapy"
+		body={homePsychotherapyTeaser}
+		href="/psychotherapy/"
+		linkLabel="Psychotherapy in Toronto"
+		highlights={homeTherapyHighlights}
+		variant="therapy"
+	/>
 
 	<MeetProvider compact />
 
-	<Section class="border-t border-primary/8" aria-labelledby="fee-teaser">
-		<Container width="prose">
-			<h2 id="fee-teaser" class="type-h2">
-				Fees
-			</h2>
-			<Prose class="mt-5">
-				<p>{homeFeesTeaser}</p>
-			</Prose>
-			<div class="mt-6">
-				<Button href="/fees/" variant="link">
-					Autism assessment fees in Toronto
-				</Button>
-			</div>
-		</Container>
-	</Section>
+	<HomeServiceTeaser
+		id="fee-teaser"
+		eyebrow="Transparent fees"
+		title="Fees"
+		body={homeFeesTeaser}
+		href="/fees/"
+		linkLabel="Autism assessment fees in Toronto"
+		highlights={homeFeesHighlights}
+		variant="fees"
+	/>
 
-	<Section class="border-t border-primary/8" aria-labelledby="book-section">
-		<Container width="prose" class="text-center md:text-left">
-			<h2 id="book-section" class="type-h2">
-				Book a consultation
-			</h2>
-			<Prose class="mt-5">
-				<p>{homeBookSection}</p>
-			</Prose>
-			<div class="mt-8">
-				<Button href="/contact/">{CTA_BOOK}</Button>
-			</div>
-		</Container>
-	</Section>
+	<HomeBookCta />
 </SiteLayout>

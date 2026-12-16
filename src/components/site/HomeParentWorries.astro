@@ -1,0 +1,119 @@
+---
+import Container from "../ui/Container.astro";
+import Section from "../ui/Section.astro";
+import SitePanel from "../ui/SitePanel.astro";
+import { parentWorryIntro, parentWorryItems } from "../../data/staging-copy";
+---
+
+<Section class="border-t border-primary/8" aria-labelledby="parent-worries-heading">
+	<Container>
+		<SitePanel variant="muted" class="home-parent-worries">
+			<div class="home-parent-worries__grid">
+				<div class="home-parent-worries__intro">
+					<p class="home-section-eyebrow">What we hear</p>
+					<h2 id="parent-worries-heading" class="type-h2">
+						Parent worries, in their own words
+					</h2>
+					<p class="mt-4 text-muted-foreground leading-relaxed">{parentWorryIntro}</p>
+				</div>
+				<ul class="home-parent-worries__quotes">
+					{
+						parentWorryItems.map((item, i) => (
+							<li class="home-quote-card">
+								<p class="home-quote-card__label">{item.label}</p>
+								<p class="home-quote-card__index" aria-hidden="true">
+									{String(i + 1).padStart(2, "0")}
+								</p>
+								<blockquote class="home-quote-card__quote">
+									<p>{item.quote}</p>
+								</blockquote>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</SitePanel>
+	</Container>
+</Section>
+
+<style>
+	.home-parent-worries {
+		padding: 1.75rem 1.25rem;
+	}
+
+	@media (min-width: 640px) {
+		.home-parent-worries {
+			padding: 2.25rem 2rem;
+		}
+	}
+
+	.home-parent-worries__grid {
+		display: grid;
+		gap: 2rem;
+	}
+
+	@media (min-width: 1024px) {
+		.home-parent-worries__grid {
+			grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+			gap: 2.5rem;
+			align-items: start;
+		}
+	}
+
+	.home-parent-worries__intro {
+		max-width: 32rem;
+	}
+
+	.home-parent-worries__quotes {
+		display: grid;
+		gap: 0.75rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.home-quote-card {
+		position: relative;
+		border-radius: 0.875rem;
+		border: 1px solid color-mix(in srgb, var(--color-input) 30%, transparent);
+		background: var(--color-card);
+		padding: 1rem 1.125rem 1.125rem;
+		box-shadow:
+			0 1px 0 color-mix(in srgb, white 88%, transparent) inset,
+			0 10px 24px -18px color-mix(in srgb, var(--color-primary) 28%, transparent);
+	}
+
+	.home-quote-card__label {
+		font-family: var(--font-sans);
+		font-size: 0.6875rem;
+		font-weight: 700;
+		letter-spacing: 0.07em;
+		text-transform: uppercase;
+		color: var(--color-primary);
+	}
+
+	.home-quote-card__index {
+		position: absolute;
+		top: 0.875rem;
+		right: 1rem;
+		font-family: var(--font-sans);
+		font-size: 0.75rem;
+		font-weight: 600;
+		color: color-mix(in srgb, var(--color-muted-foreground) 70%, transparent);
+	}
+
+	.home-quote-card__quote {
+		margin: 0.75rem 0 0;
+		font-size: 0.9375rem;
+		line-height: 1.55;
+		color: var(--color-foreground);
+	}
+
+	.home-quote-card__quote p::before {
+		content: open-quote;
+	}
+
+	.home-quote-card__quote p::after {
+		content: close-quote;
+	}
+</style>
