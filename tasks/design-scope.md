@@ -123,7 +123,7 @@ Map tokens to Tailwind v4 `@theme` in `src/styles/global.css` (or CSS variables 
 
 | Topic | Current repo | `DESIGN.md` §11 | Staging recommendation |
 |-------|----------------|-----------------|------------------------|
-| Framework | Astro static + Tailwind v4 | shadcn if React islands | **MVP:** Astro + Tailwind + native `<details>`, minimal JS. **Phase 2:** add `@astrojs/react` + shadcn only if client approves |
+| Framework | Astro static + Tailwind v4 | shadcn if React islands | **Locked:** Astro + Tailwind; **no app JS** on content pages; **Turnstile only on `/contact/`** (see `tasks/crawlable-static-plan.md`). Staging `noindex`; prod indexable at launch. |
 | Contact (production coming soon) | `ContactForm.astro` + Turnstile + Resend | — | **Keep on `main` only** |
 | Contact (full site) | — | Short form §9 | **New** `ContactPageForm` on staging: parent name, email or phone, child age, optional message; Turnstile + Resend; **no** health/diagnostic fields |
 | Functions | `functions/api/contact.ts` | — | Extend or add route for staging form shape when built |

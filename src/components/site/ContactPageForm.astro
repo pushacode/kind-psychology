@@ -15,7 +15,23 @@ const labelClass = "mb-1.5 block text-sm font-medium text-foreground";
 				[Placeholder: form unavailable until Turnstile preview keys are set on staging.]
 			</p>
 		) : (
-			<form id="contact-page-form" class="max-w-xl space-y-5" novalidate>
+			<form
+				method="post"
+				action="/api/contact"
+				class="max-w-xl space-y-5"
+				enctype="multipart/form-data"
+			>
+				<input type="hidden" name="form_version" value="full_site" />
+				<div class="sr-only" aria-hidden="true">
+					<label for="contact-website">Website</label>
+					<input
+						id="contact-website"
+						name="website"
+						type="text"
+						tabindex="-1"
+						autocomplete="off"
+					/>
+				</div>
 				<div>
 					<label for="parent-name" class={labelClass}>
 						Parent or guardian name <span class="text-primary">*</span>
@@ -31,7 +47,7 @@ const labelClass = "mb-1.5 block text-sm font-medium text-foreground";
 				</div>
 				<div>
 					<label for="contact-email" class={labelClass}>
-						Email <span class="text-primary">*</span>
+						Email
 					</label>
 					<input
 						id="contact-email"
@@ -71,7 +87,8 @@ const labelClass = "mb-1.5 block text-sm font-medium text-foreground";
 				</div>
 				<div>
 					<label for="contact-message" class={labelClass}>
-						What&apos;s on your mind? <span class="text-muted-foreground">(optional)</span>
+						What&apos;s on your mind?{" "}
+						<span class="text-muted-foreground">(optional)</span>
 					</label>
 					<textarea
 						id="contact-message"
@@ -81,16 +98,14 @@ const labelClass = "mb-1.5 block text-sm font-medium text-foreground";
 						maxlength={500}
 					></textarea>
 				</div>
-				<div id="contact-page-turnstile" data-sitekey={siteKey}></div>
-				<p
-					id="contact-page-status"
-					class="hidden text-sm"
-					role="status"
-					aria-live="polite"
-				></p>
+				<div
+					class="cf-turnstile"
+					data-sitekey={siteKey}
+					data-action="contact"
+				></div>
 				<button
 					type="submit"
-					class="min-h-11 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-deep disabled:opacity-60"
+					class="min-h-11 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-deep"
 				>
 					Send message
 				</button>
@@ -99,72 +114,13 @@ const labelClass = "mb-1.5 block text-sm font-medium text-foreground";
 	}
 </section>
 
-<script
-	is:inline
-	src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
-	defer></script>
-<script is:inline define:vars={{ siteKey }}>
-	(function () {
-		if (!siteKey) return;
-		const form = document.getElementById("contact-page-form");
-		const container = document.getElementById("contact-page-turnstile");
-		const statusEl = document.getElementById("contact-page-status");
-		const submitBtn = form?.querySelector('button[type="submit"]');
-		if (!form || !container || !statusEl || !submitBtn) return;
-
-		let widgetId;
-
-		function renderWidget() {
-			if (!window.turnstile || widgetId !== undefined) return;
-			widgetId = window.turnstile.render(container, {
-				sitekey: siteKey,
-				action: "contact",
-			});
-		}
-
-		if (window.turnstile) renderWidget();
-		else {
-			const s = document.querySelector('script[src*="turnstile/v0/api.js"]');
-			s?.addEventListener("load", renderWidget, { once: true });
-		}
-
-		form.addEventListener("submit", async (event) => {
-			event.preventDefault();
-			const email = form.querySelector("#contact-email")?.value?.trim();
-			const phone = form.querySelector("#contact-phone")?.value?.trim();
-			if (!email && !phone) {
-				statusEl.textContent = "Please enter an email or phone number.";
-				statusEl.classList.remove("hidden");
-				statusEl.classList.add("text-red-800");
-				return;
-			}
-			if (!form.checkValidity()) {
-				form.reportValidity();
-				return;
-			}
-			submitBtn.disabled = true;
-			statusEl.classList.add("hidden");
-			try {
-				const res = await fetch("/api/contact", {
-					method: "POST",
-					body: new FormData(form),
-				});
-				const data = await res.json().catch(() => ({}));
-				if (!res.ok) {
-					statusEl.textContent =
-						data.error || "Something went wrong. Please try again.";
-					statusEl.classList.remove("hidden");
-					statusEl.classList.add("text-red-800");
-					return;
-				}
-				window.location.href = "/contact/thank-you/";
-			} catch {
-				statusEl.textContent = "Network error. Please try again.";
-				statusEl.classList.remove("hidden");
-				statusEl.classList.add("text-red-800");
-			} finally {
-				submitBtn.disabled = false;
-			}
-		});
-	})();
-</script>
+{
+	siteKey ? (
+		<script
+			is:inline
+			src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+			async
+			defer
+		/>
+	) : null
+}

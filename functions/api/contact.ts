@@ -12,6 +12,8 @@ type PagesContext = {
 };
 
 const MAX_ENQUIRY_LENGTH = 500;
+const DEFAULT_HOSTNAMES =
+	"kindpsychology.ca,www.kindpsychology.ca,staging.kind-psychology.pages.dev";
 
 const HEAR_ABOUT_LABELS: Record<string, string> = {
 	google: "Google search",
@@ -32,6 +34,44 @@ function json(data: unknown, status = 200): Response {
 	});
 }
 
+function wantsHtmlResponse(request: Request): boolean {
+	const dest = request.headers.get("Sec-Fetch-Dest");
+	if (dest === "document") return true;
+	const accept = request.headers.get("Accept") ?? "";
+	return accept.includes("text/html") && !accept.includes("application/json");
+}
+
+function htmlPage(title: string, body: string, status = 400): Response {
+	return new Response(
+		`<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title></head><body style="font-family:system-ui,sans-serif;max-width:32rem;margin:2rem auto;padding:0 1rem;line-height:1.5"><h1>${title}</h1>${body}<p style="margin-top:1.5rem"><a href="/contact/">Back to contact</a></p></body></html>`,
+		{
+			status,
+			headers: { "Content-Type": "text/html; charset=utf-8" },
+		},
+	);
+}
+
+function respondError(
+	request: Request,
+	message: string,
+	status: number,
+): Response {
+	if (wantsHtmlResponse(request)) {
+		return htmlPage("Message not sent", `<p>${message}</p>`, status);
+	}
+	return json({ error: message }, status);
+}
+
+function respondSuccess(request: Request): Response {
+	if (wantsHtmlResponse(request)) {
+		return new Response(null, {
+			status: 303,
+			headers: { Location: "/contact/thank-you/" },
+		});
+	}
+	return json({ ok: true });
+}
+
 export const onRequestPost = async ({
 	request,
 	env,
@@ -42,20 +82,22 @@ export const onRequestPost = async ({
 		secFetchSite !== "same-origin" &&
 		secFetchSite !== "none"
 	) {
-		return json({ error: "Forbidden" }, 403);
+		return respondError(request, "Forbidden", 403);
 	}
 
 	const form = await request.formData();
+
+	if (String(form.get("website") ?? "").trim()) {
+		return respondSuccess(request);
+	}
+
 	const token = form.get("cf-turnstile-response");
 	if (typeof token !== "string" || !token) {
-		return json({ error: "Turnstile required" }, 400);
+		return respondError(request, "Verification required. Please try again.", 400);
 	}
 
 	const hostnames = new Set(
-		(
-			env.TURNSTILE_HOSTNAMES ??
-			"kindpsychology.ca,www.kindpsychology.ca"
-		)
+		(env.TURNSTILE_HOSTNAMES ?? DEFAULT_HOSTNAMES)
 			.split(",")
 			.map((h) => h.trim())
 			.filter(Boolean),
@@ -83,33 +125,77 @@ export const onRequestPost = async ({
 	if (
 		!verifyRes.ok ||
 		!verify.success ||
-		verify.action !== "contact" ||
+		(verify.action && verify.action !== "contact") ||
 		!verify.hostname ||
 		!hostnames.has(verify.hostname)
 	) {
-		return json({ error: "Verification failed" }, 403);
+		return respondError(request, "Verification failed. Please try again.", 403);
 	}
 
+	const formVersion = String(form.get("form_version") ?? "coming_soon").trim();
 	const name = String(form.get("name") ?? "").trim();
 	const email = String(form.get("email") ?? "").trim();
 	const phone = String(form.get("phone") ?? "").trim();
 	const enquiry = String(form.get("enquiry") ?? "").trim();
 	const hearAbout = String(form.get("hear_about") ?? "").trim();
+	const childAge = String(form.get("child_age") ?? "").trim();
 
-	if (!name || !email || !phone || !enquiry || !hearAbout) {
-		return json({ error: "All fields are required" }, 400);
-	}
-	if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-		return json({ error: "Invalid email" }, 400);
-	}
-	if (enquiry.length > MAX_ENQUIRY_LENGTH) {
-		return json({ error: "Enquiry is too long" }, 400);
-	}
-	if (!HEAR_ABOUT_LABELS[hearAbout]) {
-		return json({ error: "Invalid selection" }, 400);
-	}
+	let emailBody: string;
+	let subject: string;
 
-	const hearAboutLabel = HEAR_ABOUT_LABELS[hearAbout];
+	if (formVersion === "full_site") {
+		if (!name || !childAge) {
+			return respondError(request, "Name and child's age are required.", 400);
+		}
+		if (!email && !phone) {
+			return respondError(
+				request,
+				"Please provide an email or phone number.",
+				400,
+			);
+		}
+		if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+			return respondError(request, "Invalid email address.", 400);
+		}
+		if (enquiry.length > MAX_ENQUIRY_LENGTH) {
+			return respondError(request, "Message is too long.", 400);
+		}
+
+		subject = `Clinic contact: ${name}`;
+		emailBody = [
+			`Parent/guardian: ${name}`,
+			`Child's age: ${childAge}`,
+			`Email: ${email || "—"}`,
+			`Phone: ${phone || "—"}`,
+			"",
+			enquiry ? `Message:\n${enquiry}` : "(No optional message provided)",
+		].join("\n");
+	} else {
+		if (!name || !email || !phone || !enquiry || !hearAbout) {
+			return respondError(request, "All fields are required.", 400);
+		}
+		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+			return respondError(request, "Invalid email address.", 400);
+		}
+		if (enquiry.length > MAX_ENQUIRY_LENGTH) {
+			return respondError(request, "Enquiry is too long.", 400);
+		}
+		if (!HEAR_ABOUT_LABELS[hearAbout]) {
+			return respondError(request, "Invalid selection.", 400);
+		}
+
+		const hearAboutLabel = HEAR_ABOUT_LABELS[hearAbout];
+		subject = `Clinic enquiry: ${name}`;
+		emailBody = [
+			`Name: ${name}`,
+			`Email: ${email}`,
+			`Phone: ${phone}`,
+			`How they heard about us: ${hearAboutLabel}`,
+			"",
+			"Enquiry:",
+			enquiry,
+		].join("\n");
+	}
 
 	const resendRes = await fetch("https://api.resend.com/emails", {
 		method: "POST",
@@ -120,23 +206,19 @@ export const onRequestPost = async ({
 		body: JSON.stringify({
 			from: env.RESEND_FROM_EMAIL,
 			to: [env.CONTACT_TO_EMAIL],
-			reply_to: email,
-			subject: `Clinic enquiry: ${name}`,
-			text: [
-				`Name: ${name}`,
-				`Email: ${email}`,
-				`Phone: ${phone}`,
-				`How they heard about us: ${hearAboutLabel}`,
-				"",
-				"Enquiry:",
-				enquiry,
-			].join("\n"),
+			...(email ? { reply_to: email } : {}),
+			subject,
+			text: emailBody,
 		}),
 	});
 
 	if (!resendRes.ok) {
-		return json({ error: "Could not send message" }, 502);
+		return respondError(
+			request,
+			"Could not send your message. Please try again later.",
+			502,
+		);
 	}
 
-	return json({ ok: true });
+	return respondSuccess(request);
 };

@@ -9,26 +9,58 @@ const nav = [
 ];
 
 const currentPath = Astro.url.pathname;
+
+const linkClass = (href: string) =>
+	[
+		"block py-2 text-foreground underline-offset-4 hover:underline sm:inline sm:py-0",
+		currentPath.startsWith(href) && "font-semibold text-primary",
+	]
+		.filter(Boolean)
+		.join(" ");
 ---
 
 <header class="border-b border-primary/10 bg-background">
-	<div
-		class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 py-4 sm:py-5"
-	>
-		<SiteLogo />
+	<div class="mx-auto max-w-[1200px] px-6 py-4 sm:py-5">
+		<div class="flex items-center justify-between gap-4">
+			<SiteLogo />
+			<details class="group relative md:hidden">
+				<summary
+					class="flex min-h-11 cursor-pointer list-none items-center rounded-md border border-input/60 px-4 text-sm font-semibold text-primary marker:content-none"
+				>
+					Menu
+				</summary>
+				<div
+					class="absolute top-full right-0 left-0 z-50 mt-2 rounded-xl border border-input/40 bg-card p-4 shadow-sm"
+				>
+					<ul class="flex flex-col gap-1">
+						{
+							nav.map((item) => (
+								<li>
+									<a href={item.href} class={linkClass(item.href)}>
+										{item.label}
+									</a>
+								</li>
+							))
+						}
+						<li class="mt-2 border-t border-input/30 pt-3">
+							<a
+								href="/contact/"
+								class="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground hover:bg-deep"
+							>
+								[Book a consultation]
+							</a>
+						</li>
+					</ul>
+				</div>
+			</details>
+		</div>
 		<nav
-			class="flex w-full flex-wrap items-center gap-x-5 gap-y-2 text-[0.9375rem] sm:ml-auto sm:w-auto sm:text-base"
+			class="mt-4 hidden flex-wrap items-center gap-x-5 gap-y-2 text-[0.9375rem] md:flex md:text-base"
 			aria-label="Main"
 		>
 			{
 				nav.map((item) => (
-					<a
-						href={item.href}
-						class:list={[
-							"text-foreground underline-offset-4 hover:underline",
-							currentPath.startsWith(item.href) && "font-semibold text-primary",
-						]}
-					>
+					<a href={item.href} class={linkClass(item.href)}>
 						{item.label}
 					</a>
 				))
@@ -42,3 +74,9 @@ const currentPath = Astro.url.pathname;
 		</nav>
 	</div>
 </header>
+
+<style>
+	summary::-webkit-details-marker {
+		display: none;
+	}
+</style>

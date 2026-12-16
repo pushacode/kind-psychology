@@ -6,6 +6,7 @@ import SiteHeader from "../components/site/SiteHeader.astro";
 interface Props {
 	title?: string;
 	description?: string;
+	/** Force noindex (e.g. thank-you) even when site is indexable. */
 	noindex?: boolean;
 }
 
@@ -13,8 +14,17 @@ const {
 	title = "Kind Psychology",
 	description =
 		"Child autism assessments and psychotherapy in Toronto. Kind Psychology.",
-	noindex = true,
+	noindex = false,
 } = Astro.props;
+
+const indexable = import.meta.env.PUBLIC_INDEXABLE === "true";
+const siteOrigin =
+	import.meta.env.PUBLIC_SITE_ORIGIN ?? "https://kindpsychology.ca";
+const pathname = Astro.url.pathname.endsWith("/")
+	? Astro.url.pathname
+	: `${Astro.url.pathname}/`;
+const canonical = new URL(pathname, siteOrigin).href;
+const robotsNoindex = noindex || !indexable;
 
 const fullTitle =
 	title === "Kind Psychology" ? title : `${title} | Kind Psychology`;
@@ -28,7 +38,14 @@ const fullTitle =
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content={description} />
-		{noindex && <meta name="robots" content="noindex, nofollow" />}
+		{
+			robotsNoindex ? (
+				<meta name="robots" content="noindex, nofollow" />
+			) : (
+				<meta name="robots" content="index, follow" />
+			)
+		}
+		{indexable && !noindex && <link rel="canonical" href={canonical} />}
 		<meta name="generator" content={Astro.generator} />
 		<title>{fullTitle}</title>
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,7 +57,7 @@ const fullTitle =
 	</head>
 	<body class="site-brand min-h-screen bg-background text-foreground antialiased">
 		<a class="skip-link" href="#main-content">Skip to main content</a>
-		<StagingBanner />
+		{!indexable && <StagingBanner />}
 		<SiteHeader />
 		<main id="main-content">
 			<slot />
