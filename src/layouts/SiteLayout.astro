@@ -1,0 +1,43 @@
+---
+/**
+ * Full-site layout (staging branch). Not used by the live coming-soon page on main.
+ */
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = "Kind Psychology",
+	description =
+		"Child autism assessments and psychotherapy in Toronto. Kind Psychology.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/brand/submark.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
+		<meta name="robots" content="noindex, nofollow" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body class="site-brand min-h-screen bg-background text-foreground antialiased">
+		<slot />
+	</body>
+</html>
+
+<style is:global>
+	@import "../styles/global.css";
+	@import "../styles/brand-tokens.css";
+</style>

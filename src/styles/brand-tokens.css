@@ -1,0 +1,44 @@
+/**
+ * Kind Psychology client brand — staging / full site only.
+ * Import from SiteLayout.astro, not from the live coming-soon BaseLayout.
+ */
+
+@font-face {
+	font-family: "Orpheus Pro";
+	src: url("/brand/fonts/OrpheusPro.otf") format("opentype");
+	font-weight: 400 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@theme {
+	--color-background: #efe8d8;
+	--color-card: #ffffff;
+	--color-foreground: #474747;
+	--color-muted-foreground: #5a6366;
+	--color-primary: #154f24;
+	--color-primary-foreground: #efe8d8;
+	--color-accent-teal: #2a4c4e;
+	--color-secondary: #e6ebe4;
+	--color-deep: #154f24;
+	--color-input: #7d8c89;
+
+	--font-heading: "Orpheus Pro", Georgia, "Times New Roman", serif;
+	--font-sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+
+@layer base {
+	.site-brand {
+		font-family: var(--font-sans);
+		background-color: var(--color-background);
+		color: var(--color-foreground);
+	}
+
+	.site-brand h1,
+	.site-brand h2,
+	.site-brand h3 {
+		font-family: var(--font-heading);
+		font-weight: 400;
+		letter-spacing: 0.01em;
+	}
+}

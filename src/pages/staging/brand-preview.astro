@@ -1,0 +1,45 @@
+---
+/**
+ * Staging-only brand check (noindex). Remove before production cutover or block on main.
+ */
+import SiteLayout from "../../layouts/SiteLayout.astro";
+---
+
+<SiteLayout title="Brand preview (staging) | Kind Psychology">
+	<div class="bg-card px-6 py-10 sm:py-14">
+		<div class="mx-auto flex max-w-[1200px] justify-center">
+			<img
+				src="/brand/logo.svg"
+				alt="Kind Psychology"
+				width="280"
+				height="120"
+				class="h-28 w-auto max-w-[17.5rem] object-contain sm:h-32"
+			/>
+		</div>
+	</div>
+	<main class="mx-auto max-w-text px-6 py-16 sm:py-24">
+		<p class="mb-3 text-sm font-semibold tracking-wide text-primary uppercase">
+			Staging preview
+		</p>
+		<h1 class="mb-6 text-4xl leading-tight sm:text-[3.5rem]">
+			Child autism assessments and psychotherapy in Toronto
+		</h1>
+		<p class="mb-10 text-lg leading-relaxed text-muted-foreground">
+			[Placeholder: lead paragraph] Tokens, Orpheus Pro, and Atkinson
+			Hyperlegible apply only on pages using SiteLayout — not on the live
+			coming-soon site on production.
+		</p>
+		<a
+			href="#"
+			class="inline-flex min-h-11 items-center rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground"
+		>
+			[Book a free consultation]
+		</a>
+	</main>
+</SiteLayout>
+
+<style>
+	.max-w-text {
+		max-width: 42.5rem;
+	}
+</style>

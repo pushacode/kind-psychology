@@ -28,3 +28,6 @@ worker-configuration.d.ts
 
 .cloudflare/output
 .cloudflare/state
+
+# Client brand source files (large); web assets live in public/brand/
+public/brand-guide/

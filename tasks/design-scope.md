@@ -2,7 +2,11 @@
 
 **Branch:** Build on `staging` (see `tasks/todo.md`). **`main`** keeps the coming soon page until cutover.
 
-**Canonical brief:** [`public/DESIGN.md`](../public/DESIGN.md) — read in full before UI work. This file translates it into implementation tasks. **`DESIGN.md` wins** on any conflict.
+**Do not edit** `src/pages/index.astro`, `src/layouts/BaseLayout.astro`, or `src/components/ContactForm.astro` on `staging` for branding — those must match production until the cutover merge. Use `SiteLayout.astro` + `src/styles/brand-tokens.css` for all new UI.
+
+**Canonical brief:** [`public/DESIGN.md`](../public/DESIGN.md) — read in full before UI work. This file translates it into implementation tasks.
+
+**Client brand kit:** [`tasks/brand-kit.md`](brand-kit.md) + assets under `public/brand-guide/Hilary Scott-Row/`. **Brand kit wins** for logo, official colours, and display typeface; **DESIGN.md wins** for sitemap, UX, motion, forms, and compliance.
 
 ---
 
@@ -34,9 +38,11 @@ Use these in About, Meet sections, footer, and metadata where a person or practi
 
 | Asset | Path | Use |
 |-------|------|-----|
-| Logo | `public/logo.jpg` | Header; replace later when client supplies final logo |
+| Logo (interim) | `public/logo.jpg` | Coming soon on `main` only |
+| Logo (final) | `public/brand-guide/.../LOGO/kind-02.svg` (etc.) | See `tasks/brand-kit.md` — promote to `public/brand/` on staging |
 | Portrait | `public/Dr-Hilary-Scott-Row.jpg` | Home “Meet” block, About page — **no AI people**; label placeholders until room photography exists per `DESIGN.md` §7 |
-| Design brief | `public/DESIGN.md` | Source of truth |
+| Design brief | `public/DESIGN.md` | Web UX / content source of truth |
+| Brand kit | `public/brand-guide/Hilary Scott-Row/` | Identity, colours, Orpheus Pro OTF |
 
 Room / clinic photography: **labelled placeholders** until shoot (`DESIGN.md` §7).
 
@@ -87,22 +93,23 @@ Room / clinic photography: **labelled placeholders** until shoot (`DESIGN.md` §
 
 ---
 
-## Design tokens (`DESIGN.md` §5–§6 — proposed until §0 calibration)
+## Design tokens (client brand + `DESIGN.md` §6 body)
 
-**Typography (target):** Newsreader (headings), Atkinson Hyperlegible Next (body/UI); self-host via Google Fonts initially.
+**Typography (target):** **Orpheus Pro** (headings, from brand kit), **Atkinson Hyperlegible Next** (body/UI). Newsreader/Fairmarc §0 superseded for **display** type once Orpheus is licensed for web. Details: `tasks/brand-kit.md`.
 
 | Token | Hex / note |
 |-------|------------|
-| `--background` | `#FBFAF6` |
-| `--card` | `#FFFFFF` |
-| `--foreground` | `#22343A` |
-| `--muted-foreground` | `#52646A` |
-| `--primary` | `#2F5D5A` |
-| `--primary-foreground` | `#FFFFFF` |
-| `--secondary` | `#EEF2EC` |
-| `--highlight` | `#E9C9A8` (small accents only) |
-| `--deep` | `#203F3E` (footer) |
-| `--input` | `#7D8C89` |
+| `--background` | `#EFE8D8` (brand cream) |
+| `--card` | `#FFFFFF` or cream-on-cream raised surfaces |
+| `--foreground` | `#474747` (brand gray; verify body contrast) |
+| `--muted-foreground` | Derive from `#474747` / green tint for AA |
+| `--primary` | `#154F24` (brand forest green) |
+| `--primary-foreground` | `#EFE8D8` or `#FFFFFF` on buttons |
+| `--accent-teal` | `#2A4C4E` (logo brain; sparing accents) |
+| `--secondary` | Tinted section bg (approve tint — see brand-kit.md) |
+| `--highlight` | TBD — not in brand kit; omit unless client re-approves |
+| `--deep` | `#154F24` or darker footer variant |
+| `--input` | Border from green/gray mix, AA on cream |
 
 **Layout:** 1200px container, 680px text column, 12-col / 24px gutters; section padding 112px / 64px mobile.
 
@@ -174,6 +181,7 @@ Do not replace production form until cutover merge.
 - [ ] “Autistic child” vs “child with autism”
 - [ ] Virtual psychotherapy across Ontario
 - [ ] Deposits / payment plans
-- [ ] Design DNA §0 approved after Fairmarc calibration
+- [ ] Design DNA §0 approved after Fairmarc calibration (layout/ratio only if brand colours locked)
+- [ ] Orpheus Pro web license confirmed (`tasks/brand-kit.md`)
 
 **Notes:**
