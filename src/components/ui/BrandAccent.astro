@@ -1,5 +1,5 @@
 ---
-/** Static brand motifs — corners only, no animation. */
+/** Static brand motif — hero only; kept inside section bounds. */
 interface Props {
 	position?: "top-right" | "bottom-left";
 }
@@ -9,36 +9,43 @@ const { position = "top-right" } = Astro.props;
 
 <div
 	class:list={[
-		"pointer-events-none absolute opacity-90",
-		position === "top-right" && "-top-8 -right-12 sm:-right-6",
-		position === "bottom-left" && "-bottom-16 -left-16",
+		"pointer-events-none absolute select-none",
+		position === "top-right" && "right-0 top-0",
+		position === "bottom-left" && "bottom-0 left-0",
 	]}
 	aria-hidden="true"
 >
 	{
 		position === "top-right" ? (
-			<svg width="200" height="160" viewBox="0 0 200 160" fill="none">
+			<svg
+				class="brand-accent__svg brand-accent__svg--tr"
+				width="160"
+				height="120"
+				viewBox="0 0 160 120"
+				fill="none"
+			>
 				<path
-					d="M120 20c40 24 72 56 80 100H200V0H140c-8 6-14 12-20 20Z"
-					fill="#154F24"
-					opacity="0.12"
-				/>
-				<path
-					d="M30 50c20-16 48-22 70-10 2 28-6 56-22 78"
-					stroke="#474747"
-					stroke-width="1"
-					opacity="0.25"
-					fill="none"
-				/>
-			</svg>
-		) : (
-			<svg width="180" height="140" viewBox="0 0 180 140" fill="none">
-				<path
-					d="M0 80c28 40 72 60 120 60V140H0V80Z"
+					d="M96 16c32 20 58 46 64 84H160V0H112c-6 5-11 10-16 16Z"
 					fill="#154F24"
 					opacity="0.1"
 				/>
 			</svg>
+		) : (
+			<svg class="brand-accent__svg" width="140" height="100" viewBox="0 0 140 100" fill="none">
+				<path d="M0 56c24 36 62 54 104 54V100H0V56Z" fill="#154F24" opacity="0.08" />
+			</svg>
 		)
 	}
 </div>
+
+<style>
+	.brand-accent__svg--tr {
+		transform: translate(20%, -15%);
+	}
+
+	@media (min-width: 640px) {
+		.brand-accent__svg--tr {
+			transform: translate(10%, -10%);
+		}
+	}
+</style>

@@ -1,10 +1,15 @@
 ---
 /** Icon + type lockup — avoids full logo SVG with baked-in cream square on white. */
+interface Props {
+	class?: string;
+}
+
+const { class: className = "" } = Astro.props;
 ---
 
 <a
 	href="/"
-	class="flex min-w-0 items-center gap-3 rounded-sm sm:gap-3.5"
+	class:list={["flex min-w-0 items-center gap-3 rounded-sm sm:gap-3.5", className]}
 >
 	<span
 		class="flex h-[3.25rem] w-[3.25rem] shrink-0 items-center justify-center overflow-hidden rounded-full bg-background ring-1 ring-primary/20 sm:h-14 sm:w-14"

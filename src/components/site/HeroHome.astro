@@ -13,9 +13,13 @@ interface Props {
 const { h1, lead = heroLead } = Astro.props;
 ---
 
-<Section tone="card" class="overflow-hidden !pb-12 sm:!pb-16">
+<Section
+	tone="background"
+	pad={false}
+	class="hero-home overflow-hidden border-b border-primary/8 pb-10 pt-8 sm:pb-14 sm:pt-10"
+>
 	<BrandAccent position="top-right" />
-	<Container>
+	<Container class="relative z-[1]">
 		<div class="relative grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
 			<div class="max-w-[42.5rem]">
 				<h1 class="type-h1">{h1}</h1>
