@@ -1,4 +1,6 @@
 ---
+import SiteLogo from "./SiteLogo.astro";
+
 const nav = [
 	{ href: "/autism-assessment/", label: "Autism assessment" },
 	{ href: "/psychotherapy/", label: "Psychotherapy" },
@@ -9,20 +11,15 @@ const nav = [
 const currentPath = Astro.url.pathname;
 ---
 
-<header class="border-b border-input/30 bg-card">
+<header class="border-b border-primary/10 bg-background">
 	<div
-		class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 py-5"
+		class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 py-4 sm:py-5"
 	>
-		<a href="/" class="shrink-0 rounded-sm">
-			<img
-				src="/brand/logo.svg"
-				alt="Kind Psychology"
-				width="200"
-				height="72"
-				class="h-[4.25rem] w-auto max-w-[12.5rem] object-contain sm:h-[4.75rem] sm:max-w-[14rem]"
-			/>
-		</a>
-		<nav class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.9375rem] sm:text-base" aria-label="Main">
+		<SiteLogo />
+		<nav
+			class="flex w-full flex-wrap items-center gap-x-5 gap-y-2 text-[0.9375rem] sm:ml-auto sm:w-auto sm:text-base"
+			aria-label="Main"
+		>
 			{
 				nav.map((item) => (
 					<a
