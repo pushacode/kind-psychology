@@ -1,6 +1,5 @@
 /**
  * Kind Psychology client brand — staging / full site only.
- * Import from SiteLayout.astro, not from the live coming-soon BaseLayout.
  */
 
 @font-face {
@@ -25,6 +24,10 @@
 
 	--font-heading: "Orpheus Pro", Georgia, "Times New Roman", serif;
 	--font-sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+
+	--radius-button: 9999px;
+	--radius-card: 1rem;
+	--radius-input: 0.375rem;
 }
 
 @layer base {
@@ -32,6 +35,14 @@
 		font-family: var(--font-sans);
 		background-color: var(--color-background);
 		color: var(--color-foreground);
+		font-size: 1.0625rem;
+		line-height: 1.65;
+	}
+
+	@media (min-width: 640px) {
+		.site-brand {
+			font-size: 1.125rem;
+		}
 	}
 
 	.site-brand h1,
@@ -40,5 +51,41 @@
 		font-family: var(--font-heading);
 		font-weight: 400;
 		letter-spacing: 0.01em;
+		text-wrap: balance;
+	}
+
+	.site-brand a:focus-visible,
+	.site-brand button:focus-visible,
+	.site-brand input:focus-visible,
+	.site-brand select:focus-visible,
+	.site-brand textarea:focus-visible,
+	.site-brand summary:focus-visible {
+		outline: 2px solid var(--color-primary);
+		outline-offset: 3px;
+	}
+
+	.site-brand .skip-link {
+		position: absolute;
+		left: -9999px;
+		top: 0;
+		z-index: 100;
+		padding: 0.75rem 1rem;
+		background: var(--color-primary);
+		color: var(--color-primary-foreground);
+	}
+
+	.site-brand .skip-link:focus {
+		left: 1rem;
+		top: 1rem;
+	}
+
+	.site-brand .section-pad {
+		padding-block: 4rem;
+	}
+
+	@media (min-width: 640px) {
+		.site-brand .section-pad {
+			padding-block: 7rem;
+		}
 	}
 }

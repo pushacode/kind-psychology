@@ -1,0 +1,32 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import ContactPageForm from "../../components/site/ContactPageForm.astro";
+import PageIntro from "../../components/site/PageIntro.astro";
+---
+
+<SiteLayout
+	title="Contact Kind Psychology"
+	description="Contact Kind Psychology in Toronto about autism assessment or psychotherapy."
+>
+	<PageIntro
+		h1="Contact Kind Psychology"
+		lead="[Placeholder: when she will reply and how to reach the clinic.]"
+	/>
+
+	<section class="section-pad">
+		<div class="mx-auto grid max-w-[1200px] gap-12 px-6 lg:grid-cols-2 lg:gap-16">
+			<ContactPageForm />
+			<div class="max-w-md text-muted-foreground leading-relaxed">
+				<h2 class="mb-4 text-xl text-foreground">Clinic details</h2>
+				<p>[Placeholder: phone and email]</p>
+				<p class="mt-4">
+					347 Jane Street, Suite No. 6<br />Toronto<br />[Placeholder: transit, parking,
+					accessibility, sensory notes]
+				</p>
+				<p class="mt-6 text-sm">
+					[Placeholder: crisis resources — do not use this form for emergencies.]
+				</p>
+			</div>
+		</div>
+	</section>
+</SiteLayout>

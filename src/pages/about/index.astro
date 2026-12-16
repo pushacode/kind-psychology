@@ -1,0 +1,33 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import MeetProvider from "../../components/site/MeetProvider.astro";
+import PageIntro from "../../components/site/PageIntro.astro";
+import PlaceholderSection from "../../components/site/PlaceholderSection.astro";
+---
+
+<SiteLayout
+	title="Dr. Hilary Scott-Row, C.Psych."
+	description="About Dr. Hilary Scott-Row, Licensed Clinical and School Psychologist, Kind Psychology."
+>
+	<PageIntro
+		h1="Dr. Hilary Scott-Row, C.Psych."
+		lead="Licensed Clinical and School Psychologist"
+	/>
+
+	<MeetProvider />
+
+	<PlaceholderSection
+		heading="Registration"
+		placeholder="[Placeholder: college register link and registration number.]"
+	/>
+	<PlaceholderSection heading="Training" placeholder="[Placeholder: training background.]" />
+	<PlaceholderSection
+		heading="Experience with children"
+		placeholder="[Placeholder: clinical experience.]"
+	/>
+	<PlaceholderSection heading="Languages" placeholder="[Placeholder: languages offered.]" />
+	<PlaceholderSection
+		heading="Professionals she works with"
+		placeholder="[Placeholder: schools, physicians, and other professionals.]"
+	/>
+</SiteLayout>

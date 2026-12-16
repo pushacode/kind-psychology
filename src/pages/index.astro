@@ -1,42 +1,84 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import ContactForm from "../components/ContactForm.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import AssessmentPath from "../components/site/AssessmentPath.astro";
+import HeroHome from "../components/site/HeroHome.astro";
+import MeetProvider from "../components/site/MeetProvider.astro";
+import TwoRoutes from "../components/site/TwoRoutes.astro";
 ---
 
-<BaseLayout>
-	<div class="bg-white pb-[5px] pt-16 sm:pt-20">
-		<div class="mx-auto max-w-2xl px-6">
-			<header class="flex justify-center">
-				<img
-					src="/logo.jpg"
-					alt="Kind Psychology"
-					width="200"
-					height="200"
-					class="h-24 w-auto max-w-[12.5rem] object-contain sm:h-28 sm:max-w-[14rem]"
-				/>
-			</header>
+<SiteLayout
+	title="Kind Psychology"
+	description="Child autism assessments and psychotherapy in Toronto."
+>
+	<HeroHome h1="Child autism assessments and psychotherapy in Toronto" />
+
+	<TwoRoutes />
+
+	<section class="section-pad" aria-labelledby="parent-worries-heading">
+		<div class="mx-auto max-w-[680px] px-6">
+			<h2 id="parent-worries-heading" class="text-[1.75rem] sm:text-[2.375rem]">
+				Parent worries, in their own words
+			</h2>
+			<ul class="mt-8 space-y-6 text-muted-foreground leading-relaxed">
+				<li class="border-l-2 border-primary/30 pl-5">[Placeholder: parent concern]</li>
+				<li class="border-l-2 border-primary/30 pl-5">[Placeholder: parent concern]</li>
+				<li class="border-l-2 border-primary/30 pl-5">[Placeholder: parent concern]</li>
+			</ul>
 		</div>
-	</div>
-	<main class="mx-auto max-w-2xl bg-stone-50 px-6 pb-16 sm:pb-20 pt-10">
-		<p
-			class="mb-4 text-sm font-semibold tracking-wide text-teal-800 uppercase"
-		>
-			Website coming soon!
-		</p>
-		<h1 class="mb-14 max-w-xl text-[2.125rem] leading-snug text-stone-800 text-balance sm:text-5xl sm:leading-tight">
-			Kind Psychology official opening January 2027!
-		</h1>
-		<p class="text-lg leading-relaxed text-stone-700">
-			Visit the clinic in person at{' '}
+	</section>
+
+	<AssessmentPath variant="short" />
+
+	<section class="section-pad bg-card" aria-labelledby="psychotherapy-teaser">
+		<div class="mx-auto max-w-[680px] px-6">
+			<h2 id="psychotherapy-teaser" class="text-[1.75rem] sm:text-[2.375rem]">
+				Psychotherapy
+			</h2>
+			<p class="mt-5 text-muted-foreground leading-relaxed">
+				[Placeholder: who she sees, issues, approach, and session format — link to full page.]
+			</p>
 			<a
-				href="https://www.google.com/maps/search/?api=1&query=347+Jane+Street+Suite+6+Toronto"
-				class="font-medium text-teal-900 underline decoration-teal-700/40 underline-offset-2 hover:decoration-teal-800"
-				target="_blank"
-				rel="noopener noreferrer"
+				href="/psychotherapy/"
+				class="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4"
 			>
-				347 Jane Street, Suite No. 6 in Toronto
-			</a>.
-		</p>
-		<ContactForm />
-	</main>
-</BaseLayout>
+				Psychotherapy in Toronto →
+			</a>
+		</div>
+	</section>
+
+	<MeetProvider compact />
+
+	<section class="section-pad" aria-labelledby="fee-teaser">
+		<div class="mx-auto max-w-[680px] px-6">
+			<h2 id="fee-teaser" class="text-[1.75rem] sm:text-[2.375rem]">
+				Fees
+			</h2>
+			<p class="mt-5 text-muted-foreground leading-relaxed">
+				[Placeholder: assessment fee summary and what is included.]
+			</p>
+			<a
+				href="/fees/"
+				class="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4"
+			>
+				Autism assessment fees in Toronto →
+			</a>
+		</div>
+	</section>
+
+	<section class="section-pad bg-secondary" aria-labelledby="book-section">
+		<div class="mx-auto max-w-[680px] px-6 text-center sm:text-left">
+			<h2 id="book-section" class="text-[1.75rem] sm:text-[2.375rem]">
+				Book a consultation
+			</h2>
+			<p class="mt-5 text-muted-foreground leading-relaxed">
+				[Placeholder: address, transit, parking, accessibility notes, and map link.]
+			</p>
+			<a
+				href="/contact/"
+				class="mt-8 inline-flex min-h-11 items-center rounded-full bg-primary px-6 py-2.5 font-semibold text-primary-foreground hover:bg-deep"
+			>
+				[Book a free consultation]
+			</a>
+		</div>
+	</section>
+</SiteLayout>

@@ -1,0 +1,38 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import PageIntro from "../../components/site/PageIntro.astro";
+import PlaceholderSection from "../../components/site/PlaceholderSection.astro";
+---
+
+<SiteLayout
+	title="Psychotherapy in Toronto"
+	description="Psychotherapy for children and families in Toronto."
+>
+	<PageIntro h1="Psychotherapy in Toronto" />
+
+	<PlaceholderSection heading="Who she sees" placeholder="[Placeholder: ages and presentations.]" />
+	<PlaceholderSection heading="Issues" placeholder="[Placeholder: issues addressed in therapy.]" />
+	<PlaceholderSection heading="Approach" placeholder="[Placeholder: therapeutic approach.]" />
+	<PlaceholderSection heading="A first session" placeholder="[Placeholder: what the first session looks like.]" />
+	<PlaceholderSection
+		heading="Format and length"
+		placeholder="[Placeholder: in person, virtual across Ontario — confirm]."
+	/>
+	<PlaceholderSection heading="Parent support" placeholder="[Placeholder: parent support offering.]" />
+	<PlaceholderSection
+		heading="After an assessment"
+		placeholder="[Placeholder: support following assessment.]"
+	/>
+	<PlaceholderSection heading="Questions parents ask" placeholder="[Placeholder: psychotherapy FAQ.]" />
+
+	<section class="section-pad bg-secondary">
+		<div class="mx-auto max-w-[680px] px-6">
+			<a
+				href="/contact/"
+				class="inline-flex min-h-11 items-center rounded-full bg-primary px-6 py-2.5 font-semibold text-primary-foreground hover:bg-deep"
+			>
+				[Book a free consultation]
+			</a>
+		</div>
+	</section>
+</SiteLayout>

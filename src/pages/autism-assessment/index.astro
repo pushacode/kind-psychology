@@ -1,0 +1,71 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import AssessmentPath from "../../components/site/AssessmentPath.astro";
+import PageIntro from "../../components/site/PageIntro.astro";
+import PlaceholderSection from "../../components/site/PlaceholderSection.astro";
+---
+
+<SiteLayout
+	title="Child autism assessment in Toronto"
+	description="Child autism assessment in Toronto at Kind Psychology."
+>
+	<PageIntro
+		h1="Child autism assessment in Toronto"
+		lead="[Placeholder: who this assessment is for and how Kind Psychology supports families.]"
+	/>
+
+	<PlaceholderSection
+		id="who-for"
+		heading="Who it's for"
+		placeholder="[Placeholder: ages, concerns, and when parents reach out.]"
+	/>
+
+	<PlaceholderSection
+		id="signs"
+		heading="Signs parents notice"
+		placeholder="[Placeholder: common worries — confirm language with client.]"
+	/>
+
+	<AssessmentPath variant="full" />
+
+	<PlaceholderSection
+		id="child-experience"
+		heading="What your child will experience"
+		placeholder="[Placeholder: room, activities, breaks, sensory supports.]"
+	/>
+
+	<PlaceholderSection
+		id="diagnosing"
+		heading="Who diagnoses"
+		placeholder="[diagnosing clinician and college]"
+	/>
+
+	<PlaceholderSection
+		id="report"
+		heading="What's in the report"
+		placeholder="[Placeholder: report contents and uses.]"
+	/>
+
+	<PlaceholderSection
+		id="fees-timeline"
+		heading="Fee and timeline"
+		placeholder="[Placeholder: fee and timeline — see /fees/.]"
+	/>
+
+	<PlaceholderSection
+		id="faq"
+		heading="Questions parents ask"
+		placeholder="[Placeholder: FAQ items for this page — plain list, no accordion spam.]"
+	/>
+
+	<section class="section-pad bg-card text-center sm:text-left">
+		<div class="mx-auto max-w-[680px] px-6">
+			<a
+				href="/contact/"
+				class="inline-flex min-h-11 items-center rounded-full bg-primary px-6 py-2.5 font-semibold text-primary-foreground hover:bg-deep"
+			>
+				[Book a free consultation]
+			</a>
+		</div>
+	</section>
+</SiteLayout>

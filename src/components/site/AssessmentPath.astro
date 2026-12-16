@@ -1,0 +1,140 @@
+---
+interface Step {
+	title: string;
+	duration: string;
+	summary: string;
+	experience?: string;
+}
+
+interface Props {
+	variant?: "short" | "full";
+}
+
+const { variant = "full" } = Astro.props;
+
+const steps: Step[] = [
+	{
+		title: "Talk with us",
+		duration: "[length, cost, phone or video]",
+		summary: "[Placeholder: what happens in the first conversation]",
+		experience: "[Placeholder: what my child will experience]",
+	},
+	{
+		title: "Parent interview",
+		duration: "[length, what to bring]",
+		summary: "[Placeholder: parent interview overview]",
+		experience: "[Placeholder: child wait experience during parent interview]",
+	},
+	{
+		title: "Time with your child",
+		duration: "[number of sessions, length, what it feels like for them]",
+		summary: "[Placeholder: sessions with child]",
+		experience: "[Placeholder: what my child will experience]",
+	},
+	{
+		title: "School and other input",
+		duration: "[if applicable]",
+		summary: "[Placeholder: collateral information]",
+		experience: "[Placeholder: what families can expect]",
+	},
+	{
+		title: "Feedback meeting",
+		duration: "[when, who attends]",
+		summary: "[Placeholder: feedback session]",
+		experience: "[Placeholder: what my child will experience]",
+	},
+	{
+		title: "Your report and next steps",
+		duration: "[turnaround, what it can be used for]",
+		summary: "[Placeholder: report delivery]",
+		experience: "[Placeholder: what my child will experience]",
+	},
+];
+---
+
+<section
+	class="section-pad bg-secondary"
+	aria-labelledby="assessment-path-heading"
+>
+	<div class="mx-auto max-w-[1200px] px-6">
+		<div class="mx-auto mb-12 max-w-[680px]">
+			<h2
+				id="assessment-path-heading"
+				class="text-[1.75rem] leading-snug sm:text-[2.375rem]"
+			>
+				How an assessment works
+			</h2>
+			{
+				variant === "short" && (
+					<p class="mt-4 text-muted-foreground">
+						<a href="/autism-assessment/" class="font-medium text-primary underline underline-offset-4">
+							See the full assessment path
+						</a>
+					</p>
+				)
+			}
+		</div>
+
+		<ol
+			class="relative mx-auto grid max-w-[1100px] gap-10 lg:grid-cols-6 lg:gap-4"
+			aria-label="Assessment steps"
+		>
+			<svg
+				class="pointer-events-none absolute hidden lg:inset-x-0 lg:top-10 lg:block lg:h-8 lg:w-full"
+				aria-hidden="true"
+				preserveAspectRatio="none"
+				viewBox="0 0 1000 24"
+			>
+				<path
+					d="M0 12 Q125 4 250 12 T500 12 T750 12 T1000 12"
+					fill="none"
+					stroke="#154f24"
+					stroke-width="2"
+					stroke-linecap="round"
+					opacity="0.45"
+				></path>
+			</svg>
+			{
+				steps.map((step, i) => (
+					<li class="relative flex flex-col gap-3 lg:items-start">
+						<span
+							class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-primary bg-card text-sm font-semibold text-primary"
+							aria-hidden="true"
+						>
+							{i + 1}
+						</span>
+						<div class="flex flex-col gap-2">
+							<h3 class="text-xl sm:text-[1.5625rem] leading-snug">{step.title}</h3>
+							<p class="text-sm font-medium text-accent-teal">{step.duration}</p>
+							{variant === "full" && (
+								<p class="text-[0.9375rem] text-muted-foreground leading-relaxed">
+									{step.summary}
+								</p>
+							)}
+							{(variant === "full" || i < 3) && step.experience && (
+								<details class="group mt-1 rounded-md border border-input/40 bg-card/80 p-3">
+									<summary class="cursor-pointer text-sm font-semibold text-primary">
+										What my child will experience
+									</summary>
+									<p class="mt-2 text-sm text-muted-foreground leading-relaxed">
+										{step.experience}
+									</p>
+								</details>
+							)}
+						</div>
+					</li>
+				))
+			}
+		</ol>
+
+		<div class="mx-auto mt-14 max-w-[680px] border-t border-primary/15 pt-8 text-center">
+			<p class="text-lg font-medium">
+				[Placeholder: total timeline] · [Placeholder: assessment fee]
+			</p>
+			<p class="mt-2 text-sm text-muted-foreground">
+				Details on the{" "}
+				<a href="/fees/" class="text-primary underline underline-offset-4">fees page</a>.
+			</p>
+		</div>
+	</div>
+</section>

@@ -1,0 +1,20 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+
+<SiteLayout title="Page not found">
+	<section class="section-pad">
+		<div class="mx-auto max-w-[680px] px-6">
+			<h1 class="text-[2.25rem] sm:text-[3.5rem]">Page not found</h1>
+			<p class="mt-6 text-muted-foreground leading-relaxed">
+				This page isn’t here. You can return home or contact the clinic.
+			</p>
+			<div class="mt-8 flex flex-wrap gap-6">
+				<a href="/" class="font-semibold text-primary underline underline-offset-4">Home</a>
+				<a href="/contact/" class="font-semibold text-primary underline underline-offset-4">
+					Contact
+				</a>
+			</div>
+		</div>
+	</section>
+</SiteLayout>

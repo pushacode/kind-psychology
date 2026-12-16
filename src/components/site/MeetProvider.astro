@@ -1,0 +1,52 @@
+---
+interface Props {
+	compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<section class="section-pad bg-card" aria-labelledby="meet-provider-heading">
+	<div class="mx-auto grid max-w-[1200px] gap-10 px-6 lg:grid-cols-[minmax(0,280px)_1fr] lg:items-start lg:gap-16">
+		<div class="mx-auto w-full max-w-[280px] lg:mx-0">
+			<img
+				src="/Dr-Hilary-Scott-Row.jpg"
+				alt=""
+				width="280"
+				height="350"
+				class="w-full rounded-2xl object-cover"
+			/>
+			<p class="mt-2 text-center text-xs text-muted-foreground lg:text-left">
+				Dr. Hilary Scott-Row
+			</p>
+		</div>
+		<div class="max-w-[680px]">
+			<h2 id="meet-provider-heading" class="text-[1.75rem] sm:text-[2.375rem]">
+				Meet Dr. Hilary Scott-Row, C.Psych.
+			</h2>
+			<p class="mt-2 text-lg text-primary">
+				Licensed Clinical and School Psychologist
+			</p>
+			<p class="mt-6 text-muted-foreground leading-relaxed">
+				[Placeholder: registration link, training, experience with children, and why she does this work.]
+			</p>
+			{
+				!compact && (
+					<p class="mt-4 text-muted-foreground leading-relaxed">
+						[Placeholder: neuroaffirming stance — confirm preferred language with client.]
+					</p>
+				)
+			}
+			{
+				compact ? (
+					<a
+						href="/about/"
+						class="mt-6 inline-block text-sm font-semibold text-primary underline underline-offset-4"
+					>
+						About Dr. Hilary Scott-Row →
+					</a>
+				) : null
+			}
+		</div>
+	</div>
+</section>

@@ -2,7 +2,7 @@
 
 **Branch:** Build on `staging` (see `tasks/todo.md`). **`main`** keeps the coming soon page until cutover.
 
-**Do not edit** `src/pages/index.astro`, `src/layouts/BaseLayout.astro`, or `src/components/ContactForm.astro` on `staging` for branding — those must match production until the cutover merge. Use `SiteLayout.astro` + `src/styles/brand-tokens.css` for all new UI.
+**`main` (live):** Keep `index.astro`, `BaseLayout.astro`, and `ContactForm.astro` as the coming-soon page. **`staging` branch:** `index.astro` is the full homepage (`SiteLayout`); do not merge to `main` until client sign-off. Preserve coming-soon source from `main` when opening the cutover PR.
 
 **Canonical brief:** [`public/DESIGN.md`](../public/DESIGN.md) — read in full before UI work. This file translates it into implementation tasks.
 

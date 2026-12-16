@@ -1,0 +1,47 @@
+---
+const nav = [
+	{ href: "/autism-assessment/", label: "Autism assessment" },
+	{ href: "/psychotherapy/", label: "Psychotherapy" },
+	{ href: "/fees/", label: "Fees" },
+	{ href: "/about/", label: "About" },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="border-b border-input/30 bg-card">
+	<div
+		class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 py-5"
+	>
+		<a href="/" class="shrink-0 rounded-sm">
+			<img
+				src="/brand/logo.svg"
+				alt="Kind Psychology"
+				width="200"
+				height="72"
+				class="h-[4.25rem] w-auto max-w-[12.5rem] object-contain sm:h-[4.75rem] sm:max-w-[14rem]"
+			/>
+		</a>
+		<nav class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.9375rem] sm:text-base" aria-label="Main">
+			{
+				nav.map((item) => (
+					<a
+						href={item.href}
+						class:list={[
+							"text-foreground underline-offset-4 hover:underline",
+							currentPath.startsWith(item.href) && "font-semibold text-primary",
+						]}
+					>
+						{item.label}
+					</a>
+				))
+			}
+			<a
+				href="/contact/"
+				class="inline-flex min-h-11 items-center rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground hover:bg-deep"
+			>
+				[Book a consultation]
+			</a>
+		</nav>
+	</div>
+</header>
