@@ -3,6 +3,9 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 import AssessmentPath from "../../components/site/AssessmentPath.astro";
 import PageIntro from "../../components/site/PageIntro.astro";
 import PlaceholderSection from "../../components/site/PlaceholderSection.astro";
+import Button from "../../components/ui/Button.astro";
+import Container from "../../components/ui/Container.astro";
+import Section from "../../components/ui/Section.astro";
 ---
 
 <SiteLayout
@@ -16,12 +19,14 @@ import PlaceholderSection from "../../components/site/PlaceholderSection.astro";
 
 	<PlaceholderSection
 		id="who-for"
+		tone="background"
 		heading="Who it's for"
 		placeholder="[Placeholder: ages, concerns, and when parents reach out.]"
 	/>
 
 	<PlaceholderSection
 		id="signs"
+		tone="secondary"
 		heading="Signs parents notice"
 		placeholder="[Placeholder: common worries — confirm language with client.]"
 	/>
@@ -58,14 +63,9 @@ import PlaceholderSection from "../../components/site/PlaceholderSection.astro";
 		placeholder="[Placeholder: FAQ items for this page — plain list, no accordion spam.]"
 	/>
 
-	<section class="section-pad bg-card text-center sm:text-left">
-		<div class="mx-auto max-w-[680px] px-6">
-			<a
-				href="/contact/"
-				class="inline-flex min-h-11 items-center rounded-full bg-primary px-6 py-2.5 font-semibold text-primary-foreground hover:bg-deep"
-			>
-				[Book a free consultation]
-			</a>
-		</div>
-	</section>
+	<Section tone="card">
+		<Container width="prose" class="text-center md:text-left">
+			<Button href="/contact/">[Book a free consultation]</Button>
+		</Container>
+	</Section>
 </SiteLayout>

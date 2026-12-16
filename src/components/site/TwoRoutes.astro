@@ -1,44 +1,30 @@
-<section class="section-pad" aria-labelledby="two-routes-heading">
-	<div class="mx-auto max-w-[1200px] px-6">
-		<h2 id="two-routes-heading" class="mb-10 max-w-[680px] text-[1.75rem] sm:text-[2.375rem]">
+---
+import RouteCard from "../patterns/RouteCard.astro";
+import Container from "../ui/Container.astro";
+import Section from "../ui/Section.astro";
+---
+
+<Section aria-labelledby="two-routes-heading">
+	<Container>
+		<h2 id="two-routes-heading" class="type-h2 mb-10 max-w-[42.5rem]">
 			Two routes
 		</h2>
 		<div class="grid gap-6 lg:grid-cols-2 lg:gap-10">
-			<a
+			<RouteCard
 				href="/autism-assessment/"
-				class="group relative block overflow-hidden rounded-2xl border-2 border-primary bg-primary p-8 shadow-[0_8px_24px_rgba(21,79,36,0.22)] transition hover:border-deep hover:bg-deep sm:p-10"
-			>
-				<p
-					class="mb-3 text-xs font-bold tracking-wide text-primary-foreground/85 uppercase"
-				>
-					Primary path
-				</p>
-				<h3 class="text-2xl leading-snug text-primary-foreground sm:text-[1.875rem]">
-					I think my child may be autistic
-				</h3>
-				<p class="mt-4 text-primary-foreground/90 leading-relaxed">
-					[Placeholder: short line about the assessment path and what you receive.]
-				</p>
-				<span
-					class="mt-8 inline-flex items-center text-sm font-semibold text-primary-foreground group-hover:underline"
-				>
-					Child autism assessment →
-				</span>
-			</a>
-			<a
+				eyebrow="Primary path"
+				variant="featured"
+				title="I think my child may be autistic"
+				description="[Placeholder: short line about the assessment path and what you receive.]"
+				linkText="Child autism assessment"
+			/>
+			<RouteCard
 				href="/psychotherapy/"
-				class="group block rounded-2xl border border-input/50 bg-card p-8 transition hover:border-primary/35 sm:p-10"
-			>
-				<h3 class="text-2xl leading-snug sm:text-[1.875rem]">
-					I&apos;m looking for therapy
-				</h3>
-				<p class="mt-4 text-muted-foreground leading-relaxed">
-					[Placeholder: short line about psychotherapy and who Hilary sees.]
-				</p>
-				<span class="mt-8 inline-block text-sm font-semibold text-primary group-hover:underline">
-					Psychotherapy →
-				</span>
-			</a>
+				variant="default"
+				title="I'm looking for therapy"
+				description="[Placeholder: short line about psychotherapy and who Hilary sees.]"
+				linkText="Psychotherapy"
+			/>
 		</div>
-	</div>
-</section>
+	</Container>
+</Section>

@@ -1,4 +1,9 @@
 ---
+import Button from "../ui/Button.astro";
+import BrandAccent from "../ui/BrandAccent.astro";
+import Container from "../ui/Container.astro";
+import Section from "../ui/Section.astro";
+
 interface Props {
 	h1: string;
 	lead?: string;
@@ -10,42 +15,37 @@ const {
 } = Astro.props;
 ---
 
-<section class="section-pad relative overflow-hidden bg-card">
-	<div
-		class="pointer-events-none absolute -right-16 top-0 h-48 w-48 rounded-full bg-primary/10"
-		aria-hidden="true"
-	></div>
-	<div
-		class="pointer-events-none absolute -bottom-20 -left-12 h-56 w-56 rounded-full bg-primary/8"
-		aria-hidden="true"
-	></div>
-	<div class="relative mx-auto grid max-w-[1200px] gap-12 px-6 lg:grid-cols-2 lg:items-center lg:gap-16">
-		<div class="max-w-[680px]">
-			<h1 class="text-[2.25rem] leading-[1.1] sm:text-[3.5rem]">{h1}</h1>
-			<p class="mt-6 text-[1.1875rem] leading-relaxed text-muted-foreground sm:text-[1.3125rem] sm:leading-[1.55]">
-				{lead}
-			</p>
-			<a
-				href="/contact/"
-				class="mt-8 inline-flex min-h-11 items-center rounded-full bg-primary px-6 py-2.5 text-base font-semibold text-primary-foreground hover:bg-deep"
-			>
-				[Book a free consultation]
-			</a>
-			<ul class="mt-10 flex flex-col gap-2 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:gap-x-8">
-				<li>Ages [x–x]</li>
-				<li>Current wait [x]</li>
-				<li>[In person / virtual — confirm]</li>
-			</ul>
-		</div>
-		<div class="flex justify-center lg:justify-end">
-			<div
-				class="flex h-[min(100%,28rem)] w-full max-w-md flex-col items-center justify-center rounded-t-[999px] rounded-b-2xl border border-input/30 bg-secondary px-6 py-16 text-center"
-			>
-				<p class="text-sm font-medium text-primary">[Placeholder: assessment room photograph]</p>
-				<p class="mt-2 max-w-xs text-sm text-muted-foreground">
-					Arched image slot — clinic photography to replace this block.
-				</p>
+<Section tone="card" class="overflow-hidden !pb-12 sm:!pb-16">
+	<BrandAccent position="top-right" />
+	<BrandAccent position="bottom-left" />
+	<Container>
+		<div class="relative grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+			<div class="max-w-[42.5rem]">
+				<h1 class="type-h1">{h1}</h1>
+				<p class="type-lead mt-6 text-muted-foreground">{lead}</p>
+				<div class="mt-8">
+					<Button href="/contact/">[Book a free consultation]</Button>
+				</div>
+				<ul
+					class="mt-10 flex flex-col gap-2 border-t border-input/30 pt-8 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:gap-x-8"
+				>
+					<li>Ages [x–x]</li>
+					<li>Current wait [x]</li>
+					<li>[In person / virtual — confirm]</li>
+				</ul>
+			</div>
+			<div class="flex justify-center lg:justify-end">
+				<div
+					class="flex aspect-[4/5] w-full max-w-md flex-col items-center justify-center rounded-t-[999px] rounded-b-2xl border border-primary/15 bg-secondary px-6 py-16 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.5)]"
+				>
+					<p class="text-sm font-semibold text-primary">
+						[Placeholder: assessment room photograph]
+					</p>
+					<p class="mt-2 max-w-xs text-sm text-muted-foreground">
+						Arched image slot — clinic photography to replace this block.
+					</p>
+				</div>
 			</div>
 		</div>
-	</div>
-</section>
+	</Container>
+</Section>

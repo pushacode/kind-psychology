@@ -158,12 +158,13 @@ src/components/
 
 ### Phase A — Astro-only polish (no new deps)
 
-- [ ] `ui/Section.astro` — `tone: background | card | secondary`, consistent `section-pad`
-- [ ] `ui/Button.astro` — shared primary/ghost classes (replace duplicated rounded-full strings)
-- [ ] `ui/Container.astro` — `max-w-[1200px]`, text `max-w-[680px]`
-- [ ] Lucide as Astro icons for menu + contact
-- [ ] `MobileNav.astro` — **CSS-only fallback**: `<details>` “Menu” for a11y until Sheet lands
-- [ ] Export transparent logo asset; remove circular crop hack
+- [x] `ui/Section.astro` — `tone: background | card | secondary`, consistent `section-pad`
+- [x] `ui/Button.astro` — shared primary/ghost/link classes
+- [x] `ui/Container.astro` — page + prose widths
+- [x] `patterns/RouteCard`, `ProcessTimeline`, `ProcessStep`
+- [x] Lucide via `lucide-astro` (menu, contact, map)
+- [x] `<details>` mobile nav + `BrandAccent` motifs
+- [ ] Transparent logo asset (waiting on client); swap into `SiteLogo.astro` when ready
 
 ### Phase B — ~~Minimal React islands~~ **CANCELLED** (see crawlable-static-plan.md)
 

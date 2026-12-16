@@ -1,0 +1,36 @@
+---
+interface Props {
+	tone?: "background" | "card" | "secondary";
+	pad?: boolean;
+	class?: string;
+	id?: string;
+	"aria-labelledby"?: string;
+}
+
+const {
+	tone = "background",
+	pad = true,
+	class: className = "",
+	id,
+	"aria-labelledby": labelledBy,
+} = Astro.props;
+
+const tones = {
+	background: "bg-background",
+	card: "bg-card",
+	secondary: "bg-secondary",
+};
+---
+
+<section
+	id={id}
+	aria-labelledby={labelledBy}
+	class:list={[
+		"relative",
+		tones[tone],
+		pad && "section-pad",
+		className,
+	]}
+>
+	<slot />
+</section>

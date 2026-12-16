@@ -1,0 +1,79 @@
+---
+import Container from "../ui/Container.astro";
+import ProcessStep from "./ProcessStep.astro";
+
+interface Step {
+	title: string;
+	duration: string;
+	summary: string;
+	experience?: string;
+}
+
+interface Props {
+	variant?: "short" | "full";
+	steps: Step[];
+}
+
+const { variant = "full", steps } = Astro.props;
+
+const showExperience = (i: number) => variant === "full" || i < 3;
+---
+
+<Container>
+	<div class="relative lg:mx-auto lg:max-w-[1080px]">
+		<ol
+			class="path-steps-vertical mx-auto max-w-[42.5rem] lg:hidden"
+			aria-label="Assessment steps"
+		>
+			{
+				steps.map((step, i) => (
+					<ProcessStep
+						index={i + 1}
+						title={step.title}
+						duration={step.duration}
+						summary={variant === "full" ? step.summary : undefined}
+						experience={step.experience}
+						showExperience={showExperience(i)}
+						layout="vertical"
+						isLast={i === steps.length - 1}
+					/>
+				))
+			}
+		</ol>
+
+		<div class="hidden lg:block" aria-label="Assessment steps">
+			<div class="relative px-2">
+				<div
+					class="pointer-events-none absolute top-[1.375rem] right-[6%] left-[6%] h-0.5 bg-primary/28"
+					aria-hidden="true"
+				/>
+				<ul class="relative grid grid-cols-6 gap-2">
+					{
+						steps.map((_, i) => (
+							<li class="flex justify-center">
+								<span class="flex h-11 w-11 items-center justify-center rounded-full border-2 border-primary bg-card text-sm font-bold text-primary shadow-sm">
+									{i + 1}
+								</span>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+			<ul class="mt-8 grid grid-cols-6 gap-3 px-2">
+				{
+					steps.map((step, i) => (
+						<ProcessStep
+							index={i + 1}
+							title={step.title}
+							duration={step.duration}
+							summary={variant === "full" ? step.summary : undefined}
+							experience={step.experience}
+							showExperience={showExperience(i)}
+							layout="horizontal"
+						/>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+</Container>

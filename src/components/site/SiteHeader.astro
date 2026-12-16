@@ -1,5 +1,8 @@
 ---
+import { Menu } from "lucide-astro";
 import SiteLogo from "./SiteLogo.astro";
+import Button from "../ui/Button.astro";
+import Container from "../ui/Container.astro";
 
 const nav = [
 	{ href: "/autism-assessment/", label: "Autism assessment" },
@@ -12,7 +15,7 @@ const currentPath = Astro.url.pathname;
 
 const linkClass = (href: string) =>
 	[
-		"block py-2 text-foreground underline-offset-4 hover:underline sm:inline sm:py-0",
+		"block rounded-sm py-2 text-foreground underline-offset-4 hover:underline md:inline md:py-0",
 		currentPath.startsWith(href) && "font-semibold text-primary",
 	]
 		.filter(Boolean)
@@ -20,17 +23,18 @@ const linkClass = (href: string) =>
 ---
 
 <header class="border-b border-primary/10 bg-background">
-	<div class="mx-auto max-w-[1200px] px-6 py-4 sm:py-5">
+	<Container class="py-4 sm:py-5">
 		<div class="flex items-center justify-between gap-4">
 			<SiteLogo />
 			<details class="group relative md:hidden">
 				<summary
-					class="flex min-h-11 cursor-pointer list-none items-center rounded-md border border-input/60 px-4 text-sm font-semibold text-primary marker:content-none"
+					class="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-input/60 bg-card px-4 text-sm font-semibold text-primary marker:content-none"
 				>
+					<Menu size={18} stroke-width={1.5} aria-hidden="true" />
 					Menu
 				</summary>
 				<div
-					class="absolute top-full right-0 left-0 z-50 mt-2 rounded-xl border border-input/40 bg-card p-4 shadow-sm"
+					class="absolute top-full right-0 left-0 z-50 mt-2 rounded-2xl border border-input/40 bg-card p-4 shadow-[0_12px_40px_rgba(21,79,36,0.12)]"
 				>
 					<ul class="flex flex-col gap-1">
 						{
@@ -43,12 +47,9 @@ const linkClass = (href: string) =>
 							))
 						}
 						<li class="mt-2 border-t border-input/30 pt-3">
-							<a
-								href="/contact/"
-								class="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground hover:bg-deep"
-							>
+							<Button href="/contact/" class="w-full">
 								[Book a consultation]
-							</a>
+							</Button>
 						</li>
 					</ul>
 				</div>
@@ -65,14 +66,11 @@ const linkClass = (href: string) =>
 					</a>
 				))
 			}
-			<a
-				href="/contact/"
-				class="inline-flex min-h-11 items-center rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground hover:bg-deep"
-			>
+			<Button href="/contact/" class="!min-h-11 !py-2 !text-sm">
 				[Book a consultation]
-			</a>
+			</Button>
 		</nav>
-	</div>
+	</Container>
 </header>
 
 <style>

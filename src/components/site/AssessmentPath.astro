@@ -1,187 +1,44 @@
 ---
-interface Step {
-	title: string;
-	duration: string;
-	summary: string;
-	experience?: string;
-}
+import ProcessTimeline from "../patterns/ProcessTimeline.astro";
+import Button from "../ui/Button.astro";
+import Container from "../ui/Container.astro";
+import Section from "../ui/Section.astro";
+import { assessmentSteps } from "../../data/assessment-steps";
 
 interface Props {
 	variant?: "short" | "full";
 }
 
 const { variant = "full" } = Astro.props;
-
-const steps: Step[] = [
-	{
-		title: "Talk with us",
-		duration: "[length, cost, phone or video]",
-		summary: "[Placeholder: what happens in the first conversation]",
-		experience: "[Placeholder: what my child will experience]",
-	},
-	{
-		title: "Parent interview",
-		duration: "[length, what to bring]",
-		summary: "[Placeholder: parent interview overview]",
-		experience: "[Placeholder: child wait experience during parent interview]",
-	},
-	{
-		title: "Time with your child",
-		duration: "[number of sessions, length, what it feels like for them]",
-		summary: "[Placeholder: sessions with child]",
-		experience: "[Placeholder: what my child will experience]",
-	},
-	{
-		title: "School and other input",
-		duration: "[if applicable]",
-		summary: "[Placeholder: collateral information]",
-		experience: "[Placeholder: what families can expect]",
-	},
-	{
-		title: "Feedback meeting",
-		duration: "[when, who attends]",
-		summary: "[Placeholder: feedback session]",
-		experience: "[Placeholder: what my child will experience]",
-	},
-	{
-		title: "Your report and next steps",
-		duration: "[turnaround, what it can be used for]",
-		summary: "[Placeholder: report delivery]",
-		experience: "[Placeholder: what my child will experience]",
-	},
-];
-
-const showExperience = (index: number) =>
-	variant === "full" || index < 3;
 ---
 
-<section
-	class="section-pad bg-secondary"
-	aria-labelledby="assessment-path-heading"
->
-	<div class="mx-auto max-w-[1200px] px-6">
-		<div class="mx-auto mb-10 max-w-[680px] lg:mb-14">
-			<h2
-				id="assessment-path-heading"
-				class="text-[1.75rem] leading-snug sm:text-[2.375rem]"
-			>
-				How an assessment works
-			</h2>
-			{
-				variant === "short" && (
-					<p class="mt-4 text-muted-foreground">
-						<a
-							href="/autism-assessment/"
-							class="font-medium text-primary underline underline-offset-4"
-						>
-							See the full assessment path
-						</a>
-					</p>
-				)
-			}
-		</div>
+<Section tone="secondary" id="assessment-path" aria-labelledby="assessment-path-heading">
+	<Container width="prose" class="mb-10 lg:mb-14">
+		<h2 id="assessment-path-heading" class="type-h2">
+			How an assessment works
+		</h2>
+		{
+			variant === "short" && (
+				<p class="mt-4">
+					<Button href="/autism-assessment/" variant="link">
+						See the full assessment path
+					</Button>
+				</p>
+			)
+		}
+	</Container>
 
-		<!-- Mobile + narrow: vertical timeline -->
-		<ol class="path-steps-vertical mx-auto max-w-[680px] lg:hidden" aria-label="Assessment steps">
-			{
-				steps.map((step, i) => (
-					<li class="path-step-vertical relative grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-4 pb-10 last:pb-0">
-						{i < steps.length - 1 && (
-							<span
-								class="absolute top-11 bottom-0 left-[1.375rem] w-px -translate-x-1/2 bg-primary/35"
-								aria-hidden="true"
-							/>
-						)}
-						<span
-							class="relative z-[1] flex h-11 w-11 items-center justify-center rounded-full border-2 border-primary bg-card text-sm font-bold text-primary"
-							aria-hidden="true"
-						>
-							{i + 1}
-						</span>
-						<div class="min-w-0 pt-0.5">
-							<h3 class="text-xl leading-snug">{step.title}</h3>
-							<p class="mt-1 text-sm font-medium text-accent-teal">{step.duration}</p>
-							{variant === "full" && (
-								<p class="mt-2 text-[0.9375rem] text-muted-foreground leading-relaxed">
-									{step.summary}
-								</p>
-							)}
-							{showExperience(i) && step.experience && (
-								<details class="mt-3 rounded-md border border-input/40 bg-card p-3">
-									<summary class="cursor-pointer text-sm font-semibold text-primary">
-										What my child will experience
-									</summary>
-									<p class="mt-2 text-sm text-muted-foreground leading-relaxed">
-										{step.experience}
-									</p>
-								</details>
-							)}
-						</div>
-					</li>
-				))
-			}
-		</ol>
+	<ProcessTimeline variant={variant} steps={[...assessmentSteps]} />
 
-		<!-- Desktop: horizontal step row + aligned content -->
-		<div class="hidden lg:block" aria-label="Assessment steps">
-			<div class="relative mx-auto max-w-[1080px] px-2">
-				<div
-					class="pointer-events-none absolute top-[1.375rem] right-[8%] left-[8%] h-0.5 bg-primary/30"
-					aria-hidden="true"
-				></div>
-				<ul class="relative grid grid-cols-6 gap-3">
-					{
-						steps.map((step, i) => (
-							<li class="flex flex-col items-center text-center">
-								<span
-									class="relative z-[1] flex h-11 w-11 items-center justify-center rounded-full border-2 border-primary bg-card text-sm font-bold text-primary"
-								>
-									{i + 1}
-								</span>
-							</li>
-						))
-					}
-				</ul>
-			</div>
-			<ul class="mx-auto mt-8 grid max-w-[1080px] grid-cols-6 gap-4 px-2">
-				{
-					steps.map((step, i) => (
-						<li class="flex min-h-full flex-col items-stretch border-t border-primary/10 pt-5 text-left">
-							<h3 class="text-[1.0625rem] leading-snug font-normal">{step.title}</h3>
-							<p class="mt-2 text-xs font-medium leading-snug text-accent-teal">
-								{step.duration}
-							</p>
-							{variant === "full" && (
-								<p class="mt-2 flex-1 text-[0.8125rem] text-muted-foreground leading-relaxed">
-									{step.summary}
-								</p>
-							)}
-							{showExperience(i) && step.experience ? (
-								<details class="mt-3 rounded-md border border-input/40 bg-card p-2.5">
-									<summary class="cursor-pointer text-xs font-semibold text-primary">
-										What my child will experience
-									</summary>
-									<p class="mt-2 text-xs text-muted-foreground leading-relaxed">
-										{step.experience}
-									</p>
-								</details>
-							) : (
-								<div class="mt-auto min-h-0 flex-1" />
-							)}
-						</li>
-					))
-				}
-			</ul>
-		</div>
-
-		<div class="mx-auto mt-14 max-w-[680px] border-t border-primary/15 pt-8 text-center lg:mt-16">
-			<p class="text-lg font-medium">
-				[Placeholder: total timeline] · [Placeholder: assessment fee]
-			</p>
-			<p class="mt-2 text-sm text-muted-foreground">
-				Details on the{" "}
-				<a href="/fees/" class="text-primary underline underline-offset-4">fees page</a>.
-			</p>
-		</div>
-	</div>
-</section>
+	<Container width="prose" class="mt-14 border-t border-primary/15 pt-8 text-center lg:mt-16">
+		<p class="type-lead font-medium text-foreground">
+			[Placeholder: total timeline] · [Placeholder: assessment fee]
+		</p>
+		<p class="mt-2 text-sm text-muted-foreground">
+			Details on the{" "}
+			<a href="/fees/" class="font-medium text-primary underline underline-offset-4">
+				fees page
+			</a>.
+		</p>
+	</Container>
+</Section>

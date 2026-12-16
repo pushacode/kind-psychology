@@ -1,0 +1,15 @@
+---
+interface Props {
+	width?: "page" | "prose";
+	class?: string;
+}
+
+const { width = "page", class: className = "" } = Astro.props;
+
+const max =
+	width === "prose" ? "max-w-[42.5rem]" : "max-w-[1200px]";
+---
+
+<div class:list={["mx-auto w-full px-6", max, className]}>
+	<slot />
+</div>

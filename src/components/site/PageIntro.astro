@@ -1,4 +1,7 @@
 ---
+import Container from "../ui/Container.astro";
+import Section from "../ui/Section.astro";
+
 interface Props {
 	h1: string;
 	lead?: string;
@@ -7,15 +10,9 @@ interface Props {
 const { h1, lead } = Astro.props;
 ---
 
-<section class="border-b border-input/25 bg-card section-pad !pb-12 sm:!pb-16">
-	<div class="mx-auto max-w-[680px] px-6">
-		<h1 class="text-[2.25rem] leading-[1.1] sm:text-[3.5rem]">{h1}</h1>
-		{
-			lead && (
-				<p class="mt-6 text-[1.1875rem] leading-relaxed text-muted-foreground sm:text-[1.3125rem]">
-					{lead}
-				</p>
-			)
-		}
-	</div>
-</section>
+<Section tone="card" class="border-b border-primary/10 !pb-12 sm:!pb-16">
+	<Container width="prose">
+		<h1 class="type-h1">{h1}</h1>
+		{lead && <p class="type-lead mt-6 text-muted-foreground">{lead}</p>}
+	</Container>
+</Section>

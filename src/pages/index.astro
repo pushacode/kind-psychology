@@ -4,6 +4,10 @@ import AssessmentPath from "../components/site/AssessmentPath.astro";
 import HeroHome from "../components/site/HeroHome.astro";
 import MeetProvider from "../components/site/MeetProvider.astro";
 import TwoRoutes from "../components/site/TwoRoutes.astro";
+import Button from "../components/ui/Button.astro";
+import Container from "../components/ui/Container.astro";
+import Prose from "../components/ui/Prose.astro";
+import Section from "../components/ui/Section.astro";
 ---
 
 <SiteLayout
@@ -14,71 +18,84 @@ import TwoRoutes from "../components/site/TwoRoutes.astro";
 
 	<TwoRoutes />
 
-	<section class="section-pad" aria-labelledby="parent-worries-heading">
-		<div class="mx-auto max-w-[680px] px-6">
-			<h2 id="parent-worries-heading" class="text-[1.75rem] sm:text-[2.375rem]">
+	<Section aria-labelledby="parent-worries-heading">
+		<Container width="prose">
+			<h2 id="parent-worries-heading" class="type-h2">
 				Parent worries, in their own words
 			</h2>
-			<ul class="mt-8 space-y-6 text-muted-foreground leading-relaxed">
-				<li class="border-l-2 border-primary/30 pl-5">[Placeholder: parent concern]</li>
-				<li class="border-l-2 border-primary/30 pl-5">[Placeholder: parent concern]</li>
-				<li class="border-l-2 border-primary/30 pl-5">[Placeholder: parent concern]</li>
+			<ul class="mt-8 space-y-5">
+				<li
+					class="border-l-[3px] border-primary/35 bg-card/50 py-3 pl-5 text-muted-foreground"
+				>
+					[Placeholder: parent concern]
+				</li>
+				<li
+					class="border-l-[3px] border-primary/35 bg-card/50 py-3 pl-5 text-muted-foreground"
+				>
+					[Placeholder: parent concern]
+				</li>
+				<li
+					class="border-l-[3px] border-primary/35 bg-card/50 py-3 pl-5 text-muted-foreground"
+				>
+					[Placeholder: parent concern]
+				</li>
 			</ul>
-		</div>
-	</section>
+		</Container>
+	</Section>
 
 	<AssessmentPath variant="short" />
 
-	<section class="section-pad bg-card" aria-labelledby="psychotherapy-teaser">
-		<div class="mx-auto max-w-[680px] px-6">
-			<h2 id="psychotherapy-teaser" class="text-[1.75rem] sm:text-[2.375rem]">
+	<Section tone="card" aria-labelledby="psychotherapy-teaser">
+		<Container width="prose">
+			<h2 id="psychotherapy-teaser" class="type-h2">
 				Psychotherapy
 			</h2>
-			<p class="mt-5 text-muted-foreground leading-relaxed">
-				[Placeholder: who she sees, issues, approach, and session format — link to full page.]
-			</p>
-			<a
-				href="/psychotherapy/"
-				class="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4"
-			>
-				Psychotherapy in Toronto →
-			</a>
-		</div>
-	</section>
+			<Prose class="mt-5">
+				<p>
+					[Placeholder: who she sees, issues, approach, and session format — link
+					to full page.]
+				</p>
+			</Prose>
+			<div class="mt-6">
+				<Button href="/psychotherapy/" variant="link">
+					Psychotherapy in Toronto
+				</Button>
+			</div>
+		</Container>
+	</Section>
 
 	<MeetProvider compact />
 
-	<section class="section-pad" aria-labelledby="fee-teaser">
-		<div class="mx-auto max-w-[680px] px-6">
-			<h2 id="fee-teaser" class="text-[1.75rem] sm:text-[2.375rem]">
+	<Section aria-labelledby="fee-teaser">
+		<Container width="prose">
+			<h2 id="fee-teaser" class="type-h2">
 				Fees
 			</h2>
-			<p class="mt-5 text-muted-foreground leading-relaxed">
-				[Placeholder: assessment fee summary and what is included.]
-			</p>
-			<a
-				href="/fees/"
-				class="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4"
-			>
-				Autism assessment fees in Toronto →
-			</a>
-		</div>
-	</section>
+			<Prose class="mt-5">
+				<p>[Placeholder: assessment fee summary and what is included.]</p>
+			</Prose>
+			<div class="mt-6">
+				<Button href="/fees/" variant="link">
+					Autism assessment fees in Toronto
+				</Button>
+			</div>
+		</Container>
+	</Section>
 
-	<section class="section-pad bg-secondary" aria-labelledby="book-section">
-		<div class="mx-auto max-w-[680px] px-6 text-center sm:text-left">
-			<h2 id="book-section" class="text-[1.75rem] sm:text-[2.375rem]">
+	<Section tone="secondary" aria-labelledby="book-section">
+		<Container width="prose" class="text-center md:text-left">
+			<h2 id="book-section" class="type-h2">
 				Book a consultation
 			</h2>
-			<p class="mt-5 text-muted-foreground leading-relaxed">
-				[Placeholder: address, transit, parking, accessibility notes, and map link.]
-			</p>
-			<a
-				href="/contact/"
-				class="mt-8 inline-flex min-h-11 items-center rounded-full bg-primary px-6 py-2.5 font-semibold text-primary-foreground hover:bg-deep"
-			>
-				[Book a free consultation]
-			</a>
-		</div>
-	</section>
+			<Prose class="mt-5">
+				<p>
+					[Placeholder: address, transit, parking, accessibility notes, and map
+					link.]
+				</p>
+			</Prose>
+			<div class="mt-8">
+				<Button href="/contact/">[Book a free consultation]</Button>
+			</div>
+		</Container>
+	</Section>
 </SiteLayout>

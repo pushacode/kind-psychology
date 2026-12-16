@@ -1,22 +1,30 @@
 ---
+import Container from "../ui/Container.astro";
+import Prose from "../ui/Prose.astro";
+import Section from "../ui/Section.astro";
+
 interface Props {
 	heading: string;
 	placeholder?: string;
 	id?: string;
+	tone?: "background" | "card" | "secondary";
 }
 
 const {
 	heading,
 	placeholder = "[Placeholder: section content]",
 	id,
+	tone = "background",
 } = Astro.props;
 ---
 
-<section class="section-pad" aria-labelledby={id}>
-	<div class="mx-auto max-w-[680px] px-6">
-		<h2 id={id} class="mb-5 text-[1.75rem] leading-snug sm:text-[2.375rem]">
+<Section tone={tone} aria-labelledby={id}>
+	<Container width="prose">
+		<h2 id={id} class="type-h2 mb-5">
 			{heading}
 		</h2>
-		<p class="text-muted-foreground leading-relaxed">{placeholder}</p>
-	</div>
-</section>
+		<Prose>
+			<p>{placeholder}</p>
+		</Prose>
+	</Container>
+</Section>
