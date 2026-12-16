@@ -180,6 +180,42 @@ export const assessmentPageTitle = {
 	muted: " in Toronto.",
 };
 
+export const assessmentHeroCollage = {
+	primary: {
+		chip: "Assessment space",
+		src: "/therapy-room.webp",
+		alt: "Bright, calm assessment room at Kind Psychology",
+		width: 640,
+		height: 800,
+	},
+	secondary: {
+		chip: "Dr. Hilary Scott-Row, C.Psych.",
+		chipDark: true,
+		src: "/Dr-Hilary-Scott-Row.jpg",
+		alt: "Dr. Hilary Scott-Row, Licensed Clinical and School Psychologist",
+		width: 280,
+		height: 350,
+	},
+} as const;
+
+export const psychotherapyHeroCollage = {
+	primary: {
+		chip: "Therapy space",
+		src: "/therapy-room.webp",
+		alt: "Calm therapy room at Kind Psychology",
+		width: 640,
+		height: 800,
+	},
+	secondary: {
+		chip: "Dr. Hilary Scott-Row, C.Psych.",
+		chipDark: true,
+		src: "/Dr-Hilary-Scott-Row.jpg",
+		alt: "Dr. Hilary Scott-Row, Licensed Clinical and School Psychologist",
+		width: 280,
+		height: 350,
+	},
+} as const;
+
 export const assessmentContentHeadings = {
 	whoFor: { strong: "Who it's for", muted: "." },
 	signs: { strong: "Signs parents notice", muted: "." },

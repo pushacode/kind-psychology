@@ -2,9 +2,10 @@
 import FaqList from "../../components/patterns/FaqList.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import PageCta from "../../components/site/PageCta.astro";
-import PageIntro from "../../components/site/PageIntro.astro";
+import ServicePageHero from "../../components/site/ServicePageHero.astro";
 import TherapyTopicsSection from "../../components/site/TherapyTopicsSection.astro";
 import {
+	psychotherapyHeroCollage,
 	psychotherapyIntro,
 	psychotherapyPageCta,
 	psychotherapyPageTitle,
@@ -16,11 +17,13 @@ import { psychotherapyFaqPlaceholders } from "../../data/faq-placeholders";
 	title="Psychotherapy in Toronto"
 	description="Psychotherapy for children and families in Toronto."
 >
-	<PageIntro
+	<ServicePageHero
 		eyebrow="Psychotherapy"
 		h1Strong={psychotherapyPageTitle.strong}
 		h1Muted={psychotherapyPageTitle.muted}
 		lead={psychotherapyIntro}
+		primaryCard={{ ...psychotherapyHeroCollage.primary }}
+		secondaryCard={{ ...psychotherapyHeroCollage.secondary }}
 	/>
 
 	<TherapyTopicsSection />

@@ -4,9 +4,10 @@ import FaqList from "../../components/patterns/FaqList.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import AssessmentPath from "../../components/site/AssessmentPath.astro";
 import PageCta from "../../components/site/PageCta.astro";
-import PageIntro from "../../components/site/PageIntro.astro";
+import ServicePageHero from "../../components/site/ServicePageHero.astro";
 import {
 	assessmentContentHeadings,
+	assessmentHeroCollage,
 	assessmentIntro,
 	assessmentPageCta,
 	assessmentPageTitle,
@@ -19,11 +20,13 @@ import { assessmentFaqPlaceholders } from "../../data/faq-placeholders";
 	title="Child autism assessment in Toronto"
 	description="Child autism assessment in Toronto at Kind Psychology."
 >
-	<PageIntro
+	<ServicePageHero
 		eyebrow="Autism assessment"
 		h1Strong={assessmentPageTitle.strong}
 		h1Muted={assessmentPageTitle.muted}
 		lead={assessmentIntro}
+		primaryCard={{ ...assessmentHeroCollage.primary }}
+		secondaryCard={{ ...assessmentHeroCollage.secondary }}
 	/>
 
 	<ContentSection

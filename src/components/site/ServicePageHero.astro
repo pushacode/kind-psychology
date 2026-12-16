@@ -1,0 +1,61 @@
+---
+import type { HeroCollageCard } from "./HeroCollage.astro";
+import HeroCollage from "./HeroCollage.astro";
+import BrandAccent from "../ui/BrandAccent.astro";
+import Button from "../ui/Button.astro";
+import Container from "../ui/Container.astro";
+import Section from "../ui/Section.astro";
+import { CTA_BOOK } from "../../data/staging-copy";
+
+interface Props {
+	eyebrow: string;
+	h1Strong: string;
+	h1Muted: string;
+	lead: string;
+	id?: string;
+	primaryCard: HeroCollageCard;
+	secondaryCard: HeroCollageCard;
+	showCta?: boolean;
+}
+
+const {
+	eyebrow,
+	h1Strong,
+	h1Muted,
+	lead,
+	id = "page-hero-heading",
+	primaryCard,
+	secondaryCard,
+	showCta = true,
+} = Astro.props;
+---
+
+<Section
+	tone="background"
+	pad={false}
+	class="service-page-hero overflow-hidden border-b border-primary/8 pb-8 pt-8 sm:pb-12 sm:pt-10"
+	aria-labelledby={id}
+>
+	<BrandAccent position="top-right" />
+	<Container class="relative z-[1]">
+		<div class="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
+			<div class="max-w-[42.5rem]">
+				<p class="home-section-eyebrow">{eyebrow}</p>
+				<h1 id={id} class="type-editorial type-editorial--page">
+					<span class="type-editorial__strong">{h1Strong}</span><span
+						class="type-editorial__muted">{h1Muted}</span
+					>
+				</h1>
+				<p class="type-lead mt-5 text-muted-foreground sm:mt-6">{lead}</p>
+				{
+					showCta && (
+						<div class="mt-6 sm:mt-8">
+							<Button href="/contact/">{CTA_BOOK}</Button>
+						</div>
+					)
+				}
+			</div>
+			<HeroCollage primary={primaryCard} secondary={secondaryCard} size="compact" />
+		</div>
+	</Container>
+</Section>

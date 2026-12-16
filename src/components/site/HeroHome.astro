@@ -1,9 +1,15 @@
 ---
+import HeroCollage from "./HeroCollage.astro";
 import Button from "../ui/Button.astro";
 import BrandAccent from "../ui/BrandAccent.astro";
 import Container from "../ui/Container.astro";
 import Section from "../ui/Section.astro";
-import { CTA_BOOK, heroLead, heroMeta } from "../../data/staging-copy";
+import {
+	assessmentHeroCollage,
+	CTA_BOOK,
+	heroLead,
+	heroMeta,
+} from "../../data/staging-copy";
 
 interface Props {
 	h1: string;
@@ -45,180 +51,13 @@ const { h1, lead = heroLead } = Astro.props;
 				</dl>
 			</div>
 
-			<div class="hero-collage mx-auto w-full max-w-[28rem] sm:max-w-[32rem] lg:mx-0 lg:ml-auto lg:max-w-[36rem]">
-				<div
-					class="hero-collage__backdrop"
-					aria-hidden="true"
-				>
-				</div>
-
-				<figure class="hero-collage__card hero-collage__card--room">
-					<span class="hero-collage__chip">Assessment space</span>
-					<div class="hero-collage__media">
-						<img
-							src="/therapy-room.webp"
-							alt="Bright, calm therapy and assessment room at Kind Psychology"
-							width="640"
-							height="800"
-							class="hero-collage__img"
-							loading="eager"
-							decoding="async"
-						/>
-					</div>
-				</figure>
-
-				<figure class="hero-collage__card hero-collage__card--provider">
-					<span class="hero-collage__chip hero-collage__chip--dark">Dr. Hilary Scott-Row, C.Psych.</span>
-					<div class="hero-collage__media hero-collage__media--portrait">
-						<img
-							src="/Dr-Hilary-Scott-Row.jpg"
-							alt="Dr. Hilary Scott-Row, Licensed Clinical and School Psychologist"
-							width="280"
-							height="350"
-							class="hero-collage__img"
-							loading="eager"
-							decoding="async"
-						/>
-					</div>
-				</figure>
+			<div class="mx-auto w-full max-w-[28rem] sm:max-w-[32rem] lg:mx-0 lg:ml-auto lg:max-w-[36rem]">
+				<HeroCollage
+					primary={{ ...assessmentHeroCollage.primary }}
+					secondary={{ ...assessmentHeroCollage.secondary }}
+					size="default"
+				/>
 			</div>
 		</div>
 	</Container>
 </Section>
-
-<style>
-	.hero-collage {
-		position: relative;
-		aspect-ratio: 4 / 5;
-		min-height: 22rem;
-	}
-
-	@media (min-width: 640px) {
-		.hero-collage {
-			min-height: 26rem;
-		}
-	}
-
-	.hero-collage__backdrop {
-		position: absolute;
-		inset: 6% 4% 8% 10%;
-		border-radius: 1rem;
-		border: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
-		background-color: color-mix(in srgb, var(--color-card) 72%, var(--color-background));
-		background-image: radial-gradient(
-			circle,
-			color-mix(in srgb, var(--color-primary) 14%, transparent) 1px,
-			transparent 1px
-		);
-		background-size: 12px 12px;
-		box-shadow: 0 20px 50px -24px color-mix(in srgb, var(--color-primary) 35%, transparent);
-		transform: rotate(-1.5deg);
-	}
-
-	.hero-collage__card {
-		position: absolute;
-		margin: 0;
-		overflow: hidden;
-		border-radius: 0.875rem;
-		border: 1px solid color-mix(in srgb, var(--color-card) 80%, var(--color-input));
-		background: var(--color-card);
-		box-shadow:
-			0 1px 0 color-mix(in srgb, white 90%, transparent) inset,
-			0 18px 40px -16px color-mix(in srgb, var(--color-primary) 28%, transparent),
-			0 4px 12px -4px color-mix(in srgb, var(--color-foreground) 12%, transparent);
-	}
-
-	.hero-collage__card--room {
-		top: 4%;
-		left: 0;
-		width: 72%;
-		z-index: 1;
-		transform: rotate(-2.25deg);
-	}
-
-	.hero-collage__card--provider {
-		right: 0;
-		bottom: 2%;
-		width: 54%;
-		z-index: 2;
-		transform: rotate(2.5deg);
-	}
-
-	.hero-collage__chip {
-		position: absolute;
-		top: 0.75rem;
-		left: 0.75rem;
-		z-index: 2;
-		max-width: calc(100% - 1.5rem);
-		border-radius: 0.25rem;
-		background: color-mix(in srgb, var(--color-card) 94%, var(--color-background));
-		padding: 0.25rem 0.5rem;
-		font-family: var(--font-sans);
-		font-size: 0.625rem;
-		font-weight: 700;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--color-primary);
-		box-shadow: 0 1px 2px color-mix(in srgb, var(--color-foreground) 8%, transparent);
-	}
-
-	@media (min-width: 640px) {
-		.hero-collage__chip {
-			top: 1rem;
-			left: 1rem;
-			font-size: 0.6875rem;
-			padding: 0.3125rem 0.625rem;
-		}
-	}
-
-	.hero-collage__chip--dark {
-		background: var(--color-deep);
-		color: var(--color-primary-foreground);
-	}
-
-	.hero-collage__media {
-		aspect-ratio: 4 / 5;
-		background: var(--color-secondary);
-	}
-
-	.hero-collage__media--portrait {
-		aspect-ratio: 4 / 5;
-	}
-
-	.hero-collage__img {
-		display: block;
-		height: 100%;
-		width: 100%;
-		object-fit: cover;
-		object-position: center;
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		.hero-collage__card--room,
-		.hero-collage__card--provider {
-			transition: transform 0.35s ease-out, box-shadow 0.35s ease-out;
-		}
-
-		@media (hover: hover) {
-			.hero-collage:hover .hero-collage__card--room {
-				transform: rotate(-1.5deg) translateY(-2px);
-			}
-
-			.hero-collage:hover .hero-collage__card--provider {
-				transform: rotate(2deg) translateY(-4px);
-				box-shadow:
-					0 1px 0 color-mix(in srgb, white 90%, transparent) inset,
-					0 24px 48px -14px color-mix(in srgb, var(--color-primary) 32%, transparent),
-					0 6px 16px -4px color-mix(in srgb, var(--color-foreground) 14%, transparent);
-			}
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.hero-collage__backdrop,
-		.hero-collage__card--room,
-		.hero-collage__card--provider {
-			transform: none;
-		}
-	}
-</style>
