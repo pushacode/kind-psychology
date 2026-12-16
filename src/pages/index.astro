@@ -10,10 +10,12 @@ import HomeServiceTeaser from "../components/site/HomeServiceTeaser.astro";
 import MeetProvider from "../components/site/MeetProvider.astro";
 import TwoRoutes from "../components/site/TwoRoutes.astro";
 import {
+	feesTeaserHeading,
 	homeFeesHighlights,
 	homeFeesTeaser,
 	homePsychotherapyTeaser,
 	homeTherapyHighlights,
+	therapyTeaserHeading,
 } from "../data/staging-copy";
 ---
 
@@ -34,7 +36,8 @@ import {
 	<HomeServiceTeaser
 		id="psychotherapy-teaser"
 		eyebrow="Ongoing support"
-		title="Psychotherapy"
+		headingStrong={therapyTeaserHeading.strong}
+		headingMuted={therapyTeaserHeading.muted}
 		body={homePsychotherapyTeaser}
 		href="/psychotherapy/"
 		linkLabel="Psychotherapy in Toronto"
@@ -47,7 +50,8 @@ import {
 	<HomeServiceTeaser
 		id="fee-teaser"
 		eyebrow="Transparent fees"
-		title="Fees"
+		headingStrong={feesTeaserHeading.strong}
+		headingMuted={feesTeaserHeading.muted}
 		body={homeFeesTeaser}
 		href="/fees/"
 		linkLabel="Autism assessment fees in Toronto"

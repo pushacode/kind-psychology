@@ -1,0 +1,16 @@
+---
+interface Props {
+	strong: string;
+	muted: string;
+	id?: string;
+	class?: string;
+}
+
+const { strong, muted, id, class: className = "" } = Astro.props;
+---
+
+<h2 id={id} class:list={["type-editorial", className]}>
+	<span class="type-editorial__strong">{strong}</span><span class="type-editorial__muted">
+		{muted}</span
+	>
+</h2>

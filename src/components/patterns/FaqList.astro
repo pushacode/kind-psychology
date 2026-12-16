@@ -1,6 +1,8 @@
 ---
-import Container from "../ui/Container.astro";
-import Section from "../ui/Section.astro";
+import { Plus } from "lucide-astro";
+import EditorialHeading from "../ui/EditorialHeading.astro";
+import SplitSection from "./SplitSection.astro";
+import { faqSectionHeading } from "../../data/staging-copy";
 
 interface FaqItem {
 	question: string;
@@ -8,31 +10,122 @@ interface FaqItem {
 }
 
 interface Props {
-	heading: string;
+	heading?: string;
+	headingStrong?: string;
+	headingMuted?: string;
 	items: FaqItem[];
 	id?: string;
 	tone?: "background" | "card" | "secondary";
 }
 
-const { heading, items, id = "faq", tone = "background" } = Astro.props;
+const {
+	heading,
+	headingStrong = faqSectionHeading.strong,
+	headingMuted = faqSectionHeading.muted,
+	items,
+	id = "faq",
+} = Astro.props;
+
+const useEditorial = !heading;
 ---
 
-<Section tone={tone} class="border-t border-primary/8" aria-labelledby={id}>
-	<Container width="prose">
-		<h2 id={id} class="type-h2 mb-8">
-			{heading}
-		</h2>
-		<div class="divide-y divide-input/35 border-y border-input/35">
-			{
-				items.map((item) => (
-					<details class="path-details py-4">
-						<summary class="cursor-pointer font-semibold text-foreground">
-							{item.question}
-						</summary>
-						<p class="mt-2 text-muted-foreground leading-relaxed">{item.answer}</p>
-					</details>
-				))
-			}
-		</div>
-	</Container>
-</Section>
+<SplitSection labelledBy={id}>
+	<div slot="intro">
+		{
+			useEditorial ? (
+				<EditorialHeading id={id} strong={headingStrong} muted={headingMuted} />
+			) : (
+				<h2 id={id} class="type-h2">
+					{heading}
+				</h2>
+			)
+		}
+		<p class="mt-4 text-sm text-muted-foreground">
+			Tap a question to read more.{" "}
+			<a href="/contact/" class="font-semibold text-primary underline underline-offset-4">
+				Contact us
+			</a>{" "}
+			if yours is not listed.
+		</p>
+	</div>
+
+	<div class="faq-pills">
+		{
+			items.map((item) => (
+				<details class="faq-pill path-details">
+					<summary class="faq-pill__summary">
+						<span class="faq-pill__question">{item.question}</span>
+						<span class="faq-pill__icon" aria-hidden="true">
+							<Plus size={18} stroke-width={2} />
+						</span>
+					</summary>
+					<p class="faq-pill__answer">{item.answer}</p>
+				</details>
+			))
+		}
+	</div>
+</SplitSection>
+
+<style>
+	.faq-pills {
+		display: grid;
+		gap: 0.5rem;
+	}
+
+	.faq-pill {
+		border-radius: 9999px;
+		border: 1px solid color-mix(in srgb, var(--color-input) 22%, transparent);
+		background: color-mix(in srgb, var(--color-secondary) 32%, var(--color-card));
+		padding: 0.125rem 1rem 0.125rem 1.25rem;
+	}
+
+	.faq-pill[open] {
+		border-radius: 1rem;
+		padding-bottom: 0.875rem;
+	}
+
+	.faq-pill__summary {
+		display: flex;
+		cursor: pointer;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.75rem 0;
+		list-style: none;
+		font-family: var(--font-sans);
+		font-size: 0.9375rem;
+		font-weight: 600;
+		color: var(--color-foreground);
+	}
+
+	.faq-pill__summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.faq-pill__icon {
+		display: flex;
+		height: 1.75rem;
+		width: 1.75rem;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		border-radius: 9999px;
+		color: var(--color-primary);
+		transition: transform 0.2s ease;
+	}
+
+	.faq-pill[open] .faq-pill__icon {
+		transform: rotate(45deg);
+	}
+
+	.faq-pill__answer {
+		padding: 0 0 0.25rem;
+		font-size: 0.875rem;
+		line-height: 1.55;
+		color: var(--color-muted-foreground);
+	}
+
+	.site-brand .faq-pill.path-details summary::after {
+		content: "";
+	}
+</style>

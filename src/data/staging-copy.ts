@@ -28,7 +28,32 @@ export const parentWorries = [
 ];
 
 export const parentWorryIntro =
-	"Parents often arrive unsure whether they are overreacting or finally naming something important. These are the themes we hear most.";
+	"Parents often arrive unsure whether they are overreacting or finally naming something important.";
+
+export const parentWorriesHeading = {
+	strong: "Parent worries,",
+	muted: " in their own words.",
+};
+
+export const therapyTeaserHeading = {
+	strong: "Psychotherapy",
+	muted: " for children and parents.",
+};
+
+export const feesTeaserHeading = {
+	strong: "Fees",
+	muted: " stated before you commit.",
+};
+
+export const bookCtaHeading = {
+	strong: "Book a consultation.",
+	muted: " We will confirm format and timing.",
+};
+
+export const faqSectionHeading = {
+	strong: "Questions parents ask,",
+	muted: " answered plainly.",
+};
 
 export const parentWorryItems = [
 	{ label: "Where to start", quote: parentWorries[0] },
