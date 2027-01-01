@@ -1,17 +1,18 @@
 ---
-import { MapPin } from "lucide-astro";
+import { Accessibility, Clock, Mail, MapPin, Phone, Train } from "lucide-astro";
 import LocalBusinessJsonLd from "../../components/seo/LocalBusinessJsonLd.astro";
 import SplitSection from "../../components/patterns/SplitSection.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import ContactPageForm from "../../components/site/ContactPageForm.astro";
 import PageIntro from "../../components/site/PageIntro.astro";
 import EditorialHeading from "../../components/ui/EditorialHeading.astro";
+import { CLINIC_ADDRESS, CLINIC_CONTACT } from "../../data/site";
 import { contact, contactPageTitle } from "../../data/staging-copy";
 ---
 
 <SiteLayout
 	title="Contact Kind Psychology"
-	description="Contact Kind Psychology in Toronto about autism assessment or psychotherapy."
+	description="Book a complimentary 15-minute phone consultation with Dr. Hilary Scott-Row at Kind Psychology in Toronto (Baby Point) or virtually across Ontario."
 >
 	<LocalBusinessJsonLd slot="head" />
 	<PageIntro
@@ -25,22 +26,60 @@ import { contact, contactPageTitle } from "../../data/staging-copy";
 		<div slot="intro">
 			<p class="home-section-eyebrow">Clinic details</p>
 			<EditorialHeading id="contact-aside-heading" strong="Reach us" muted=" in Toronto." />
-			<p class="mt-4 text-sm text-muted-foreground">{contact.phoneEmail}</p>
-			<div class="mt-6 flex gap-3 rounded-xl border border-input/35 bg-card p-5">
-				<MapPin
-					class="mt-0.5 shrink-0 text-primary"
-					size={22}
-					stroke-width={1.5}
-					aria-hidden="true"
-				/>
-				<div class="text-sm leading-relaxed text-muted-foreground">
-					<strong class="font-semibold text-foreground">347 Jane Street, Suite No. 6</strong>
-					<br />
-					Toronto
-					<p class="mt-3">{contact.location}</p>
+
+			<div class="mt-5 space-y-3 text-sm text-muted-foreground">
+				<p class="flex items-start gap-2.5">
+					<Phone class="mt-0.5 shrink-0 text-primary" size={18} stroke-width={1.5} aria-hidden="true" />
+					<span>
+						<a
+							href={CLINIC_CONTACT.phoneHref}
+							class="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
+						>
+							{CLINIC_CONTACT.phoneDisplay}
+						</a>
+						<span class="ml-1.5 text-muted-foreground">({CLINIC_CONTACT.phoneVanity})</span>
+					</span>
+				</p>
+				<p class="flex items-start gap-2.5">
+					<Mail class="mt-0.5 shrink-0 text-primary" size={18} stroke-width={1.5} aria-hidden="true" />
+					<a
+						href={CLINIC_CONTACT.emailHref}
+						class="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
+					>
+						{CLINIC_CONTACT.email}
+					</a>
+				</p>
+				<p class="flex items-start gap-2.5">
+					<Clock class="mt-0.5 shrink-0 text-primary" size={18} stroke-width={1.5} aria-hidden="true" />
+					<span>{contact.hours}</span>
+				</p>
+			</div>
+
+			<div class="mt-6 space-y-4 rounded-xl border border-input/35 bg-card p-5 text-sm leading-relaxed text-muted-foreground">
+				<div class="flex gap-3">
+					<MapPin class="mt-0.5 shrink-0 text-primary" size={20} stroke-width={1.5} aria-hidden="true" />
+					<div>
+						<strong class="font-semibold text-foreground">
+							{CLINIC_ADDRESS.street}, {CLINIC_ADDRESS.locality}, {CLINIC_ADDRESS.region}{" "}
+							{CLINIC_ADDRESS.postalCode}
+						</strong>
+						<p class="mt-2">{contact.location}</p>
+					</div>
+				</div>
+
+				<div class="flex gap-3 border-t border-input/20 pt-4">
+					<Train class="mt-0.5 shrink-0 text-primary" size={20} stroke-width={1.5} aria-hidden="true" />
+					<p>{contact.transitParking}</p>
+				</div>
+
+				<div class="flex gap-3 border-t border-input/20 pt-4">
+					<Accessibility class="mt-0.5 shrink-0 text-primary" size={20} stroke-width={1.5} aria-hidden="true" />
+					<p>{contact.accessibility}</p>
 				</div>
 			</div>
-			<p class="mt-6 text-sm text-muted-foreground">{contact.crisis}</p>
+
+			<p class="mt-5 text-sm leading-relaxed text-muted-foreground">{contact.format}</p>
+			<p class="mt-4 text-xs leading-relaxed text-muted-foreground">{contact.crisis}</p>
 		</div>
 		<ContactPageForm />
 	</SplitSection>

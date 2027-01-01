@@ -88,6 +88,7 @@ export const privacyPolicySections = [
 		],
 		list: [
 			"Paper with personal health information is stored in a locked or restricted area or is under supervision.",
+			"Electronic health records, intake forms, clinical notes, billing, and appointment scheduling are managed through Jane (Jane App), a Canadian practice management platform built to meet PHIPA and PIPEDA privacy and security standards, with encrypted data storage and strict access controls.",
 			"Any video-conferencing platform used at our clinic for virtual/remote sessions are designed to maintain your confidentiality and meet PHIPA security standards (e.g., encrypted data transmission).",
 			"Computers and mobile devices are either stored in a locked or restricted area or are under supervision and are protected by the use of a password.",
 			"Emails with sensitive personal health information are either anonymized or minimized in the message itself, or sent using encryption. Kind Psychology uses Paubox, a HIPAA-aligned encrypted email service, to help secure email in transit (TLS). When a recipient’s mail system cannot accept encrypted delivery, Paubox may provide the message through a secure message center rather than sending protected information in plain text. We maintain a business associate agreement with Paubox governing how they handle information on our behalf.",
@@ -140,7 +141,7 @@ export const privacyPolicySections = [
 		headingMuted: "?",
 		paragraphs: [
 			"Any questions about this Privacy Policy or handling of your personal information can be directed to Kind Psychology’s Founder and Director, Dr. Hilary Scott-Row.",
-			"Dr. Hilary Scott-Row, C.Psych., Licensed Clinical and School Psychologist · Clinic Founder and Director, Kind Psychology · 347 Jane Street, Suite No. 6, Toronto, Ontario M6S 3Z3 · Telephone: (647) 961-4653 · Email: dr.hilary@kindpsychology.ca",
+			"Dr. Hilary Scott-Row, C.Psych., Licensed Clinical and School Psychologist · Clinic Founder and Director, Kind Psychology · 347 Jane Street, Suite 6, Toronto, Ontario M6S 3Z3 · Telephone: (647) 961-5463 / (647) 961-KIND · Email: dr.hilary@kindpsychology.ca",
 			"If you would like to make a formal complaint about the privacy practice at Kind Psychology, you can make it in writing or by email to our Privacy Officer at the address/email listed above. They will ensure the complaint is investigated and you are given a formal written decision regarding the complaint.",
 		],
 	},

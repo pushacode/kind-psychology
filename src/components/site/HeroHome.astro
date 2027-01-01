@@ -6,17 +6,24 @@ import Container from "../ui/Container.astro";
 import Section from "../ui/Section.astro";
 import {
 	assessmentHeroCollage,
-	CTA_BOOK,
+	CTA_CONSULT,
+	heroDisplayTitle,
 	heroLead,
 	heroMeta,
+	heroSeoH1,
 } from "../../data/staging-copy";
 
 interface Props {
-	h1: string;
+	seoH1?: string;
+	displayTitle?: string;
 	lead?: string;
 }
 
-const { h1, lead = heroLead } = Astro.props;
+const {
+	seoH1 = heroSeoH1,
+	displayTitle = heroDisplayTitle,
+	lead = heroLead,
+} = Astro.props;
 ---
 
 <Section
@@ -28,24 +35,25 @@ const { h1, lead = heroLead } = Astro.props;
 	<Container class="relative z-[1]">
 		<div class="relative grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
 			<div class="max-w-[42.5rem]">
-				<h1 class="type-h1">{h1}</h1>
+				<h1 class="home-section-eyebrow">{seoH1}</h1>
+				<p class="type-h1 type-h1--hero">{displayTitle}</p>
 				<p class="type-lead mt-6 text-muted-foreground">{lead}</p>
 				<div class="mt-8">
-					<Button href="/contact/">{CTA_BOOK}</Button>
+					<Button href="/contact/">{CTA_CONSULT}</Button>
 				</div>
 				<dl
 					class="mt-10 grid gap-2 border-t border-input/25 pt-8 text-sm text-muted-foreground sm:grid-cols-1"
 				>
 					<div>
-						<dt class="sr-only">Ages</dt>
+						<dt class="sr-only">Ages and format</dt>
 						<dd>{heroMeta.ages}</dd>
 					</div>
 					<div>
-						<dt class="sr-only">Wait time</dt>
+						<dt class="sr-only">Availability</dt>
 						<dd>{heroMeta.wait}</dd>
 					</div>
 					<div>
-						<dt class="sr-only">Format</dt>
+						<dt class="sr-only">First step</dt>
 						<dd>{heroMeta.format}</dd>
 					</div>
 				</dl>

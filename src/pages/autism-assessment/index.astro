@@ -3,6 +3,7 @@ import ContentSection from "../../components/patterns/ContentSection.astro";
 import FaqList from "../../components/patterns/FaqList.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import AssessmentPath from "../../components/site/AssessmentPath.astro";
+import AssessmentTypesSection from "../../components/site/AssessmentTypesSection.astro";
 import PageCta from "../../components/site/PageCta.astro";
 import ServicePageHero from "../../components/site/ServicePageHero.astro";
 import {
@@ -12,16 +13,17 @@ import {
 	assessmentPageCta,
 	assessmentPageTitle,
 	assessmentSections,
+	assessmentSeoH1,
 } from "../../data/staging-copy";
 import { assessmentFaqPlaceholders } from "../../data/faq-placeholders";
 ---
 
 <SiteLayout
-	title="Child autism assessment in Toronto"
-	description="Child autism assessment in Toronto at Kind Psychology."
+	title="Child autism & psychological assessments in Toronto"
+	description="Strengths-based child autism, psychoeducational, ADHD, giftedness, and mental health assessments in Toronto for ages 3 to 19 at Kind Psychology."
 >
 	<ServicePageHero
-		eyebrow="Autism assessment"
+		seoH1={assessmentSeoH1}
 		h1Strong={assessmentPageTitle.strong}
 		h1Muted={assessmentPageTitle.muted}
 		lead={assessmentIntro}
@@ -31,33 +33,19 @@ import { assessmentFaqPlaceholders } from "../../data/faq-placeholders";
 
 	<ContentSection
 		id="who-for"
-		eyebrow="Families"
+		eyebrow="Ages 3 to 19"
 		headingStrong={assessmentContentHeadings.whoFor.strong}
 		headingMuted={assessmentContentHeadings.whoFor.muted}
 		body={assessmentSections.whoFor}
 	/>
 
-	<ContentSection
-		id="signs"
-		eyebrow="Before you call"
-		headingStrong={assessmentContentHeadings.signs.strong}
-		headingMuted={assessmentContentHeadings.signs.muted}
-		body={assessmentSections.signs}
-	/>
+	<AssessmentTypesSection />
 
 	<AssessmentPath variant="full" />
 
 	<ContentSection
-		id="child-experience"
-		eyebrow="For children"
-		headingStrong={assessmentContentHeadings.childExperience.strong}
-		headingMuted={assessmentContentHeadings.childExperience.muted}
-		body={assessmentSections.childExperience}
-	/>
-
-	<ContentSection
 		id="diagnosing"
-		eyebrow="Clinical team"
+		eyebrow="Your clinician"
 		headingStrong={assessmentContentHeadings.diagnosing.strong}
 		headingMuted={assessmentContentHeadings.diagnosing.muted}
 		body={assessmentSections.diagnosing}
@@ -65,18 +53,10 @@ import { assessmentFaqPlaceholders } from "../../data/faq-placeholders";
 
 	<ContentSection
 		id="report"
-		eyebrow="After assessment"
+		eyebrow="After the assessment"
 		headingStrong={assessmentContentHeadings.report.strong}
 		headingMuted={assessmentContentHeadings.report.muted}
 		body={assessmentSections.report}
-	/>
-
-	<ContentSection
-		id="fees-timeline"
-		eyebrow="Planning"
-		headingStrong={assessmentContentHeadings.feesTimeline.strong}
-		headingMuted={assessmentContentHeadings.feesTimeline.muted}
-		body={assessmentSections.feesTimeline}
 	/>
 
 	<FaqList id="faq" items={[...assessmentFaqPlaceholders]} />
@@ -84,5 +64,6 @@ import { assessmentFaqPlaceholders } from "../../data/faq-placeholders";
 	<PageCta
 		headingStrong={assessmentPageCta.strong}
 		headingMuted={assessmentPageCta.muted}
+		body={assessmentPageCta.body}
 	/>
 </SiteLayout>

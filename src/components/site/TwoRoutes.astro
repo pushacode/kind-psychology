@@ -10,22 +10,22 @@ import { routeAssessment, routeTherapy } from "../../data/staging-copy";
 	<Container>
 		<p class="home-section-eyebrow">Start here</p>
 		<div class="mb-10 max-w-[42.5rem]">
-			<EditorialHeading id="two-routes-heading" strong="Two routes," muted=" one clinic." />
+			<EditorialHeading id="two-routes-heading" strong="Two services," muted=" one supportive clinic." />
 		</div>
 		<div class="grid gap-6 lg:grid-cols-2 lg:gap-10">
 			<RouteCard
 				href="/autism-assessment/"
 				variant="featured"
-				title="I think my child may be autistic"
+				title="Psychological assessments"
 				description={routeAssessment}
-				linkText="Child autism assessment"
+				linkText="Explore assessments"
 			/>
 			<RouteCard
 				href="/psychotherapy/"
 				variant="default"
-				title="I'm looking for therapy"
+				title="Psychological treatment"
 				description={routeTherapy}
-				linkText="Psychotherapy"
+				linkText="Explore therapy"
 			/>
 		</div>
 	</Container>

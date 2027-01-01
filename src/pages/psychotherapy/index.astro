@@ -9,16 +9,17 @@ import {
 	psychotherapyIntro,
 	psychotherapyPageCta,
 	psychotherapyPageTitle,
+	psychotherapySeoH1,
 } from "../../data/staging-copy";
 import { psychotherapyFaqPlaceholders } from "../../data/faq-placeholders";
 ---
 
 <SiteLayout
-	title="Psychotherapy in Toronto"
-	description="Psychotherapy for children and families in Toronto."
+	title="Child & adolescent psychotherapy in Toronto"
+	description="Evidence-based child and adolescent therapy, parent coaching, and school consultation in Toronto and virtually across Ontario at Kind Psychology."
 >
 	<ServicePageHero
-		eyebrow="Psychotherapy"
+		seoH1={psychotherapySeoH1}
 		h1Strong={psychotherapyPageTitle.strong}
 		h1Muted={psychotherapyPageTitle.muted}
 		lead={psychotherapyIntro}
@@ -33,5 +34,6 @@ import { psychotherapyFaqPlaceholders } from "../../data/faq-placeholders";
 	<PageCta
 		headingStrong={psychotherapyPageCta.strong}
 		headingMuted={psychotherapyPageCta.muted}
+		body={psychotherapyPageCta.body}
 	/>
 </SiteLayout>

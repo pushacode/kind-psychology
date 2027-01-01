@@ -5,10 +5,12 @@ import BrandAccent from "../ui/BrandAccent.astro";
 import Button from "../ui/Button.astro";
 import Container from "../ui/Container.astro";
 import Section from "../ui/Section.astro";
-import { CTA_BOOK } from "../../data/staging-copy";
+import { CTA_CONSULT } from "../../data/staging-copy";
 
 interface Props {
-	eyebrow: string;
+	eyebrow?: string;
+	/** When set, renders the eyebrow as the SEO <h1> and the display title as a styled <p>. */
+	seoH1?: string;
 	h1Strong: string;
 	h1Muted: string;
 	lead: string;
@@ -20,6 +22,7 @@ interface Props {
 
 const {
 	eyebrow,
+	seoH1,
 	h1Strong,
 	h1Muted,
 	lead,
@@ -40,17 +43,34 @@ const {
 	<Container class="relative z-[1]">
 		<div class="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
 			<div class="max-w-[42.5rem]">
-				<p class="home-section-eyebrow">{eyebrow}</p>
-				<h1 id={id} class="type-editorial type-editorial--page">
-					<span class="type-editorial__strong">{h1Strong}</span><span
-						class="type-editorial__muted">{h1Muted}</span
-					>
-				</h1>
+				{
+					seoH1 ? (
+						<>
+							<h1 id={id} class="home-section-eyebrow">
+								{seoH1}
+							</h1>
+							<p class="type-editorial type-editorial--page">
+								<span class="type-editorial__strong">{h1Strong}</span><span
+									class="type-editorial__muted">{h1Muted}</span
+								>
+							</p>
+						</>
+					) : (
+						<>
+							{eyebrow && <p class="home-section-eyebrow">{eyebrow}</p>}
+							<h1 id={id} class="type-editorial type-editorial--page">
+								<span class="type-editorial__strong">{h1Strong}</span><span
+									class="type-editorial__muted">{h1Muted}</span
+								>
+							</h1>
+						</>
+					)
+				}
 				<p class="type-lead mt-5 text-muted-foreground sm:mt-6">{lead}</p>
 				{
 					showCta && (
 						<div class="mt-6 sm:mt-8">
-							<Button href="/contact/">{CTA_BOOK}</Button>
+							<Button href="/contact/">{CTA_CONSULT}</Button>
 						</div>
 					)
 				}

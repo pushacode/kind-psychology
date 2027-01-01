@@ -31,3 +31,6 @@ worker-configuration.d.ts
 
 # Client brand source files (large); web assets live in public/brand/
 public/brand-guide/
+
+# Local working copies of client source documents (never committed or deployed)
+local-sources/

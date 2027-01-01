@@ -1,8 +1,14 @@
 ---
-import { CLINIC_ADDRESS, PRACTICE_NAME, PROVIDER_NAME, SITE_ORIGIN } from "../../data/site";
+import {
+	CLINIC_ADDRESS,
+	CLINIC_CONTACT,
+	PRACTICE_NAME,
+	PROVIDER_NAME,
+	SITE_ORIGIN,
+} from "../../data/site";
 import JsonLd from "./JsonLd.astro";
 
-/** Static LocalBusiness + Physician-ish profile for launch SEO. */
+/** Static LocalBusiness + clinical profile for launch SEO. */
 const data = {
 	"@context": "https://schema.org",
 	"@type": "MedicalBusiness",
@@ -10,25 +16,29 @@ const data = {
 	name: PRACTICE_NAME,
 	url: SITE_ORIGIN,
 	description:
-		"Child autism assessments and psychotherapy in Toronto. Kind Psychology.",
+		"Child autism assessments, psychological assessments, psychotherapy, and parent support in Toronto (in-person) and virtual across Ontario.",
 	image: `${SITE_ORIGIN}/brand/logo.svg`,
+	telephone: "+1-647-961-5463",
+	email: CLINIC_CONTACT.email,
 	address: {
 		"@type": "PostalAddress",
 		streetAddress: CLINIC_ADDRESS.street,
 		addressLocality: CLINIC_ADDRESS.locality,
 		addressRegion: CLINIC_ADDRESS.region,
+		postalCode: CLINIC_ADDRESS.postalCode,
 		addressCountry: CLINIC_ADDRESS.country,
 	},
+	openingHours: ["Mo-Th 09:30-18:30", "Fr 09:30-14:30"],
 	medicalSpecialty: "Psychology",
 	employee: {
 		"@type": "Person",
 		name: PROVIDER_NAME,
 		jobTitle: "Licensed Clinical and School Psychologist",
 	},
-	areaServed: {
-		"@type": "City",
-		name: "Toronto",
-	},
+	areaServed: [
+		{ "@type": "City", name: "Toronto" },
+		{ "@type": "AdministrativeArea", name: "Ontario" },
+	],
 };
 ---
 

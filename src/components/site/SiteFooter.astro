@@ -1,5 +1,13 @@
 ---
 import Container from "../ui/Container.astro";
+import {
+	AFFILIATIONS,
+	CLINIC_ADDRESS,
+	CLINIC_CONTACT,
+	CPBAO_LICENSE,
+	CREDENTIALS,
+	PROVIDER_NAME,
+} from "../../data/site";
 import { footerTagline } from "../../data/staging-copy";
 
 const year = new Date().getFullYear();
@@ -13,10 +21,42 @@ const year = new Date().getFullYear();
 				<p class="mt-3 max-w-sm text-sm leading-relaxed opacity-90">
 					{footerTagline}
 				</p>
+				<p class="mt-3 text-sm opacity-85">
+					{CLINIC_ADDRESS.street}, {CLINIC_ADDRESS.locality}, {CLINIC_ADDRESS.region}{" "}
+					{CLINIC_ADDRESS.postalCode}
+				</p>
+				<p class="mt-1 text-sm opacity-85">
+					<a href={CLINIC_CONTACT.phoneHref} class="underline underline-offset-4 hover:opacity-100">
+						{CLINIC_CONTACT.phoneDisplay}
+					</a>{" "}
+					<span>({CLINIC_CONTACT.phoneVanity})</span>
+					{" · "}
+					<a href={CLINIC_CONTACT.emailHref} class="underline underline-offset-4 hover:opacity-100">
+						{CLINIC_CONTACT.email}
+					</a>
+				</p>
 			</div>
 			<div class="text-sm">
-				<p class="font-semibold">Dr. Hilary Scott-Row, C.Psych.</p>
-				<p class="opacity-85">Licensed Clinical and School Psychologist</p>
+				<p class="font-semibold">{PROVIDER_NAME}</p>
+				<p class="opacity-85">{CREDENTIALS}</p>
+				<p class="mt-1 opacity-80">CPBAO License #{CPBAO_LICENSE}</p>
+				<div class="mt-5 flex flex-wrap items-center gap-3" aria-label="Professional affiliations">
+					{
+						AFFILIATIONS.map((aff) => (
+							<span class="inline-flex items-center rounded-xl bg-card px-3.5 py-2 shadow-sm">
+								<img
+									src={aff.logo}
+									alt={aff.name}
+									width={aff.width}
+									height={aff.height}
+									class="h-7 w-auto object-contain"
+									loading="lazy"
+									decoding="async"
+								/>
+							</span>
+						))
+					}
+				</div>
 			</div>
 		</div>
 		<div

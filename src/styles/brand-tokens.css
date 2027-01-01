@@ -56,6 +56,10 @@
 	}
 
 	.site-brand .type-h1 {
+		font-family: var(--font-heading);
+		font-weight: 400;
+		letter-spacing: 0.01em;
+		text-wrap: balance;
 		font-size: 2.25rem;
 		line-height: 1.1;
 	}
@@ -63,6 +67,23 @@
 	@media (min-width: 640px) {
 		.site-brand .type-h1 {
 			font-size: 3.5rem;
+		}
+	}
+
+	.site-brand .type-h1--hero {
+		font-size: 1.95rem;
+		line-height: 1.14;
+	}
+
+	@media (min-width: 640px) {
+		.site-brand .type-h1--hero {
+			font-size: 2.65rem;
+		}
+	}
+
+	@media (min-width: 1280px) {
+		.site-brand .type-h1--hero {
+			font-size: 2.95rem;
 		}
 	}
 

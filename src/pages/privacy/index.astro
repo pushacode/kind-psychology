@@ -2,8 +2,6 @@
 import PolicySection from "../../components/patterns/PolicySection.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import PageIntro from "../../components/site/PageIntro.astro";
-import Container from "../../components/ui/Container.astro";
-import Section from "../../components/ui/Section.astro";
 import {
 	privacyPolicyMeta,
 	privacyPolicySections,
@@ -17,13 +15,8 @@ import {
 		h1Strong={privacyPageTitle.strong}
 		h1Muted={privacyPageTitle.muted}
 		lead={`${privacyPolicyMeta.intro} ${privacyPolicyMeta.introSecondary}`}
+		meta={privacyPolicyMeta.effectiveLabel}
 	/>
-
-	<Section pad={false} class="border-b border-primary/8 pb-10">
-		<Container width="prose">
-			<p class="text-sm text-muted-foreground">{privacyPolicyMeta.effectiveLabel}</p>
-		</Container>
-	</Section>
 
 	{
 		privacyPolicySections.map((section) => (

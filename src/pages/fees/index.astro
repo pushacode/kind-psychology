@@ -1,21 +1,23 @@
 ---
 import ContentSection from "../../components/patterns/ContentSection.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import PageCta from "../../components/site/PageCta.astro";
 import PageIntro from "../../components/site/PageIntro.astro";
 import {
 	feesContentHeadings,
 	feesPageIntro,
 	feesPageTitle,
 	feesSections,
+	feesSeoH1,
 } from "../../data/staging-copy";
 ---
 
 <SiteLayout
-	title="Autism assessment fees in Toronto"
-	description="Autism assessment fees and psychotherapy fees at Kind Psychology, Toronto."
+	title="Autism assessment & psychotherapy fees in Toronto"
+	description="Assessment fees ($1,650–$5,500), therapy fees ($275/clinical hour), extended health insurance, OAP coverage, and cancellation policy at Kind Psychology."
 >
 	<PageIntro
-		eyebrow="Fees"
+		seoH1={feesSeoH1}
 		h1Strong={feesPageTitle.strong}
 		h1Muted={feesPageTitle.muted}
 		lead={feesPageIntro}
@@ -32,14 +34,14 @@ import {
 		body={feesSections.covers}
 	/>
 	<ContentSection
-		headingStrong={feesContentHeadings.extras.strong}
-		headingMuted={feesContentHeadings.extras.muted}
-		body={feesSections.extras}
-	/>
-	<ContentSection
 		headingStrong={feesContentHeadings.therapy.strong}
 		headingMuted={feesContentHeadings.therapy.muted}
 		body={feesSections.therapy}
+	/>
+	<ContentSection
+		headingStrong={feesContentHeadings.coverage.strong}
+		headingMuted={feesContentHeadings.coverage.muted}
+		body={feesSections.coverage}
 	/>
 	<ContentSection
 		headingStrong={feesContentHeadings.receipts.strong}
@@ -47,9 +49,9 @@ import {
 		body={feesSections.receipts}
 	/>
 	<ContentSection
-		headingStrong={feesContentHeadings.deposits.strong}
-		headingMuted={feesContentHeadings.deposits.muted}
-		body={feesSections.deposits}
+		headingStrong={feesContentHeadings.payment.strong}
+		headingMuted={feesContentHeadings.payment.muted}
+		body={feesSections.payment}
 	/>
 	<ContentSection
 		headingStrong={feesContentHeadings.cancellations.strong}
@@ -60,5 +62,11 @@ import {
 		headingStrong={feesContentHeadings.tax.strong}
 		headingMuted={feesContentHeadings.tax.muted}
 		body={feesSections.tax}
+	/>
+
+	<PageCta
+		headingStrong="Questions about fees"
+		headingMuted=" or coverage?"
+		body="Book a complimentary 15-minute phone consultation to talk through service scope and expected costs before committing."
 	/>
 </SiteLayout>

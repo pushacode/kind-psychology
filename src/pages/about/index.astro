@@ -1,20 +1,23 @@
 ---
 import ContentSection from "../../components/patterns/ContentSection.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import AffiliationsSection from "../../components/site/AffiliationsSection.astro";
 import MeetProvider from "../../components/site/MeetProvider.astro";
+import PageCta from "../../components/site/PageCta.astro";
 import PageIntro from "../../components/site/PageIntro.astro";
+import { CPBAO_LICENSE } from "../../data/site";
 import { aboutContentHeadings, aboutPageTitle, aboutSections } from "../../data/staging-copy";
 ---
 
 <SiteLayout
 	title="Dr. Hilary Scott-Row, C.Psych."
-	description="About Dr. Hilary Scott-Row, Licensed Clinical and School Psychologist, Kind Psychology."
+	description="About Dr. Hilary Scott-Row, C.Psych. (CPBAO #400054), Licensed Clinical and School Psychologist at Kind Psychology in Toronto."
 >
 	<PageIntro
 		eyebrow="About"
 		h1Strong={aboutPageTitle.strong}
 		h1Muted={aboutPageTitle.muted}
-		lead="Licensed Clinical and School Psychologist"
+		lead={`Licensed Clinical and School Psychologist · CPBAO License #${CPBAO_LICENSE}`}
 	/>
 
 	<MeetProvider />
@@ -30,18 +33,21 @@ import { aboutContentHeadings, aboutPageTitle, aboutSections } from "../../data/
 		body={aboutSections.training}
 	/>
 	<ContentSection
+		headingStrong={aboutContentHeadings.approaches.strong}
+		headingMuted={aboutContentHeadings.approaches.muted}
+		body={aboutSections.approaches}
+	/>
+	<ContentSection
 		headingStrong={aboutContentHeadings.experience.strong}
 		headingMuted={aboutContentHeadings.experience.muted}
 		body={aboutSections.experience}
 	/>
-	<ContentSection
-		headingStrong={aboutContentHeadings.languages.strong}
-		headingMuted={aboutContentHeadings.languages.muted}
-		body={aboutSections.languages}
-	/>
-	<ContentSection
-		headingStrong={aboutContentHeadings.collaboration.strong}
-		headingMuted={aboutContentHeadings.collaboration.muted}
-		body={aboutSections.collaboration}
+
+	<AffiliationsSection />
+
+	<PageCta
+		headingStrong="Want to connect"
+		headingMuted=" with Dr. Hilary?"
+		body="Schedule a complimentary 15-minute phone call to ask questions and see if Kind Psychology is the right fit for your family."
 	/>
 </SiteLayout>

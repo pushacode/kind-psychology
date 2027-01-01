@@ -1,0 +1,94 @@
+---
+import SplitSection from "../patterns/SplitSection.astro";
+import EditorialHeading from "../ui/EditorialHeading.astro";
+import { AFFILIATIONS } from "../../data/site";
+---
+
+<SplitSection id="affiliations" labelledBy="affiliations-heading">
+	<div slot="intro">
+		<p class="home-section-eyebrow">Credentials</p>
+		<EditorialHeading
+			id="affiliations-heading"
+			strong="Professional affiliations"
+			muted="."
+		/>
+		<p class="mt-4 text-sm leading-relaxed text-muted-foreground">
+			Regulated psychological practice in Ontario, adhering to the clinical, ethical, and privacy
+			standards of the College.
+		</p>
+	</div>
+
+	<ul class="affiliation-grid" role="list">
+		{
+			AFFILIATIONS.map((aff) => (
+				<li class="affiliation-card">
+					<div class="affiliation-card__logo">
+						<img
+							src={aff.logo}
+							alt={aff.name}
+							width={aff.width}
+							height={aff.height}
+							loading="lazy"
+							decoding="async"
+						/>
+					</div>
+					<p class="affiliation-card__name">{aff.name}</p>
+					<p class="affiliation-card__detail">{aff.detail}</p>
+				</li>
+			))
+		}
+	</ul>
+</SplitSection>
+
+<style>
+	.affiliation-grid {
+		display: grid;
+		gap: 1rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	@media (min-width: 640px) {
+		.affiliation-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	.affiliation-card {
+		display: flex;
+		flex-direction: column;
+		border-radius: 1rem;
+		border: 1px solid color-mix(in srgb, var(--color-input) 28%, transparent);
+		background: var(--color-card);
+		padding: 1.25rem;
+	}
+
+	.affiliation-card__logo {
+		display: flex;
+		align-items: center;
+		min-height: 3.5rem;
+		margin-bottom: 1rem;
+	}
+
+	.affiliation-card__logo img {
+		max-height: 2.75rem;
+		width: auto;
+		max-width: 100%;
+		object-fit: contain;
+	}
+
+	.affiliation-card__name {
+		margin: 0;
+		font-size: 0.9375rem;
+		font-weight: 700;
+		line-height: 1.35;
+		color: var(--color-foreground);
+	}
+
+	.affiliation-card__detail {
+		margin: 0.25rem 0 0;
+		font-size: 0.8125rem;
+		color: var(--color-muted-foreground);
+	}
+</style>

@@ -1,0 +1,124 @@
+---
+import SplitSection from "../patterns/SplitSection.astro";
+import EditorialHeading from "../ui/EditorialHeading.astro";
+import { assessmentOfferings } from "../../data/staging-copy";
+---
+
+<SplitSection id="assessment-types" labelledBy="assessment-types-heading">
+	<div slot="intro">
+		<p class="home-section-eyebrow">Assessment options</p>
+		<EditorialHeading
+			id="assessment-types-heading"
+			strong="Types of assessments"
+			muted=" and fees."
+		/>
+		<p class="mt-4 text-sm leading-relaxed text-muted-foreground">
+			Listed in order of most common requests. Every assessment includes an intake interview,
+			in-office testing, verbal feedback, a complimentary youth-friendly feedback session, and a
+			formal written report.
+		</p>
+		<p class="mt-3 text-sm leading-relaxed text-muted-foreground">
+			Not sure which option fits best? Dr. Hilary will confirm the right scope during your
+			complimentary 15-minute call and intake interview.
+		</p>
+	</div>
+
+	<div class="assessment-groups">
+		{
+			assessmentOfferings.map((group) => (
+				<div class="assessment-group">
+					<div class="assessment-group__head">
+						<h3 class="type-h3">{group.category}</h3>
+						{group.subtitle && <p class="assessment-group__sub">{group.subtitle}</p>}
+					</div>
+					<ul class="assessment-list" role="list">
+						{group.items.map((item) => (
+							<li class="assessment-card">
+								<div class="assessment-card__top">
+									<span class="assessment-card__name">{item.name}</span>
+									<span class="assessment-card__price">{item.price}</span>
+								</div>
+								<p class="assessment-card__desc">{item.description}</p>
+								{item.note && <p class="assessment-card__note">{item.note}</p>}
+							</li>
+						))}
+					</ul>
+				</div>
+			))
+		}
+	</div>
+</SplitSection>
+
+<style>
+	.assessment-groups {
+		display: grid;
+		gap: 2rem;
+	}
+
+	.assessment-group__head {
+		margin-bottom: 0.75rem;
+	}
+
+	.assessment-group__sub {
+		margin: 0.25rem 0 0;
+		font-size: 0.8125rem;
+		font-weight: 600;
+		color: var(--color-primary);
+	}
+
+	.assessment-list {
+		display: grid;
+		gap: 0.75rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.assessment-card {
+		border-radius: 0.875rem;
+		border: 1px solid color-mix(in srgb, var(--color-input) 28%, transparent);
+		background: var(--color-card);
+		padding: 1rem 1.125rem;
+	}
+
+	.assessment-card__top {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem 1rem;
+	}
+
+	.assessment-card__name {
+		font-family: var(--font-sans);
+		font-size: 0.9375rem;
+		font-weight: 700;
+		color: var(--color-foreground);
+	}
+
+	.assessment-card__price {
+		font-family: var(--font-sans);
+		font-size: 0.875rem;
+		font-weight: 700;
+		color: var(--color-primary);
+		background: color-mix(in srgb, var(--color-secondary) 75%, var(--color-card));
+		border-radius: 9999px;
+		padding: 0.15rem 0.65rem;
+		white-space: nowrap;
+	}
+
+	.assessment-card__desc {
+		margin: 0.5rem 0 0;
+		font-size: 0.875rem;
+		line-height: 1.55;
+		color: var(--color-muted-foreground);
+	}
+
+	.assessment-card__note {
+		margin: 0.5rem 0 0;
+		font-size: 0.8125rem;
+		line-height: 1.45;
+		font-style: italic;
+		color: var(--color-muted-foreground);
+	}
+</style>
