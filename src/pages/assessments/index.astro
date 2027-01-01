@@ -1,4 +1,5 @@
 ---
+import BulletGridSection from "../../components/patterns/BulletGridSection.astro";
 import FaqList from "../../components/patterns/FaqList.astro";
 import PolicySection from "../../components/patterns/PolicySection.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
@@ -28,7 +29,7 @@ import {
 		secondaryCard={{ ...assessmentHeroCollage.secondary }}
 	/>
 
-	<PolicySection
+	<BulletGridSection
 		id="when-an-assessment-can-help"
 		eyebrow="Why families reach out"
 		headingStrong={assessmentsPage.whenCanHelp.headingStrong}
@@ -37,7 +38,7 @@ import {
 		list={assessmentsPage.whenCanHelp.list}
 	/>
 
-	<PolicySection
+	<BulletGridSection
 		id="what-an-assessment-tells-you"
 		eyebrow="What we explore"
 		headingStrong={assessmentsPage.whatItTellsYou.headingStrong}
@@ -59,7 +60,7 @@ import {
 		paragraphs={assessmentsPage.howLongItTakes.paragraphs}
 	/>
 
-	<PolicySection
+	<BulletGridSection
 		id="support-after"
 		eyebrow="After the report"
 		headingStrong={assessmentsPage.supportAfter.headingStrong}

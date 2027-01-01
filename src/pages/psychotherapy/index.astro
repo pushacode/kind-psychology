@@ -1,4 +1,5 @@
 ---
+import BulletGridSection from "../../components/patterns/BulletGridSection.astro";
 import FaqList from "../../components/patterns/FaqList.astro";
 import PolicySection from "../../components/patterns/PolicySection.astro";
 import SplitSection from "../../components/patterns/SplitSection.astro";
@@ -45,7 +46,7 @@ import {
 		<TopicStack items={therapyPage.whoFor} />
 	</SplitSection>
 
-	<PolicySection
+	<BulletGridSection
 		id="what-we-can-work-on"
 		eyebrow="Common concerns"
 		headingStrong={therapyPage.whatWeWorkOn.headingStrong}

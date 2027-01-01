@@ -48,7 +48,7 @@ const fullTitle =
 				<meta name="robots" content="index, follow" />
 			)
 		}
-		{indexable && !noindex && <link rel="canonical" href={canonical} />}
+		{!noindex && <link rel="canonical" href={canonical} />}
 		<meta property="og:type" content="website" />
 		<meta property="og:locale" content="en_CA" />
 		<meta property="og:site_name" content="Kind Psychology" />

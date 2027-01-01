@@ -1,5 +1,6 @@
 ---
 import { ArrowRight } from "lucide-astro";
+import BulletGridSection from "../../components/patterns/BulletGridSection.astro";
 import FaqList from "../../components/patterns/FaqList.astro";
 import PolicySection from "../../components/patterns/PolicySection.astro";
 import SplitSection from "../../components/patterns/SplitSection.astro";
@@ -37,7 +38,7 @@ import {
 		paragraphs={autismPage.whereverStarting.paragraphs}
 	/>
 
-	<PolicySection
+	<BulletGridSection
 		id="what-you-might-be-noticing"
 		eyebrow="Patterns & masking"
 		headingStrong={autismPage.whatYouMightNotice.headingStrong}
@@ -47,7 +48,7 @@ import {
 		afterParagraphs={autismPage.whatYouMightNotice.afterParagraphs}
 	/>
 
-	<PolicySection
+	<BulletGridSection
 		id="autism-assessment"
 		eyebrow="ADOS-2 & ADI-R"
 		headingStrong={autismPage.autismAssessment.headingStrong}

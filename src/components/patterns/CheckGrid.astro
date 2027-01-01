@@ -1,0 +1,85 @@
+---
+import { Check } from "lucide-astro";
+
+interface Props {
+	items: readonly string[];
+	columns?: 2 | 3;
+	class?: string;
+}
+
+const { items, columns, class: className = "" } = Astro.props;
+const useThreeCols = columns === 3 || (!columns && (items.length === 3 || items.length === 6 || items.length === 9));
+---
+
+<ul
+	class:list={[
+		"check-grid",
+		useThreeCols && "check-grid--three",
+		className,
+	]}
+	role="list"
+>
+	{
+		items.map((item) => (
+			<li class="check-grid__item">
+				<span class="check-grid__icon" aria-hidden="true">
+					<Check size={14} stroke-width={2.5} />
+				</span>
+				<span class="check-grid__text">{item}</span>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.check-grid {
+		display: grid;
+		gap: 0.625rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	@media (min-width: 640px) {
+		.check-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 0.75rem;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.check-grid--three {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	.check-grid__item {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.75rem;
+		border-radius: 0.875rem;
+		border: 1px solid color-mix(in srgb, var(--color-input) 26%, transparent);
+		background: var(--color-card);
+		padding: 0.875rem 1rem;
+		box-shadow: 0 1px 2px color-mix(in srgb, var(--color-primary) 5%, transparent);
+	}
+
+	.check-grid__icon {
+		display: inline-flex;
+		height: 1.375rem;
+		width: 1.375rem;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		margin-top: 0.1rem;
+		border-radius: 9999px;
+		background: var(--color-secondary);
+		color: var(--color-primary);
+	}
+
+	.check-grid__text {
+		font-size: 0.9375rem;
+		line-height: 1.5;
+		color: var(--color-foreground);
+	}
+</style>

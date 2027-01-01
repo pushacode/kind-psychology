@@ -209,12 +209,12 @@
 	}
 
 	.site-brand .section-pad {
-		padding-block: 4rem;
+		padding-block: 2.5rem;
 	}
 
 	@media (min-width: 640px) {
 		.site-brand .section-pad {
-			padding-block: 7rem;
+			padding-block: 4rem;
 		}
 	}
 
