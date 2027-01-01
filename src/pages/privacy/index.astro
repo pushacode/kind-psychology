@@ -1,55 +1,49 @@
 ---
-import ContentSection from "../../components/patterns/ContentSection.astro";
+import PolicySection from "../../components/patterns/PolicySection.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import PageIntro from "../../components/site/PageIntro.astro";
-import { privacyContentHeadings, privacyPageTitle, privacySections } from "../../data/staging-copy";
+import Container from "../../components/ui/Container.astro";
+import Section from "../../components/ui/Section.astro";
+import {
+	privacyPolicyMeta,
+	privacyPolicySections,
+	privacyPageTitle,
+} from "../../data/privacy-policy";
 ---
 
-<SiteLayout title="Privacy policy" description="Privacy policy for Kind Psychology.">
+<SiteLayout title="Privacy policy" description="Privacy policy for Kind Psychology, Toronto.">
 	<PageIntro
 		eyebrow="Privacy"
 		h1Strong={privacyPageTitle.strong}
 		h1Muted={privacyPageTitle.muted}
+		lead={`${privacyPolicyMeta.intro} ${privacyPolicyMeta.introSecondary}`}
 	/>
 
-	<ContentSection
-		headingStrong={privacyContentHeadings.collect.strong}
-		headingMuted={privacyContentHeadings.collect.muted}
-		body={privacySections.collect}
-	/>
-	<ContentSection
-		headingStrong={privacyContentHeadings.why.strong}
-		headingMuted={privacyContentHeadings.why.muted}
-		body={privacySections.why}
-	/>
-	<ContentSection
-		headingStrong={privacyContentHeadings.who.strong}
-		headingMuted={privacyContentHeadings.who.muted}
-		body={privacySections.who}
-	/>
-	<ContentSection
-		headingStrong={privacyContentHeadings.storage.strong}
-		headingMuted={privacyContentHeadings.storage.muted}
-		body={privacySections.storage}
-	/>
-	<ContentSection
-		headingStrong={privacyContentHeadings.rights.strong}
-		headingMuted={privacyContentHeadings.rights.muted}
-		body={privacySections.rights}
-	/>
-	<ContentSection
-		headingStrong={privacyContentHeadings.confidentiality.strong}
-		headingMuted={privacyContentHeadings.confidentiality.muted}
-		body={privacySections.confidentiality}
-	/>
-	<ContentSection
-		headingStrong={privacyContentHeadings.analytics.strong}
-		headingMuted={privacyContentHeadings.analytics.muted}
-		body={privacySections.analytics}
-	/>
-	<ContentSection
-		headingStrong={privacyContentHeadings.commission.strong}
-		headingMuted={privacyContentHeadings.commission.muted}
-		body={privacySections.commission}
-	/>
+	<Section pad={false} class="border-b border-primary/8 pb-10">
+		<Container width="prose">
+			<p class="text-sm text-muted-foreground">{privacyPolicyMeta.effectiveLabel}</p>
+			<p class="mt-3">
+				<a
+					href={privacyPolicyMeta.pdfPath}
+					class="font-semibold text-primary underline underline-offset-4"
+				>
+					{privacyPolicyMeta.pdfLabel}
+				</a>
+			</p>
+		</Container>
+	</Section>
+
+	{
+		privacyPolicySections.map((section) => (
+			<PolicySection
+				id={section.id}
+				eyebrow={"eyebrow" in section ? section.eyebrow : undefined}
+				headingStrong={section.headingStrong}
+				headingMuted={section.headingMuted}
+				paragraphs={[...section.paragraphs]}
+				list={"list" in section && section.list ? [...section.list] : undefined}
+				afterList={"afterList" in section ? section.afterList : undefined}
+			/>
+		))
+	}
 </SiteLayout>

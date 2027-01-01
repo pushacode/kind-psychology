@@ -1,0 +1,92 @@
+---
+import SplitSection from "./SplitSection.astro";
+import EditorialHeading from "../ui/EditorialHeading.astro";
+
+export interface PolicyBlock {
+	id?: string;
+	eyebrow?: string;
+	headingStrong: string;
+	headingMuted?: string;
+	paragraphs: string[];
+	list?: string[];
+	afterList?: string;
+}
+
+interface Props extends PolicyBlock {}
+
+const {
+	id,
+	eyebrow,
+	headingStrong,
+	headingMuted = "",
+	paragraphs,
+	list,
+	afterList,
+} = Astro.props;
+
+const labelId = id ?? headingStrong.toLowerCase().replace(/[^\w]+/g, "-");
+---
+
+<SplitSection labelledBy={labelId}>
+	<div slot="intro">
+		{eyebrow && <p class="home-section-eyebrow">{eyebrow}</p>}
+		<EditorialHeading id={labelId} strong={headingStrong} muted={headingMuted} />
+	</div>
+	<div class="policy-section__body">
+		{
+			paragraphs.map((paragraph) => (
+				<p>{paragraph}</p>
+			))
+		}
+		{
+			list && list.length > 0 && (
+				<ul>
+					{list.map((item) => (
+						<li>{item}</li>
+					))}
+				</ul>
+			)
+		}
+		{afterList && <p>{afterList}</p>}
+	</div>
+</SplitSection>
+
+<style>
+	.policy-section__body {
+		font-size: 1rem;
+		line-height: 1.65;
+		color: var(--color-muted-foreground);
+	}
+
+	@media (min-width: 640px) {
+		.policy-section__body {
+			font-size: 1.0625rem;
+		}
+	}
+
+	.policy-section__body p {
+		margin: 0;
+	}
+
+	.policy-section__body p + p,
+	.policy-section__body p + ul,
+	.policy-section__body ul + p {
+		margin-top: 1rem;
+	}
+
+	.policy-section__body ul {
+		margin: 0;
+		padding-left: 1.25rem;
+	}
+
+	.policy-section__body li + li {
+		margin-top: 0.5rem;
+	}
+
+	.policy-section__body a {
+		font-weight: 600;
+		color: var(--color-primary);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+</style>

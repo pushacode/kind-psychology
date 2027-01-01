@@ -323,26 +323,10 @@ export const aboutContentHeadings = {
 	collaboration: { strong: "Professionals she works with", muted: "." },
 } as const;
 
-export const privacyPageTitle = {
-	strong: "Privacy policy",
-	muted: ".",
-};
-
 export const contactPageTitle = {
 	strong: "Contact Kind Psychology",
 	muted: ".",
 };
-
-export const privacyContentHeadings = {
-	collect: { strong: "What we collect", muted: "." },
-	why: { strong: "Why we collect it", muted: "." },
-	who: { strong: "Who sees information", muted: "." },
-	storage: { strong: "Storage and retention", muted: "." },
-	rights: { strong: "Your rights", muted: "." },
-	confidentiality: { strong: "Parents, children, and confidentiality", muted: "." },
-	analytics: { strong: "Analytics and cookies", muted: "." },
-	commission: { strong: "Complaints", muted: "." },
-} as const;
 
 export const meetProviderHeading = {
 	strong: "Meet Dr. Hilary Scott-Row,",
@@ -381,19 +365,6 @@ export const feesSections = {
 	deposits: "Deposits, payment methods, and any payment plans will be confirmed here.",
 	cancellations: "Cancellation and rescheduling policy will be stated here.",
 	tax: "General information about fees and taxes, not individual tax advice.",
-};
-
-export const privacySections = {
-	collect: "Personal health information collected through the clinic and website will be summarized in line with PHIPA.",
-	why: "Purposes for collecting and using personal health information will be explained here.",
-	who: "Circumstances in which information is shared, with consent or as required by law.",
-	storage: "How records are stored, protected, and retained.",
-	rights: "Your rights under PHIPA and how to make a request or complaint.",
-	confidentiality:
-		"How information is handled when parents, children, or teens are involved in care will be explained here.",
-	contact: "How to contact the clinic about privacy questions.",
-	analytics: "Use of cookies or analytics on this website, if any, will be disclosed here.",
-	commission: "Contact information for the Information and Privacy Commissioner of Ontario.",
 };
 
 export const aboutSections = {
