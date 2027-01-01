@@ -9,27 +9,33 @@ import { CTA_CONSULT } from "../../data/staging-copy";
 
 interface Props {
 	eyebrow?: string;
-	/** When set, renders the eyebrow as the SEO <h1> and the display title as a styled <p>. */
+	/** Renders the eyebrow as the SEO <h1> and the display title as a styled <p>. */
 	seoH1?: string;
 	h1Strong: string;
-	h1Muted: string;
+	h1Muted?: string;
+	byline?: string;
 	lead: string;
+	availability?: string;
 	id?: string;
 	primaryCard: HeroCollageCard;
 	secondaryCard: HeroCollageCard;
 	showCta?: boolean;
+	ctaLabel?: string;
 }
 
 const {
 	eyebrow,
 	seoH1,
 	h1Strong,
-	h1Muted,
+	h1Muted = "",
+	byline,
 	lead,
+	availability,
 	id = "page-hero-heading",
 	primaryCard,
 	secondaryCard,
 	showCta = true,
+	ctaLabel = CTA_CONSULT,
 } = Astro.props;
 ---
 
@@ -66,11 +72,13 @@ const {
 						</>
 					)
 				}
-				<p class="type-lead mt-5 text-muted-foreground sm:mt-6">{lead}</p>
+				{byline && <p class="mt-4 text-lg font-medium text-primary sm:text-xl">{byline}</p>}
+				<p class="type-lead mt-4 text-muted-foreground sm:mt-5">{lead}</p>
+				{availability && <p class="mt-4 text-sm font-semibold text-primary">{availability}</p>}
 				{
 					showCta && (
 						<div class="mt-6 sm:mt-8">
-							<Button href="/contact/">{CTA_CONSULT}</Button>
+							<Button href="/contact/">{ctaLabel}</Button>
 						</div>
 					)
 				}

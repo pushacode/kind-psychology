@@ -1,34 +1,34 @@
 ---
-import Container from "../ui/Container.astro";
 import ProcessStep from "./ProcessStep.astro";
 
 interface Step {
 	title: string;
-	duration: string;
+	duration?: string;
 	summary: string;
 	experience?: string;
 }
 
 interface Props {
 	variant?: "short" | "full";
-	steps: Step[];
+	steps: readonly Step[];
+	ariaLabel?: string;
 }
 
-const { variant = "full", steps } = Astro.props;
+const { variant = "full", steps, ariaLabel = "Steps" } = Astro.props;
 
+const useDesktopGrid = steps.length <= 5;
 const showExperience = (i: number) => variant === "full" || i < 3;
-/** Short homepage variant still shows summaries so step cards stay even in height. */
 const showSummary = true;
 ---
 
 <div class="path-timeline">
-	<ol class="path-timeline__mobile lg:hidden" aria-label="Assessment steps">
+	<ol class:list={["path-timeline__mobile", useDesktopGrid && "lg:hidden"]} aria-label={ariaLabel}>
 		{
 			steps.map((step, i) => (
 				<ProcessStep
 					index={i + 1}
 					title={step.title}
-					duration={step.duration}
+					duration={step.duration ?? ""}
 					summary={showSummary ? step.summary : undefined}
 					experience={step.experience}
 					showExperience={showExperience(i)}
@@ -39,24 +39,26 @@ const showSummary = true;
 		}
 	</ol>
 
-	<div class="path-timeline__desktop-wrap hidden lg:block">
-		<div class="path-timeline__rail" aria-hidden="true" />
-		<ol class="path-timeline__desktop" aria-label="Assessment steps">
-		{
-			steps.map((step, i) => (
-				<ProcessStep
-					index={i + 1}
-					title={step.title}
-					duration={step.duration}
-					summary={showSummary ? step.summary : undefined}
-					experience={step.experience}
-					showExperience={showExperience(i)}
-					layout="desktop"
-				/>
-			))
-		}
-		</ol>
-	</div>
+	{
+		useDesktopGrid && (
+			<div class="path-timeline__desktop-wrap hidden lg:block" style={`--path-cols: ${steps.length}`}>
+				<div class="path-timeline__rail" aria-hidden="true" />
+				<ol class="path-timeline__desktop" aria-label={ariaLabel}>
+					{steps.map((step, i) => (
+						<ProcessStep
+							index={i + 1}
+							title={step.title}
+							duration={step.duration ?? ""}
+							summary={showSummary ? step.summary : undefined}
+							experience={step.experience}
+							showExperience={showExperience(i)}
+							layout="desktop"
+						/>
+					))}
+				</ol>
+			</div>
+		)
+	}
 </div>
 
 <style>
@@ -65,22 +67,21 @@ const showSummary = true;
 	}
 
 	.path-timeline__desktop {
-		--path-gap: 0.75rem;
+		--path-gap: 1rem;
 		display: grid;
 		position: relative;
-		grid-template-columns: repeat(6, minmax(0, 1fr));
+		grid-template-columns: repeat(var(--path-cols, 4), minmax(0, 1fr));
 		gap: var(--path-gap);
 		align-items: start;
 		padding-top: 0.25rem;
 		padding-bottom: 0;
 	}
 
-	/* Connect centre of step 1 to centre of step 6 (accounts for column gap). */
 	.path-timeline__rail {
 		position: absolute;
 		top: 1.375rem;
-		left: calc((100% - 5 * var(--path-gap)) / 12);
-		width: calc((100% - 5 * var(--path-gap)) * 10 / 12 + 5 * var(--path-gap));
+		left: calc((100% - (var(--path-cols, 4) - 1) * var(--path-gap)) / (2 * var(--path-cols, 4)));
+		right: calc((100% - (var(--path-cols, 4) - 1) * var(--path-gap)) / (2 * var(--path-cols, 4)));
 		height: 1px;
 		background: color-mix(in srgb, var(--color-primary) 28%, transparent);
 		pointer-events: none;

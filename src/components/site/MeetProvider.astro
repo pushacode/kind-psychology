@@ -1,17 +1,24 @@
 ---
+import { ArrowRight } from "lucide-astro";
 import Button from "../ui/Button.astro";
 import Container from "../ui/Container.astro";
 import EditorialHeading from "../ui/EditorialHeading.astro";
 import Prose from "../ui/Prose.astro";
 import Section from "../ui/Section.astro";
 import { CPBAO_LICENSE } from "../../data/site";
-import { meetProvider, meetProviderHeading } from "../../data/staging-copy";
+import {
+	aboutPage,
+	CTA_CONSULT,
+	meetProviderHeading,
+	meetProviderHome,
+} from "../../data/staging-copy";
 
 interface Props {
 	compact?: boolean;
 }
 
 const { compact = false } = Astro.props;
+const paragraphs = compact ? meetProviderHome.paragraphs : aboutPage.introParagraphs;
 ---
 
 <Section class="border-t border-primary/8" aria-labelledby="meet-provider-heading">
@@ -33,26 +40,27 @@ const { compact = false } = Astro.props;
 				<p class="home-section-eyebrow">Your psychologist</p>
 				<EditorialHeading
 					id="meet-provider-heading"
-					strong={meetProviderHeading.strong}
-					muted={meetProviderHeading.muted}
+					strong={compact ? meetProviderHeading.strong : "Dr. Hilary Scott-Row"}
+					muted={compact ? meetProviderHeading.muted : ", C.Psych."}
 				/>
 				<p class="mt-2 text-lg font-sans font-medium text-primary">
 					Licensed Clinical and School Psychologist
 				</p>
 				<Prose class="mt-6">
-					<p>{meetProvider.bio}</p>
-					{!compact && <p>{meetProvider.stance}</p>}
-					{!compact && <p>{meetProvider.therapyNote}</p>}
+					{paragraphs.map((p) => <p>{p}</p>)}
 				</Prose>
-				{
-					compact && (
-						<div class="mt-6">
-							<Button href="/about/" variant="link">
-								About Dr. Hilary Scott-Row
+				<div class="mt-6">
+					{
+						compact ? (
+							<Button href="/about/" variant="link" class="!inline-flex items-center gap-1.5 !text-base">
+								{meetProviderHome.linkLabel}
+								<ArrowRight size={16} stroke-width={2} aria-hidden="true" />
 							</Button>
-						</div>
-					)
-				}
+						) : (
+							<Button href="/contact/">{CTA_CONSULT}</Button>
+						)
+					}
+				</div>
 			</div>
 		</div>
 	</Container>

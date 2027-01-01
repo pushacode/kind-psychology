@@ -1,0 +1,82 @@
+---
+import FaqList from "../../components/patterns/FaqList.astro";
+import PolicySection from "../../components/patterns/PolicySection.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import AssessmentPath from "../../components/site/AssessmentPath.astro";
+import AssessmentTypesSection from "../../components/site/AssessmentTypesSection.astro";
+import PageCta from "../../components/site/PageCta.astro";
+import ServicePageHero from "../../components/site/ServicePageHero.astro";
+import {
+	assessmentFaq,
+	assessmentHeroCollage,
+	assessmentsPage,
+} from "../../data/staging-copy";
+---
+
+<SiteLayout
+	title="Psychological assessments in Toronto"
+	description="Psychological assessments for children and teens (ages 3 to 19) in Toronto at Kind Psychology—psychoeducational, autism, ADHD, giftedness, and mental health assessments."
+>
+	<ServicePageHero
+		seoH1={assessmentsPage.seoH1}
+		h1Strong={assessmentsPage.displayTitleStrong}
+		h1Muted={assessmentsPage.displayTitleMuted}
+		byline={assessmentsPage.byline}
+		lead={assessmentsPage.lead}
+		availability={assessmentsPage.availability}
+		primaryCard={{ ...assessmentHeroCollage.primary }}
+		secondaryCard={{ ...assessmentHeroCollage.secondary }}
+	/>
+
+	<PolicySection
+		id="when-an-assessment-can-help"
+		eyebrow="Why families reach out"
+		headingStrong={assessmentsPage.whenCanHelp.headingStrong}
+		headingMuted={assessmentsPage.whenCanHelp.headingMuted}
+		paragraphs={assessmentsPage.whenCanHelp.paragraphs}
+		list={assessmentsPage.whenCanHelp.list}
+	/>
+
+	<PolicySection
+		id="what-an-assessment-tells-you"
+		eyebrow="What we explore"
+		headingStrong={assessmentsPage.whatItTellsYou.headingStrong}
+		headingMuted={assessmentsPage.whatItTellsYou.headingMuted}
+		paragraphs={assessmentsPage.whatItTellsYou.paragraphs}
+		list={assessmentsPage.whatItTellsYou.list}
+		afterList={assessmentsPage.whatItTellsYou.afterList}
+	/>
+
+	<AssessmentTypesSection />
+
+	<AssessmentPath variant="full" />
+
+	<PolicySection
+		id="how-long-it-takes"
+		eyebrow="Timeline"
+		headingStrong={assessmentsPage.howLongItTakes.headingStrong}
+		headingMuted={assessmentsPage.howLongItTakes.headingMuted}
+		paragraphs={assessmentsPage.howLongItTakes.paragraphs}
+	/>
+
+	<PolicySection
+		id="support-after"
+		eyebrow="After the report"
+		headingStrong={assessmentsPage.supportAfter.headingStrong}
+		headingMuted={assessmentsPage.supportAfter.headingMuted}
+		paragraphs={assessmentsPage.supportAfter.paragraphs}
+		list={assessmentsPage.supportAfter.list}
+		linkHref={assessmentsPage.supportAfter.linkHref}
+		linkLabel={assessmentsPage.supportAfter.linkLabel}
+	/>
+
+	<FaqList id="faq" eyebrow="Questions" items={assessmentFaq} />
+
+	<PageCta
+		headingStrong={assessmentsPage.cta.headingStrong}
+		headingMuted={assessmentsPage.cta.headingMuted}
+		body={assessmentsPage.cta.body}
+		secondaryLinkHref={assessmentsPage.cta.secondaryLinkHref}
+		secondaryLinkLabel={assessmentsPage.cta.secondaryLinkLabel}
+	/>
+</SiteLayout>

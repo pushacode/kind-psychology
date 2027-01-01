@@ -3,30 +3,31 @@ import RouteCard from "../patterns/RouteCard.astro";
 import EditorialHeading from "../ui/EditorialHeading.astro";
 import Container from "../ui/Container.astro";
 import Section from "../ui/Section.astro";
-import { routeAssessment, routeTherapy } from "../../data/staging-copy";
+import { homeStartCards } from "../../data/staging-copy";
 ---
 
-<Section tone="background" class="border-t border-primary/8" aria-labelledby="two-routes-heading">
+<Section tone="background" class="border-t border-primary/8" aria-labelledby="start-here-heading">
 	<Container>
 		<p class="home-section-eyebrow">Start here</p>
 		<div class="mb-10 max-w-[42.5rem]">
-			<EditorialHeading id="two-routes-heading" strong="Two services," muted=" one supportive clinic." />
+			<EditorialHeading
+				id="start-here-heading"
+				strong="Where would you like"
+				muted=" to start?"
+			/>
 		</div>
-		<div class="grid gap-6 lg:grid-cols-2 lg:gap-10">
-			<RouteCard
-				href="/autism-assessment/"
-				variant="featured"
-				title="Psychological assessments"
-				description={routeAssessment}
-				linkText="Explore assessments"
-			/>
-			<RouteCard
-				href="/psychotherapy/"
-				variant="default"
-				title="Psychological treatment"
-				description={routeTherapy}
-				linkText="Explore therapy"
-			/>
+		<div class="grid gap-6 lg:grid-cols-3 lg:gap-7">
+			{
+				homeStartCards.map((card, i) => (
+					<RouteCard
+						href={card.href}
+						variant={i === 0 ? "featured" : "default"}
+						title={card.title}
+						description={card.description}
+						linkText={card.linkText}
+					/>
+				))
+			}
 		</div>
 	</Container>
 </Section>

@@ -1,4 +1,5 @@
 ---
+import Button from "../ui/Button.astro";
 import Container from "../ui/Container.astro";
 import Section from "../ui/Section.astro";
 
@@ -9,11 +10,25 @@ interface Props {
 	eyebrow?: string;
 	/** When set, renders the eyebrow as the SEO <h1> and the display title as a styled <p>. */
 	seoH1?: string;
+	byline?: string;
 	lead?: string;
 	meta?: string;
+	ctaHref?: string;
+	ctaLabel?: string;
 }
 
-const { h1, h1Strong, h1Muted = "", eyebrow, seoH1, lead, meta } = Astro.props;
+const {
+	h1,
+	h1Strong,
+	h1Muted = "",
+	eyebrow,
+	seoH1,
+	byline,
+	lead,
+	meta,
+	ctaHref,
+	ctaLabel,
+} = Astro.props;
 
 const useEditorial = Boolean(h1Strong);
 const titleStrong = h1Strong ?? h1 ?? "";
@@ -48,7 +63,15 @@ const titleStrong = h1Strong ?? h1 ?? "";
 				</>
 			)
 		}
-		{lead && <p class="type-lead mt-6 text-muted-foreground">{lead}</p>}
+		{byline && <p class="mt-4 text-lg font-medium text-primary sm:text-xl">{byline}</p>}
+		{lead && <p class="type-lead mt-5 text-muted-foreground">{lead}</p>}
 		{meta && <p class="mt-5 text-sm text-muted-foreground">{meta}</p>}
+		{
+			ctaHref && ctaLabel && (
+				<div class="mt-7">
+					<Button href={ctaHref}>{ctaLabel}</Button>
+				</div>
+			)
+		}
 	</Container>
 </Section>

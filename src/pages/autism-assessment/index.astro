@@ -1,69 +1,140 @@
 ---
-import ContentSection from "../../components/patterns/ContentSection.astro";
+import { ArrowRight } from "lucide-astro";
 import FaqList from "../../components/patterns/FaqList.astro";
+import PolicySection from "../../components/patterns/PolicySection.astro";
+import SplitSection from "../../components/patterns/SplitSection.astro";
+import Button from "../../components/ui/Button.astro";
+import EditorialHeading from "../../components/ui/EditorialHeading.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import AssessmentPath from "../../components/site/AssessmentPath.astro";
-import AssessmentTypesSection from "../../components/site/AssessmentTypesSection.astro";
 import PageCta from "../../components/site/PageCta.astro";
 import ServicePageHero from "../../components/site/ServicePageHero.astro";
 import {
-	assessmentContentHeadings,
-	assessmentHeroCollage,
-	assessmentIntro,
-	assessmentPageCta,
-	assessmentPageTitle,
-	assessmentSections,
-	assessmentSeoH1,
+	autismFaq,
+	autismHeroCollage,
+	autismPage,
 } from "../../data/staging-copy";
-import { assessmentFaqPlaceholders } from "../../data/faq-placeholders";
 ---
 
 <SiteLayout
-	title="Child autism & psychological assessments in Toronto"
-	description="Strengths-based child autism, psychoeducational, ADHD, giftedness, and mental health assessments in Toronto for ages 3 to 19 at Kind Psychology."
+	title="Autism assessment and support in Toronto"
+	description="Neuro-affirming autism assessments (ADOS-2 & ADI-R), therapy, parent coaching, school support, and OAP guidance for children and teens in Toronto."
 >
 	<ServicePageHero
-		seoH1={assessmentSeoH1}
-		h1Strong={assessmentPageTitle.strong}
-		h1Muted={assessmentPageTitle.muted}
-		lead={assessmentIntro}
-		primaryCard={{ ...assessmentHeroCollage.primary }}
-		secondaryCard={{ ...assessmentHeroCollage.secondary }}
+		seoH1={autismPage.seoH1}
+		h1Strong={autismPage.displayTitleStrong}
+		h1Muted={autismPage.displayTitleMuted}
+		byline={autismPage.byline}
+		lead={autismPage.lead}
+		primaryCard={{ ...autismHeroCollage.primary }}
+		secondaryCard={{ ...autismHeroCollage.secondary }}
 	/>
 
-	<ContentSection
-		id="who-for"
-		eyebrow="Ages 3 to 19"
-		headingStrong={assessmentContentHeadings.whoFor.strong}
-		headingMuted={assessmentContentHeadings.whoFor.muted}
-		body={assessmentSections.whoFor}
+	<PolicySection
+		id="wherever-you-are"
+		eyebrow="No wrong starting point"
+		headingStrong={autismPage.whereverStarting.headingStrong}
+		headingMuted={autismPage.whereverStarting.headingMuted}
+		paragraphs={autismPage.whereverStarting.paragraphs}
 	/>
 
-	<AssessmentTypesSection />
-
-	<AssessmentPath variant="full" />
-
-	<ContentSection
-		id="diagnosing"
-		eyebrow="Your clinician"
-		headingStrong={assessmentContentHeadings.diagnosing.strong}
-		headingMuted={assessmentContentHeadings.diagnosing.muted}
-		body={assessmentSections.diagnosing}
+	<PolicySection
+		id="what-you-might-be-noticing"
+		eyebrow="Patterns & masking"
+		headingStrong={autismPage.whatYouMightNotice.headingStrong}
+		headingMuted={autismPage.whatYouMightNotice.headingMuted}
+		paragraphs={autismPage.whatYouMightNotice.paragraphs}
+		list={autismPage.whatYouMightNotice.list}
+		afterParagraphs={autismPage.whatYouMightNotice.afterParagraphs}
 	/>
 
-	<ContentSection
-		id="report"
-		eyebrow="After the assessment"
-		headingStrong={assessmentContentHeadings.report.strong}
-		headingMuted={assessmentContentHeadings.report.muted}
-		body={assessmentSections.report}
+	<PolicySection
+		id="autism-assessment"
+		eyebrow="ADOS-2 & ADI-R"
+		headingStrong={autismPage.autismAssessment.headingStrong}
+		headingMuted={autismPage.autismAssessment.headingMuted}
+		paragraphs={autismPage.autismAssessment.paragraphs}
+		list={autismPage.autismAssessment.list}
+		linkHref={autismPage.autismAssessment.linkHref}
+		linkLabel={autismPage.autismAssessment.linkLabel}
 	/>
 
-	<FaqList id="faq" items={[...assessmentFaqPlaceholders]} />
+	<PolicySection
+		id="what-your-child-can-expect"
+		eyebrow="Testing day"
+		headingStrong={autismPage.whatChildCanExpect.headingStrong}
+		headingMuted={autismPage.whatChildCanExpect.headingMuted}
+		paragraphs={autismPage.whatChildCanExpect.paragraphs}
+	/>
+
+	<PolicySection
+		id="after-the-assessment"
+		eyebrow="Clarity & kindness"
+		headingStrong={autismPage.afterAssessment.headingStrong}
+		headingMuted={autismPage.afterAssessment.headingMuted}
+		paragraphs={autismPage.afterAssessment.paragraphs}
+	/>
+
+	<PolicySection
+		id="therapy-for-autistic-youth"
+		eyebrow="Ongoing support"
+		headingStrong={autismPage.therapyForAutisticYouth.headingStrong}
+		headingMuted={autismPage.therapyForAutisticYouth.headingMuted}
+		paragraphs={autismPage.therapyForAutisticYouth.paragraphs}
+		linkHref={autismPage.therapyForAutisticYouth.linkHref}
+		linkLabel={autismPage.therapyForAutisticYouth.linkLabel}
+	/>
+
+	<PolicySection
+		id="parents-and-schools"
+		eyebrow="Home & classroom"
+		headingStrong={autismPage.parentsAndSchools.headingStrong}
+		headingMuted={autismPage.parentsAndSchools.headingMuted}
+		paragraphs={autismPage.parentsAndSchools.paragraphs}
+	/>
+
+	<SplitSection id="oap-funding" labelledBy="oap-funding-heading">
+		<div slot="intro">
+			<p class="home-section-eyebrow">Funding</p>
+			<EditorialHeading
+				id="oap-funding-heading"
+				strong="Ontario Autism Program"
+				muted=" funding."
+			/>
+		</div>
+		<div class="space-y-4 text-base leading-relaxed text-muted-foreground">
+			<p>
+				A written diagnosis from a qualified professional is one of the documents you need to
+				register a child under 18 for the Ontario Autism Program (OAP). Registration goes through{" "}
+				<a
+					href="https://accessoap.ca/"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="font-semibold text-primary underline underline-offset-4"
+				>
+					AccessOAP
+				</a>
+				.
+			</p>
+			<p>
+				If your family receives core clinical services funding, you can use it for eligible mental
+				health services, including therapy with a psychologist. The program does not cover
+				diagnostic or psychoeducational assessments. Your care coordinator can confirm what your
+				funding includes.
+			</p>
+			<div class="pt-2">
+				<Button href="/fees/" variant="link" class="!inline-flex items-center gap-1.5 !text-base">
+					See fees and coverage
+					<ArrowRight size={16} stroke-width={2} aria-hidden="true" />
+				</Button>
+			</div>
+		</div>
+	</SplitSection>
+
+	<FaqList id="faq" eyebrow="Questions" items={autismFaq} />
 
 	<PageCta
-		headingStrong={assessmentPageCta.strong}
-		headingMuted={assessmentPageCta.muted}
-		body={assessmentPageCta.body}
+		headingStrong={autismPage.cta.headingStrong}
+		headingMuted={autismPage.cta.headingMuted}
+		body={autismPage.cta.body}
 	/>
 </SiteLayout>

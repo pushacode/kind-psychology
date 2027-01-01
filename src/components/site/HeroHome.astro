@@ -1,29 +1,15 @@
 ---
+import { ArrowRight } from "lucide-astro";
 import HeroCollage from "./HeroCollage.astro";
 import Button from "../ui/Button.astro";
 import BrandAccent from "../ui/BrandAccent.astro";
 import Container from "../ui/Container.astro";
 import Section from "../ui/Section.astro";
 import {
-	assessmentHeroCollage,
 	CTA_CONSULT,
-	heroDisplayTitle,
-	heroLead,
-	heroMeta,
-	heroSeoH1,
+	homeHero,
+	homeHeroCollage,
 } from "../../data/staging-copy";
-
-interface Props {
-	seoH1?: string;
-	displayTitle?: string;
-	lead?: string;
-}
-
-const {
-	seoH1 = heroSeoH1,
-	displayTitle = heroDisplayTitle,
-	lead = heroLead,
-} = Astro.props;
 ---
 
 <Section
@@ -35,34 +21,27 @@ const {
 	<Container class="relative z-[1]">
 		<div class="relative grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
 			<div class="max-w-[42.5rem]">
-				<h1 class="home-section-eyebrow">{seoH1}</h1>
-				<p class="type-h1 type-h1--hero">{displayTitle}</p>
-				<p class="type-lead mt-6 text-muted-foreground">{lead}</p>
-				<div class="mt-8">
+				<h1 class="home-section-eyebrow">{homeHero.seoH1}</h1>
+				<p class="type-h1 type-h1--hero">{homeHero.displayTitle}</p>
+				<p class="type-lead mt-6 text-muted-foreground">{homeHero.lead}</p>
+				<p class="mt-4 text-base leading-relaxed text-muted-foreground">{homeHero.locationNote}</p>
+				<div class="mt-8 flex flex-wrap items-center gap-5">
 					<Button href="/contact/">{CTA_CONSULT}</Button>
+					<Button
+						href="/assessments/"
+						variant="link"
+						class="!inline-flex items-center gap-1.5 !text-base"
+					>
+						{homeHero.secondaryCta}
+						<ArrowRight size={16} stroke-width={2} aria-hidden="true" />
+					</Button>
 				</div>
-				<dl
-					class="mt-10 grid gap-2 border-t border-input/25 pt-8 text-sm text-muted-foreground sm:grid-cols-1"
-				>
-					<div>
-						<dt class="sr-only">Ages and format</dt>
-						<dd>{heroMeta.ages}</dd>
-					</div>
-					<div>
-						<dt class="sr-only">Availability</dt>
-						<dd>{heroMeta.wait}</dd>
-					</div>
-					<div>
-						<dt class="sr-only">First step</dt>
-						<dd>{heroMeta.format}</dd>
-					</div>
-				</dl>
 			</div>
 
 			<div class="mx-auto w-full max-w-[28rem] sm:max-w-[32rem] lg:mx-0 lg:ml-auto lg:max-w-[36rem]">
 				<HeroCollage
-					primary={{ ...assessmentHeroCollage.primary }}
-					secondary={{ ...assessmentHeroCollage.secondary }}
+					primary={{ ...homeHeroCollage.primary }}
+					secondary={{ ...homeHeroCollage.secondary }}
 					size="default"
 				/>
 			</div>

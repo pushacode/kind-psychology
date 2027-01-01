@@ -1,4 +1,5 @@
 ---
+import { ArrowRight } from "lucide-astro";
 import Button from "../ui/Button.astro";
 import Container from "../ui/Container.astro";
 import EditorialHeading from "../ui/EditorialHeading.astro";
@@ -13,6 +14,8 @@ interface Props {
 	body?: string;
 	buttonHref?: string;
 	buttonLabel?: string;
+	secondaryLinkHref?: string;
+	secondaryLinkLabel?: string;
 }
 
 const {
@@ -23,6 +26,8 @@ const {
 	body,
 	buttonHref = "/contact/",
 	buttonLabel = CTA_CONSULT,
+	secondaryLinkHref,
+	secondaryLinkLabel,
 } = Astro.props;
 ---
 
@@ -31,8 +36,20 @@ const {
 		<p class="home-section-eyebrow">{eyebrow}</p>
 		<EditorialHeading id={id} strong={headingStrong} muted={headingMuted} />
 		{body && <p class="mt-5 text-muted-foreground leading-relaxed">{body}</p>}
-		<div class="mt-8">
+		<div class="mt-8 flex flex-wrap items-center gap-5">
 			<Button href={buttonHref}>{buttonLabel}</Button>
+			{
+				secondaryLinkHref && secondaryLinkLabel && (
+					<Button
+						href={secondaryLinkHref}
+						variant="link"
+						class="!inline-flex items-center gap-1.5 !text-base"
+					>
+						{secondaryLinkLabel}
+						<ArrowRight size={16} stroke-width={2} aria-hidden="true" />
+					</Button>
+				)
+			}
 		</div>
 	</Container>
 </Section>

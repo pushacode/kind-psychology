@@ -10,18 +10,21 @@ interface FaqItem {
 }
 
 interface Props {
+	eyebrow?: string;
 	heading?: string;
 	headingStrong?: string;
 	headingMuted?: string;
-	items: FaqItem[];
+	intro?: string;
+	items: readonly FaqItem[];
 	id?: string;
-	tone?: "background" | "card" | "secondary";
 }
 
 const {
+	eyebrow,
 	heading,
 	headingStrong = faqSectionHeading.strong,
 	headingMuted = faqSectionHeading.muted,
+	intro,
 	items,
 	id = "faq",
 } = Astro.props;
@@ -29,24 +32,31 @@ const {
 const useEditorial = !heading;
 ---
 
-<SplitSection labelledBy={id}>
+<SplitSection id={id} labelledBy={`${id}-heading`}>
 	<div slot="intro">
+		{eyebrow && <p class="home-section-eyebrow">{eyebrow}</p>}
 		{
 			useEditorial ? (
-				<EditorialHeading id={id} strong={headingStrong} muted={headingMuted} />
+				<EditorialHeading id={`${id}-heading`} strong={headingStrong} muted={headingMuted} />
 			) : (
-				<h2 id={id} class="type-h2">
+				<h2 id={`${id}-heading`} class="type-h2">
 					{heading}
 				</h2>
 			)
 		}
-		<p class="mt-4 text-sm text-muted-foreground">
-			Tap a question to read more.{" "}
-			<a href="/contact/" class="font-semibold text-primary underline underline-offset-4">
-				Contact us
-			</a>{" "}
-			if yours is not listed.
-		</p>
+		{
+			intro ? (
+				<p class="mt-4 text-sm leading-relaxed text-muted-foreground">{intro}</p>
+			) : (
+				<p class="mt-4 text-sm text-muted-foreground">
+					Tap a question to read more.{" "}
+					<a href="/contact/" class="font-semibold text-primary underline underline-offset-4">
+						Contact us
+					</a>{" "}
+					if yours is not listed.
+				</p>
+			)
+		}
 	</div>
 
 	<div class="faq-pills">

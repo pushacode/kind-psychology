@@ -1,39 +1,102 @@
 ---
 import FaqList from "../../components/patterns/FaqList.astro";
+import PolicySection from "../../components/patterns/PolicySection.astro";
+import SplitSection from "../../components/patterns/SplitSection.astro";
+import TopicStack from "../../components/patterns/TopicStack.astro";
+import EditorialHeading from "../../components/ui/EditorialHeading.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import PageCta from "../../components/site/PageCta.astro";
 import ServicePageHero from "../../components/site/ServicePageHero.astro";
-import TherapyTopicsSection from "../../components/site/TherapyTopicsSection.astro";
 import {
 	psychotherapyHeroCollage,
-	psychotherapyIntro,
-	psychotherapyPageCta,
-	psychotherapyPageTitle,
-	psychotherapySeoH1,
+	therapyFaq,
+	therapyPage,
 } from "../../data/staging-copy";
-import { psychotherapyFaqPlaceholders } from "../../data/faq-placeholders";
 ---
 
 <SiteLayout
-	title="Child & adolescent psychotherapy in Toronto"
-	description="Evidence-based child and adolescent therapy, parent coaching, and school consultation in Toronto and virtually across Ontario at Kind Psychology."
+	title="Child and teen therapy in Toronto"
+	description="Evidence-based child and teen therapy, parent coaching, and school consultation in Toronto and online across Ontario at Kind Psychology."
 >
 	<ServicePageHero
-		seoH1={psychotherapySeoH1}
-		h1Strong={psychotherapyPageTitle.strong}
-		h1Muted={psychotherapyPageTitle.muted}
-		lead={psychotherapyIntro}
+		seoH1={therapyPage.seoH1}
+		h1Strong={therapyPage.displayTitleStrong}
+		h1Muted={therapyPage.displayTitleMuted}
+		byline={therapyPage.byline}
+		lead={therapyPage.lead}
+		availability={therapyPage.availability}
 		primaryCard={{ ...psychotherapyHeroCollage.primary }}
 		secondaryCard={{ ...psychotherapyHeroCollage.secondary }}
 	/>
 
-	<TherapyTopicsSection />
+	<PolicySection
+		id="whole-child"
+		eyebrow="Approach"
+		headingStrong={therapyPage.wholeChild.headingStrong}
+		headingMuted={therapyPage.wholeChild.headingMuted}
+		paragraphs={therapyPage.wholeChild.paragraphs}
+	/>
 
-	<FaqList items={[...psychotherapyFaqPlaceholders]} />
+	<SplitSection id="who-therapy-is-for" labelledBy="who-therapy-heading">
+		<div slot="intro">
+			<p class="home-section-eyebrow">Ages & parents</p>
+			<EditorialHeading id="who-therapy-heading" strong="Who therapy" muted=" is for." />
+		</div>
+		<TopicStack items={therapyPage.whoFor} />
+	</SplitSection>
+
+	<PolicySection
+		id="what-we-can-work-on"
+		eyebrow="Common concerns"
+		headingStrong={therapyPage.whatWeWorkOn.headingStrong}
+		headingMuted={therapyPage.whatWeWorkOn.headingMuted}
+		paragraphs={therapyPage.whatWeWorkOn.paragraphs}
+		list={therapyPage.whatWeWorkOn.list}
+		afterList={therapyPage.whatWeWorkOn.afterList}
+	/>
+
+	<SplitSection id="approaches" labelledBy="approaches-heading">
+		<div slot="intro">
+			<p class="home-section-eyebrow">Evidence-based care</p>
+			<EditorialHeading id="approaches-heading" strong="Approaches" muted=" Dr. Hilary uses." />
+			<p class="mt-4 text-sm leading-relaxed text-muted-foreground">
+				{therapyPage.approachesIntro}
+			</p>
+		</div>
+		<TopicStack items={therapyPage.approaches} />
+	</SplitSection>
+
+	<PolicySection
+		id="what-sessions-look-like"
+		eyebrow="Format & length"
+		headingStrong={therapyPage.whatSessionsLookLike.headingStrong}
+		headingMuted={therapyPage.whatSessionsLookLike.headingMuted}
+		paragraphs={therapyPage.whatSessionsLookLike.paragraphs}
+	/>
+
+	<PolicySection
+		id="working-with-school"
+		eyebrow="Collaboration"
+		headingStrong={therapyPage.workingWithSchool.headingStrong}
+		headingMuted={therapyPage.workingWithSchool.headingMuted}
+		paragraphs={therapyPage.workingWithSchool.paragraphs}
+	/>
+
+	<FaqList id="faq" eyebrow="Questions" items={therapyFaq} />
+
+	<PolicySection
+		id="crisis-support"
+		eyebrow="Urgent support"
+		headingStrong={therapyPage.crisis.headingStrong}
+		headingMuted={therapyPage.crisis.headingMuted}
+		paragraphs={therapyPage.crisis.paragraphs}
+	/>
 
 	<PageCta
-		headingStrong={psychotherapyPageCta.strong}
-		headingMuted={psychotherapyPageCta.muted}
-		body={psychotherapyPageCta.body}
+		headingStrong={therapyPage.cta.headingStrong}
+		headingMuted={therapyPage.cta.headingMuted}
+		body={therapyPage.cta.body}
+		secondaryLinkHref={therapyPage.cta.secondaryLinkHref}
+		secondaryLinkLabel={therapyPage.cta.secondaryLinkLabel}
 	/>
 </SiteLayout>

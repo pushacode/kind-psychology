@@ -1,6 +1,5 @@
 ---
 import ProcessTimeline from "../patterns/ProcessTimeline.astro";
-import Button from "../ui/Button.astro";
 import Container from "../ui/Container.astro";
 import Section from "../ui/Section.astro";
 import { assessmentSteps } from "../../data/assessment-steps";
@@ -22,28 +21,23 @@ const { variant = "full" } = Astro.props;
 	<Container>
 		<div class="assessment-path-panel">
 			<div class="assessment-path-panel__head">
-				<p class="home-section-eyebrow">The assessment path</p>
+				<p class="home-section-eyebrow">Step by step</p>
 				<h2 id="assessment-path-heading" class="type-h2">
-					How an assessment works
+					How the assessment works
 				</h2>
-				{
-					variant === "short" && (
-						<p class="mt-4">
-							<Button href="/autism-assessment/" variant="link">
-								See the full assessment path
-							</Button>
-						</p>
-					)
-				}
+				<p class="mt-3 text-muted-foreground leading-relaxed">{assessmentPathFooter}</p>
 			</div>
 
-			<ProcessTimeline variant={variant} steps={[...assessmentSteps]} />
+			<ProcessTimeline
+				variant={variant}
+				steps={assessmentSteps}
+				ariaLabel="Assessment steps"
+			/>
 
 			<div class="assessment-path-panel__foot">
-				<p class="text-muted-foreground">{assessmentPathFooter}</p>
-				<p class="mt-2 text-sm text-muted-foreground">
+				<p class="text-sm text-muted-foreground">
 					<a href="/fees/" class="font-medium text-primary underline underline-offset-4">
-						Fees and what is included
+						See assessment fees and coverage
 					</a>
 				</p>
 			</div>
@@ -108,16 +102,10 @@ const { variant = "full" } = Astro.props;
 	}
 
 	.assessment-path-panel__foot {
-		margin-top: 2.5rem;
-		padding-top: 1.75rem;
+		margin-top: 2rem;
+		padding-top: 1.5rem;
 		border-top: 1px solid color-mix(in srgb, var(--color-input) 30%, transparent);
 		text-align: center;
-	}
-
-	@media (min-width: 1024px) {
-		.assessment-path-panel__foot {
-			margin-top: 3rem;
-		}
 	}
 
 	.assessment-path-panel :global(.path-timeline) {

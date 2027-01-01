@@ -1,5 +1,5 @@
 ---
-/** Icon + type lockup — avoids full logo SVG with baked-in cream square on white. */
+/** Full transparent Kind Psychology SVG lockup. */
 interface Props {
 	class?: string;
 }
@@ -9,20 +9,16 @@ const { class: className = "" } = Astro.props;
 
 <a
 	href="/"
-	class:list={["flex min-w-0 items-center gap-3 rounded-sm sm:gap-3.5", className]}
+	aria-label="Kind Psychology — Home"
+	class:list={["inline-flex min-w-0 shrink-0 items-center rounded-sm py-0.5", className]}
 >
-	<span
-		class="flex h-[3.25rem] w-[3.25rem] shrink-0 items-center justify-center overflow-hidden rounded-full bg-background ring-1 ring-primary/20 sm:h-14 sm:w-14"
-	>
-		<img
-			src="/brand/logo-icon.svg"
-			alt=""
-			width="56"
-			height="56"
-			class="h-[118%] w-[118%] max-w-none object-cover object-center"
-		/>
-	</span>
-	<span class="font-heading text-[1.35rem] leading-[1.15] text-foreground sm:text-[1.5rem]">
-		Kind Psychology
-	</span>
+	<img
+		src="/brand/kind-psychology-logo.svg"
+		alt="Kind Psychology"
+		width="190"
+		height="100"
+		class="block h-12 w-auto sm:h-14 lg:h-16"
+		loading="eager"
+		decoding="async"
+	/>
 </a>

@@ -1,5 +1,7 @@
 ---
+import { ArrowRight } from "lucide-astro";
 import SplitSection from "./SplitSection.astro";
+import Button from "../ui/Button.astro";
 import EditorialHeading from "../ui/EditorialHeading.astro";
 
 export interface PolicyBlock {
@@ -7,9 +9,12 @@ export interface PolicyBlock {
 	eyebrow?: string;
 	headingStrong: string;
 	headingMuted?: string;
-	paragraphs: string[];
-	list?: string[];
+	paragraphs: readonly string[];
+	list?: readonly string[];
 	afterList?: string;
+	afterParagraphs?: readonly string[];
+	linkHref?: string;
+	linkLabel?: string;
 }
 
 interface Props extends PolicyBlock {}
@@ -22,22 +27,21 @@ const {
 	paragraphs,
 	list,
 	afterList,
+	afterParagraphs,
+	linkHref,
+	linkLabel,
 } = Astro.props;
 
 const labelId = id ?? headingStrong.toLowerCase().replace(/[^\w]+/g, "-");
 ---
 
-<SplitSection labelledBy={labelId}>
+<SplitSection id={id} labelledBy={labelId}>
 	<div slot="intro">
 		{eyebrow && <p class="home-section-eyebrow">{eyebrow}</p>}
 		<EditorialHeading id={labelId} strong={headingStrong} muted={headingMuted} />
 	</div>
 	<div class="policy-section__body">
-		{
-			paragraphs.map((paragraph) => (
-				<p>{paragraph}</p>
-			))
-		}
+		{paragraphs.map((paragraph) => <p>{paragraph}</p>)}
 		{
 			list && list.length > 0 && (
 				<ul>
@@ -48,6 +52,18 @@ const labelId = id ?? headingStrong.toLowerCase().replace(/[^\w]+/g, "-");
 			)
 		}
 		{afterList && <p>{afterList}</p>}
+		{afterParagraphs && afterParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+		<slot />
+		{
+			linkHref && linkLabel && (
+				<div class="mt-6">
+					<Button href={linkHref} variant="link" class="!inline-flex items-center gap-1.5 !text-base">
+						{linkLabel}
+						<ArrowRight size={16} stroke-width={2} aria-hidden="true" />
+					</Button>
+				</div>
+			)
+		}
 	</div>
 </SplitSection>
 
@@ -77,6 +93,7 @@ const labelId = id ?? headingStrong.toLowerCase().replace(/[^\w]+/g, "-");
 	.policy-section__body ul {
 		margin: 0;
 		padding-left: 1.25rem;
+		list-style-type: disc;
 	}
 
 	.policy-section__body li + li {

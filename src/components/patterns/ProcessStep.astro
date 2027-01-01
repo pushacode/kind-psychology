@@ -33,7 +33,7 @@ const {
 			</div>
 			<article class="path-step__card">
 				<h3 class="path-step__title type-h3">{title}</h3>
-				<p class="path-step__duration">{duration}</p>
+				{duration && <p class="path-step__duration">{duration}</p>}
 				{summary && <p class="path-step__summary">{summary}</p>}
 				{showExperience && experience && (
 					<details class="path-details path-step__details">
@@ -50,7 +50,7 @@ const {
 			</span>
 			<article class="path-step__card path-step__card--desktop">
 				<h3 class="path-step__title type-h3">{title}</h3>
-				<p class="path-step__duration">{duration}</p>
+				{duration && <p class="path-step__duration">{duration}</p>}
 				{summary && <p class="path-step__summary">{summary}</p>}
 				{showExperience && experience && (
 					<details class="path-details path-step__details">

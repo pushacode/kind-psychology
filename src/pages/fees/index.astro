@@ -1,72 +1,191 @@
 ---
-import ContentSection from "../../components/patterns/ContentSection.astro";
+import { ArrowRight } from "lucide-astro";
+import PolicySection from "../../components/patterns/PolicySection.astro";
+import SplitSection from "../../components/patterns/SplitSection.astro";
+import Button from "../../components/ui/Button.astro";
+import EditorialHeading from "../../components/ui/EditorialHeading.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import PageCta from "../../components/site/PageCta.astro";
 import PageIntro from "../../components/site/PageIntro.astro";
-import {
-	feesContentHeadings,
-	feesPageIntro,
-	feesPageTitle,
-	feesSections,
-	feesSeoH1,
-} from "../../data/staging-copy";
+import { CTA_CONSULT, feesPage } from "../../data/staging-copy";
 ---
 
 <SiteLayout
-	title="Autism assessment & psychotherapy fees in Toronto"
-	description="Assessment fees ($1,650–$5,500), therapy fees ($275/clinical hour), extended health insurance, OAP coverage, and cancellation policy at Kind Psychology."
+	title="Psychological assessment and therapy fees"
+	description="Transparent assessment fees ($1,650–$5,500), therapy fees ($275 for 50 minutes), insurance billing rules, OAP funding, and 48-hour cancellation policy at Kind Psychology."
 >
 	<PageIntro
-		seoH1={feesSeoH1}
-		h1Strong={feesPageTitle.strong}
-		h1Muted={feesPageTitle.muted}
-		lead={feesPageIntro}
+		seoH1={feesPage.seoH1}
+		h1Strong={feesPage.displayTitleStrong}
+		h1Muted={feesPage.displayTitleMuted}
+		byline={feesPage.byline}
+		lead={feesPage.lead}
+		ctaHref="/contact/"
+		ctaLabel={CTA_CONSULT}
 	/>
 
-	<ContentSection
-		headingStrong={feesContentHeadings.assessment.strong}
-		headingMuted={feesContentHeadings.assessment.muted}
-		body={feesSections.assessment}
+	<SplitSection id="assessment-fees" labelledBy="assessment-fees-heading">
+		<div slot="intro">
+			<p class="home-section-eyebrow">Assessments</p>
+			<EditorialHeading id="assessment-fees-heading" strong="Assessment fees" muted="." />
+			<div class="mt-5">
+				<Button
+					href="/assessments/#assessment-types"
+					variant="link"
+					class="!inline-flex items-center gap-1.5 !text-base"
+				>
+					Compare the assessment types
+					<ArrowRight size={16} stroke-width={2} aria-hidden="true" />
+				</Button>
+			</div>
+		</div>
+
+		<div class="space-y-8">
+			<div class="overflow-hidden rounded-xl border border-input/30 bg-card">
+				<table class="w-full border-collapse text-left text-sm sm:text-base">
+					<thead>
+						<tr class="border-b border-input/25 bg-secondary/40 text-xs uppercase tracking-wider text-primary">
+							<th class="px-4 py-3 font-semibold">Assessment</th>
+							<th class="px-4 py-3 text-right font-semibold">Fee</th>
+						</tr>
+					</thead>
+					<tbody class="divide-y divide-input/20">
+						{
+							feesPage.assessmentTable.map((row) => (
+								<tr>
+									<td class="px-4 py-3 text-foreground">{row.name}</td>
+									<td class="whitespace-nowrap px-4 py-3 text-right font-semibold text-primary">
+										{row.fee}
+									</td>
+								</tr>
+							))
+						}
+					</tbody>
+				</table>
+			</div>
+
+			<div class="text-base leading-relaxed text-muted-foreground">
+				<h3 class="type-h3 text-foreground">What the fee includes</h3>
+				<ul class="mt-3 list-disc space-y-2 pl-5">
+					{feesPage.whatFeeIncludes.map((item) => <li>{item}</li>)}
+				</ul>
+				<p class="mt-4">{feesPage.whatFeeIncludesNote}</p>
+			</div>
+		</div>
+	</SplitSection>
+
+	<SplitSection id="therapy-fees" labelledBy="therapy-fees-heading">
+		<div slot="intro">
+			<p class="home-section-eyebrow">Therapy & coaching</p>
+			<EditorialHeading
+				id="therapy-fees-heading"
+				strong="Therapy and parent"
+				muted=" coaching fees."
+			/>
+		</div>
+
+		<div class="space-y-4">
+			<div class="overflow-hidden rounded-xl border border-input/30 bg-card">
+				<table class="w-full border-collapse text-left text-sm sm:text-base">
+					<thead>
+						<tr class="border-b border-input/25 bg-secondary/40 text-xs uppercase tracking-wider text-primary">
+							<th class="px-4 py-3 font-semibold">Session</th>
+							<th class="px-4 py-3 text-right font-semibold">Fee</th>
+						</tr>
+					</thead>
+					<tbody class="divide-y divide-input/20">
+						{
+							feesPage.therapyTable.map((row) => (
+								<tr>
+									<td class="px-4 py-3 text-foreground">{row.name}</td>
+									<td class="whitespace-nowrap px-4 py-3 text-right font-semibold text-primary">
+										{row.fee}
+									</td>
+								</tr>
+							))
+						}
+					</tbody>
+				</table>
+			</div>
+			<p class="text-base leading-relaxed text-muted-foreground">{feesPage.therapyTableNote}</p>
+		</div>
+	</SplitSection>
+
+	<SplitSection id="insurance" labelledBy="insurance-heading">
+		<div slot="intro">
+			<p class="home-section-eyebrow">Benefits & receipts</p>
+			<EditorialHeading id="insurance-heading" strong="Insurance coverage" muted="." />
+		</div>
+
+		<div class="space-y-8 text-base leading-relaxed text-muted-foreground">
+			<div class="space-y-4">
+				{feesPage.insuranceParagraphs.map((p) => <p>{p}</p>)}
+			</div>
+
+			<div>
+				<h3 class="type-h3 text-foreground">What to ask your insurance provider</h3>
+				<ul class="mt-3 list-disc space-y-2 pl-5">
+					{feesPage.questionsForInsurer.map((q) => <li>{q}</li>)}
+				</ul>
+			</div>
+
+			<div class="space-y-4">
+				<h3 class="type-h3 text-foreground">Whose name goes on the receipt</h3>
+				<p>{feesPage.receiptIntro}</p>
+				<div class="overflow-hidden rounded-xl border border-input/30 bg-card">
+					<table class="w-full border-collapse text-left text-sm sm:text-base">
+						<thead>
+							<tr class="border-b border-input/25 bg-secondary/40 text-xs uppercase tracking-wider text-primary">
+								<th class="px-4 py-3 font-semibold">Appointment</th>
+								<th class="px-4 py-3 font-semibold">Can be billed under</th>
+							</tr>
+						</thead>
+						<tbody class="divide-y divide-input/20">
+							{
+								feesPage.receiptTable.map((row) => (
+									<tr>
+										<td class="px-4 py-3 text-foreground">{row.appointment}</td>
+										<td class="px-4 py-3 text-muted-foreground">{row.billedUnder}</td>
+									</tr>
+								))
+							}
+						</tbody>
+					</table>
+				</div>
+				<p class="text-sm">{feesPage.receiptNote}</p>
+			</div>
+		</div>
+	</SplitSection>
+
+	<PolicySection
+		id="oap"
+		eyebrow="Funding"
+		headingStrong={feesPage.oap.headingStrong}
+		headingMuted={feesPage.oap.headingMuted}
+		paragraphs={feesPage.oap.paragraphs}
+		linkHref={feesPage.oap.linkHref}
+		linkLabel={feesPage.oap.linkLabel}
 	/>
-	<ContentSection
-		headingStrong={feesContentHeadings.covers.strong}
-		headingMuted={feesContentHeadings.covers.muted}
-		body={feesSections.covers}
+
+	<PolicySection
+		id="payment"
+		eyebrow="Billing"
+		headingStrong={feesPage.payment.headingStrong}
+		headingMuted={feesPage.payment.headingMuted}
+		paragraphs={feesPage.payment.paragraphs}
 	/>
-	<ContentSection
-		headingStrong={feesContentHeadings.therapy.strong}
-		headingMuted={feesContentHeadings.therapy.muted}
-		body={feesSections.therapy}
-	/>
-	<ContentSection
-		headingStrong={feesContentHeadings.coverage.strong}
-		headingMuted={feesContentHeadings.coverage.muted}
-		body={feesSections.coverage}
-	/>
-	<ContentSection
-		headingStrong={feesContentHeadings.receipts.strong}
-		headingMuted={feesContentHeadings.receipts.muted}
-		body={feesSections.receipts}
-	/>
-	<ContentSection
-		headingStrong={feesContentHeadings.payment.strong}
-		headingMuted={feesContentHeadings.payment.muted}
-		body={feesSections.payment}
-	/>
-	<ContentSection
-		headingStrong={feesContentHeadings.cancellations.strong}
-		headingMuted={feesContentHeadings.cancellations.muted}
-		body={feesSections.cancellations}
-	/>
-	<ContentSection
-		headingStrong={feesContentHeadings.tax.strong}
-		headingMuted={feesContentHeadings.tax.muted}
-		body={feesSections.tax}
+
+	<PolicySection
+		id="cancellations"
+		eyebrow="Policies"
+		headingStrong={feesPage.cancellations.headingStrong}
+		headingMuted={feesPage.cancellations.headingMuted}
+		paragraphs={feesPage.cancellations.paragraphs}
 	/>
 
 	<PageCta
-		headingStrong="Questions about fees"
-		headingMuted=" or coverage?"
-		body="Book a complimentary 15-minute phone consultation to talk through service scope and expected costs before committing."
+		headingStrong={feesPage.cta.headingStrong}
+		headingMuted={feesPage.cta.headingMuted}
+		body={feesPage.cta.body}
 	/>
 </SiteLayout>

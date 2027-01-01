@@ -1,53 +1,106 @@
 ---
-import ContentSection from "../../components/patterns/ContentSection.astro";
+import PolicySection from "../../components/patterns/PolicySection.astro";
+import SplitSection from "../../components/patterns/SplitSection.astro";
+import TopicStack from "../../components/patterns/TopicStack.astro";
+import EditorialHeading from "../../components/ui/EditorialHeading.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import AffiliationsSection from "../../components/site/AffiliationsSection.astro";
 import MeetProvider from "../../components/site/MeetProvider.astro";
 import PageCta from "../../components/site/PageCta.astro";
 import PageIntro from "../../components/site/PageIntro.astro";
-import { CPBAO_LICENSE } from "../../data/site";
-import { aboutContentHeadings, aboutPageTitle, aboutSections } from "../../data/staging-copy";
+import { aboutPage } from "../../data/staging-copy";
 ---
 
 <SiteLayout
-	title="Dr. Hilary Scott-Row, C.Psych."
-	description="About Dr. Hilary Scott-Row, C.Psych. (CPBAO #400054), Licensed Clinical and School Psychologist at Kind Psychology in Toronto."
+	title="Dr. Hilary Scott-Row, Clinical and School Psychologist"
+	description="About Dr. Hilary Scott-Row, C.Psych. (CPBAO #400054), Clinical and School Psychologist at Kind Psychology in Toronto."
 >
 	<PageIntro
-		eyebrow="About"
-		h1Strong={aboutPageTitle.strong}
-		h1Muted={aboutPageTitle.muted}
-		lead={`Licensed Clinical and School Psychologist · CPBAO License #${CPBAO_LICENSE}`}
+		seoH1={aboutPage.seoH1}
+		h1Strong={aboutPage.displayTitleStrong}
+		h1Muted={aboutPage.displayTitleMuted}
+		byline={aboutPage.byline}
 	/>
 
 	<MeetProvider />
 
-	<ContentSection
-		headingStrong={aboutContentHeadings.registration.strong}
-		headingMuted={aboutContentHeadings.registration.muted}
-		body={aboutSections.registration}
+	<SplitSection id="how-dr-hilary-works" labelledBy="how-she-works-heading">
+		<div slot="intro">
+			<p class="home-section-eyebrow">Clinical approach</p>
+			<EditorialHeading id="how-she-works-heading" strong="How Dr. Hilary" muted=" works." />
+		</div>
+		<TopicStack items={aboutPage.howSheWorks} />
+	</SplitSection>
+
+	<PolicySection
+		id="experience"
+		eyebrow="Background"
+		headingStrong={aboutPage.experience.headingStrong}
+		headingMuted={aboutPage.experience.headingMuted}
+		paragraphs={aboutPage.experience.paragraphs}
+		list={aboutPage.experience.list}
 	/>
-	<ContentSection
-		headingStrong={aboutContentHeadings.training.strong}
-		headingMuted={aboutContentHeadings.training.muted}
-		body={aboutSections.training}
+
+	<PolicySection
+		id="training"
+		eyebrow="Methods & tools"
+		headingStrong={aboutPage.training.headingStrong}
+		headingMuted={aboutPage.training.headingMuted}
+		paragraphs={aboutPage.training.paragraphs}
 	/>
-	<ContentSection
-		headingStrong={aboutContentHeadings.approaches.strong}
-		headingMuted={aboutContentHeadings.approaches.muted}
-		body={aboutSections.approaches}
-	/>
-	<ContentSection
-		headingStrong={aboutContentHeadings.experience.strong}
-		headingMuted={aboutContentHeadings.experience.muted}
-		body={aboutSections.experience}
-	/>
+
+	<SplitSection id="registration" labelledBy="registration-heading">
+		<div slot="intro">
+			<p class="home-section-eyebrow">Credentials</p>
+			<EditorialHeading
+				id="registration-heading"
+				strong="Registration and"
+				muted=" memberships."
+			/>
+		</div>
+		<div class="space-y-4 text-base leading-relaxed text-muted-foreground">
+			<p>
+				Dr. Hilary Scott-Row is registered as a psychologist with the College of Psychologists and
+				Behaviour Analysts of Ontario (CPBAO), registration number 400054. Her areas of practice are
+				clinical and school psychology, working with children and adolescents. You can confirm her
+				registration on the{" "}
+				<a
+					href="https://cpbao.ca/"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="font-semibold text-primary underline underline-offset-4"
+				>
+					College’s website
+				</a>
+				.
+			</p>
+			<p>She is also a member of the Ontario Psychological Association (OPA).</p>
+		</div>
+	</SplitSection>
 
 	<AffiliationsSection />
 
+	<PolicySection
+		id="why-kind"
+		eyebrow="Our name"
+		headingStrong={aboutPage.whyKind.headingStrong}
+		headingMuted={aboutPage.whyKind.headingMuted}
+		paragraphs={aboutPage.whyKind.paragraphs}
+	/>
+
+	<PolicySection
+		id="privacy"
+		eyebrow="Confidentiality"
+		headingStrong={aboutPage.privacy.headingStrong}
+		headingMuted={aboutPage.privacy.headingMuted}
+		paragraphs={aboutPage.privacy.paragraphs}
+		linkHref={aboutPage.privacy.linkHref}
+		linkLabel={aboutPage.privacy.linkLabel}
+	/>
+
 	<PageCta
-		headingStrong="Want to connect"
-		headingMuted=" with Dr. Hilary?"
-		body="Schedule a complimentary 15-minute phone call to ask questions and see if Kind Psychology is the right fit for your family."
+		headingStrong={aboutPage.cta.headingStrong}
+		headingMuted={aboutPage.cta.headingMuted}
+		body={aboutPage.cta.body}
 	/>
 </SiteLayout>

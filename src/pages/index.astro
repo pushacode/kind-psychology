@@ -1,63 +1,161 @@
 ---
 import LocalBusinessJsonLd from "../components/seo/LocalBusinessJsonLd.astro";
 import WebSiteJsonLd from "../components/seo/WebSiteJsonLd.astro";
+import FaqList from "../components/patterns/FaqList.astro";
+import PolicySection from "../components/patterns/PolicySection.astro";
+import ProcessTimeline from "../components/patterns/ProcessTimeline.astro";
+import SplitSection from "../components/patterns/SplitSection.astro";
+import Button from "../components/ui/Button.astro";
+import Container from "../components/ui/Container.astro";
+import EditorialHeading from "../components/ui/EditorialHeading.astro";
+import Section from "../components/ui/Section.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import AssessmentPath from "../components/site/AssessmentPath.astro";
 import HeroHome from "../components/site/HeroHome.astro";
-import HomeBookCta from "../components/site/HomeBookCta.astro";
-import HomeParentWorries from "../components/site/HomeParentWorries.astro";
-import HomeServiceTeaser from "../components/site/HomeServiceTeaser.astro";
 import MeetProvider from "../components/site/MeetProvider.astro";
 import TwoRoutes from "../components/site/TwoRoutes.astro";
+import { CLINIC_CONTACT } from "../data/site";
 import {
-	feesTeaserHeading,
-	homeFeesHighlights,
-	homeFeesTeaser,
-	homePsychotherapyTeaser,
-	homeTherapyHighlights,
-	therapyTeaserHeading,
+	CTA_CONSULT,
+	homeGettingStartedNote,
+	homeGettingStartedSteps,
+	homeParentFaq,
+	homeSections,
+	homeYouthFaq,
+	homeYouthFaqIntro,
 } from "../data/staging-copy";
 ---
 
 <SiteLayout
 	title="Kind Psychology"
-	description="Strengths-based child autism assessments, psychological assessments, therapy, and parent support in Toronto and virtual across Ontario."
+	description="Strengths-based, family-focused and neuro-affirming psychological assessments, autism services, and therapy for children and teens in Toronto and online across Ontario."
 >
 	<WebSiteJsonLd slot="head" />
 	<LocalBusinessJsonLd slot="head" />
+
 	<HeroHome />
 
 	<TwoRoutes />
 
-	<HomeParentWorries />
+	<PolicySection
+		id="assessments-overview"
+		eyebrow="Assessments"
+		headingStrong={homeSections.assessments.headingStrong}
+		headingMuted={homeSections.assessments.headingMuted}
+		paragraphs={homeSections.assessments.paragraphs}
+		linkHref={homeSections.assessments.linkHref}
+		linkLabel={homeSections.assessments.linkLabel}
+	/>
 
-	<AssessmentPath variant="short" />
+	<PolicySection
+		id="therapy-overview"
+		eyebrow="Therapy"
+		headingStrong={homeSections.therapy.headingStrong}
+		headingMuted={homeSections.therapy.headingMuted}
+		paragraphs={homeSections.therapy.paragraphs}
+		linkHref={homeSections.therapy.linkHref}
+		linkLabel={homeSections.therapy.linkLabel}
+	/>
 
-	<HomeServiceTeaser
-		id="psychotherapy-teaser"
-		eyebrow="Ongoing support"
-		headingStrong={therapyTeaserHeading.strong}
-		headingMuted={therapyTeaserHeading.muted}
-		body={homePsychotherapyTeaser}
-		href="/psychotherapy/"
-		linkLabel="Explore therapy"
-		highlights={homeTherapyHighlights}
-		variant="therapy"
+	<PolicySection
+		id="autism-overview"
+		eyebrow="Autism services"
+		headingStrong={homeSections.autism.headingStrong}
+		headingMuted={homeSections.autism.headingMuted}
+		paragraphs={homeSections.autism.paragraphs}
+		linkHref={homeSections.autism.linkHref}
+		linkLabel={homeSections.autism.linkLabel}
+	/>
+
+	<FaqList
+		id="parent-questions"
+		eyebrow="For parents"
+		headingStrong="What parents"
+		headingMuted=" often ask."
+		items={homeParentFaq}
+	/>
+
+	<FaqList
+		id="youth-questions"
+		eyebrow="For youth"
+		headingStrong="What kids and teens"
+		headingMuted=" wonder."
+		intro={homeYouthFaqIntro}
+		items={homeYouthFaq}
 	/>
 
 	<MeetProvider compact />
 
-	<HomeServiceTeaser
-		id="fee-teaser"
+	<Section
+		tone="background"
+		class="border-t border-primary/8"
+		id="getting-started"
+		aria-labelledby="getting-started-heading"
+	>
+		<Container>
+			<div class="rounded-2xl border border-primary/14 bg-card p-6 shadow-sm sm:p-10">
+				<div class="mb-8 max-w-[42.5rem]">
+					<p class="home-section-eyebrow">First steps</p>
+					<EditorialHeading
+						id="getting-started-heading"
+						strong="How to get started"
+						muted="."
+					/>
+				</div>
+
+				<ProcessTimeline
+					variant="short"
+					steps={homeGettingStartedSteps}
+					ariaLabel="How to get started"
+				/>
+
+				<div class="mt-8 border-t border-input/25 pt-6 text-center">
+					<p class="mx-auto max-w-2xl text-sm leading-relaxed text-muted-foreground">
+						{homeGettingStartedNote}
+					</p>
+					<div class="mt-6">
+						<Button href="/contact/">{CTA_CONSULT}</Button>
+					</div>
+				</div>
+			</div>
+		</Container>
+	</Section>
+
+	<PolicySection
+		id="fees-overview"
 		eyebrow="Transparent fees"
-		headingStrong={feesTeaserHeading.strong}
-		headingMuted={feesTeaserHeading.muted}
-		body={homeFeesTeaser}
-		href="/fees/"
-		linkLabel="See fees and coverage"
-		highlights={homeFeesHighlights}
-		variant="fees"
+		headingStrong={homeSections.fees.headingStrong}
+		headingMuted={homeSections.fees.headingMuted}
+		paragraphs={homeSections.fees.paragraphs}
+		linkHref={homeSections.fees.linkHref}
+		linkLabel={homeSections.fees.linkLabel}
 	/>
 
-	<HomeBookCta />
+	<SplitSection id="visit" labelledBy="visit-heading">
+		<div slot="intro">
+			<p class="home-section-eyebrow">Toronto & Ontario-wide</p>
+			<EditorialHeading
+				id="visit-heading"
+				strong={homeSections.visit.headingStrong}
+				muted={homeSections.visit.headingMuted}
+			/>
+		</div>
+		<div class="space-y-4 text-base leading-relaxed text-muted-foreground">
+			{homeSections.visit.paragraphs.map((p) => <p>{p}</p>)}
+			<div class="rounded-xl border border-input/30 bg-card p-5 text-sm">
+				{homeSections.visit.hours.map((line) => <p class="font-medium text-foreground">{line}</p>)}
+				<p class="mt-2">
+					Phone:{" "}
+					<a
+						href={CLINIC_CONTACT.phoneHref}
+						class="font-semibold text-primary underline underline-offset-4"
+					>
+						(647) 961-KIND (5463)
+					</a>
+				</p>
+			</div>
+			<div class="pt-2">
+				<Button href="/contact/">{CTA_CONSULT}</Button>
+			</div>
+		</div>
+	</SplitSection>
 </SiteLayout>
