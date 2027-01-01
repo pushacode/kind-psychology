@@ -1,11 +1,7 @@
-/**
- * Kind Psychology privacy policy — aligned to public/legal/kind-psychology-privacy-policy.pdf
- */
+/** Kind Psychology privacy policy — site copy for /privacy/ */
 
 export const privacyPolicyMeta = {
-	effectiveLabel: "Last updated: January 2026",
-	pdfPath: "/legal/kind-psychology-privacy-policy.pdf",
-	pdfLabel: "Download privacy policy (PDF)",
+	effectiveLabel: "Last updated: January 2027",
 	intro:
 		"At Kind Psychology, we treat the confidentiality and security of personal information with the highest level of priority, adhering strictly to all applicable privacy legislation and professional standards. The privacy of your information, and/or that of your child, is very important to us. We use appropriate protections when collecting, using, and disclosing personal information.",
 	introSecondary:
