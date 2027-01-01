@@ -32,7 +32,7 @@ const useThreeCols = columns === 3 || (!columns && (items.length === 3 || items.
 </ul>
 
 <style>
-	.check-grid {
+	:global(.check-grid) {
 		display: grid;
 		gap: 0.625rem;
 		list-style: none;
@@ -40,10 +40,43 @@ const useThreeCols = columns === 3 || (!columns && (items.length === 3 || items.
 		padding: 0;
 	}
 
+	/* Cards directly after a paragraph: 24px mobile, 32px desktop */
+	:global(p + .check-grid),
+	:global(*:has(> p:last-child) + .check-grid) {
+		margin-top: calc(var(--spacing) * 6);
+	}
+
+	/* Cards directly after a heading: 28px mobile, 40px desktop */
+	:global(:is(h1, h2, h3, h4) + .check-grid),
+	:global(*:has(> :is(h1, h2, h3, h4):last-child) + .check-grid) {
+		margin-top: calc(var(--spacing) * 7);
+	}
+
+	/* Cards followed by a paragraph: 24px mobile, 32px desktop */
+	:global(.check-grid:has(+ p)),
+	:global(.check-grid:has(+ * > p:first-child)) {
+		margin-bottom: calc(var(--spacing) * 6);
+	}
+
 	@media (min-width: 640px) {
-		.check-grid {
+		:global(.check-grid) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			gap: 0.75rem;
+		}
+
+		:global(p + .check-grid),
+		:global(*:has(> p:last-child) + .check-grid) {
+			margin-top: calc(var(--spacing) * 8);
+		}
+
+		:global(:is(h1, h2, h3, h4) + .check-grid),
+		:global(*:has(> :is(h1, h2, h3, h4):last-child) + .check-grid) {
+			margin-top: calc(var(--spacing) * 10);
+		}
+
+		:global(.check-grid:has(+ p)),
+		:global(.check-grid:has(+ * > p:first-child)) {
+			margin-bottom: calc(var(--spacing) * 8);
 		}
 	}
 

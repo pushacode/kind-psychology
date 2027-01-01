@@ -67,8 +67,8 @@ import { CTA_CONSULT, feesPage } from "../../data/staging-copy";
 
 			<div class="text-base leading-relaxed text-muted-foreground">
 				<h3 class="type-h3 text-foreground">What the fee includes</h3>
-				<CheckGrid items={feesPage.whatFeeIncludes} columns={2} class="mt-4" />
-				<p class="mt-5">{feesPage.whatFeeIncludesNote}</p>
+				<CheckGrid items={feesPage.whatFeeIncludes} columns={2} />
+				<p>{feesPage.whatFeeIncludesNote}</p>
 			</div>
 		</div>
 	</SplitSection>
@@ -123,7 +123,7 @@ import { CTA_CONSULT, feesPage } from "../../data/staging-copy";
 
 			<div>
 				<h3 class="type-h3 text-foreground">What to ask your insurance provider</h3>
-				<CheckGrid items={feesPage.questionsForInsurer} columns={2} class="mt-4" />
+				<CheckGrid items={feesPage.questionsForInsurer} columns={2} />
 			</div>
 
 			<div class="space-y-4">

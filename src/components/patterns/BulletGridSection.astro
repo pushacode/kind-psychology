@@ -43,19 +43,24 @@ const labelId = id ?? headingStrong.toLowerCase().replace(/[^\w]+/g, "-");
 			{eyebrow && <p class="home-section-eyebrow">{eyebrow}</p>}
 			<EditorialHeading id={labelId} strong={headingStrong} muted={headingMuted} />
 			{
-				paragraphs.length > 0 && (
-					<div class="mt-4 space-y-3 text-base leading-relaxed text-muted-foreground sm:text-[1.0625rem]">
-						{paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-					</div>
-				)
+				paragraphs.map((paragraph, i) => (
+					<p
+						class:list={[
+							"text-base leading-relaxed text-muted-foreground sm:text-[1.0625rem]",
+							i === 0 ? "mt-4" : "mt-3",
+						]}
+					>
+						{paragraph}
+					</p>
+				))
 			}
 		</div>
 
-		<CheckGrid items={list} columns={columns} class="mt-6 sm:mt-7" />
+		<CheckGrid items={list} columns={columns} />
 
 		{
 			(afterList || (afterParagraphs && afterParagraphs.length > 0)) && (
-				<div class="mt-6 max-w-[48rem] space-y-3 text-base leading-relaxed text-muted-foreground sm:text-[1.0625rem]">
+				<div class="max-w-[48rem] space-y-3 text-base leading-relaxed text-muted-foreground sm:text-[1.0625rem]">
 					{afterList && <p>{afterList}</p>}
 					{afterParagraphs && afterParagraphs.map((paragraph) => <p>{paragraph}</p>)}
 				</div>
