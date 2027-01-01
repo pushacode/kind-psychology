@@ -8,7 +8,7 @@ import EditorialHeading from "../../components/ui/EditorialHeading.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import PageCta from "../../components/site/PageCta.astro";
 import PageIntro from "../../components/site/PageIntro.astro";
-import { CTA_CONSULT, feesPage } from "../../data/staging-copy";
+import { CTA_CONSULT, feesHeroIllustration, feesPage } from "../../data/staging-copy";
 ---
 
 <SiteLayout
@@ -23,6 +23,7 @@ import { CTA_CONSULT, feesPage } from "../../data/staging-copy";
 		lead={feesPage.lead}
 		ctaHref="/contact/"
 		ctaLabel={CTA_CONSULT}
+		illustration={feesHeroIllustration}
 	/>
 
 	<SplitSection id="assessment-fees" labelledBy="assessment-fees-heading">

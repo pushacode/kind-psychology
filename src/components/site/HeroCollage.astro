@@ -56,34 +56,34 @@ const { primary, secondary, size = "default" } = Astro.props;
 <style>
 	.hero-collage {
 		position: relative;
-		aspect-ratio: 4 / 5;
-		min-height: 22rem;
+		aspect-ratio: 10 / 9;
+		min-height: 18rem;
 		width: 100%;
 	}
 
 	@media (min-width: 640px) {
 		.hero-collage {
-			min-height: 26rem;
+			min-height: 22rem;
 		}
 	}
 
 	.hero-collage--compact {
-		min-height: 13.5rem;
-		max-width: 17.5rem;
+		min-height: 14rem;
+		max-width: 20rem;
 		margin-inline: auto;
 	}
 
 	@media (min-width: 640px) {
 		.hero-collage--compact {
-			min-height: 15rem;
-			max-width: 19rem;
+			min-height: 16rem;
+			max-width: 22rem;
 		}
 	}
 
 	@media (min-width: 1024px) {
 		.hero-collage--compact {
-			min-height: 16.5rem;
-			max-width: 21rem;
+			min-height: 18rem;
+			max-width: 25rem;
 			margin-inline: 0;
 			margin-left: auto;
 		}
@@ -91,18 +91,18 @@ const { primary, secondary, size = "default" } = Astro.props;
 
 	.hero-collage__backdrop {
 		position: absolute;
-		inset: 6% 4% 8% 10%;
+		inset: 18% 13% 18% 13%;
 		border-radius: 1rem;
-		border: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
-		background-color: color-mix(in srgb, var(--color-card) 72%, var(--color-background));
+		border: 1px solid color-mix(in srgb, var(--color-primary) 10%, transparent);
+		background-color: color-mix(in srgb, var(--color-card) 55%, var(--color-background));
 		background-image: radial-gradient(
 			circle,
-			color-mix(in srgb, var(--color-primary) 14%, transparent) 1px,
+			color-mix(in srgb, var(--color-primary) 13%, transparent) 1px,
 			transparent 1px
 		);
 		background-size: 12px 12px;
-		box-shadow: 0 20px 50px -24px color-mix(in srgb, var(--color-primary) 35%, transparent);
-		transform: rotate(-1.5deg);
+		box-shadow: 0 16px 40px -24px color-mix(in srgb, var(--color-primary) 26%, transparent);
+		transform: rotate(-1.25deg);
 	}
 
 	.hero-collage__card {
@@ -119,32 +119,32 @@ const { primary, secondary, size = "default" } = Astro.props;
 	}
 
 	.hero-collage__card--room {
-		top: 4%;
+		top: 2%;
 		left: 0;
-		width: 72%;
+		width: 49%;
 		z-index: 1;
-		transform: rotate(-2.25deg);
+		transform: rotate(-2deg);
 	}
 
 	.hero-collage__card--provider {
 		right: 0;
 		bottom: 2%;
-		width: 54%;
+		width: 53%;
 		z-index: 2;
-		transform: rotate(2.5deg);
+		transform: rotate(2deg);
 	}
 
 	.hero-collage__chip {
 		position: absolute;
-		top: 0.75rem;
-		left: 0.75rem;
+		top: 0.5rem;
+		left: 0.5rem;
 		z-index: 2;
-		max-width: calc(100% - 1.5rem);
+		max-width: calc(100% - 1rem);
 		border-radius: 0.25rem;
 		background: color-mix(in srgb, var(--color-card) 94%, var(--color-background));
-		padding: 0.25rem 0.5rem;
+		padding: 0.1875rem 0.4375rem;
 		font-family: var(--font-sans);
-		font-size: 0.625rem;
+		font-size: 0.5625rem;
 		font-weight: 700;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;

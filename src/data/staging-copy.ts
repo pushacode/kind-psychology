@@ -17,11 +17,11 @@ export const homeHero = {
 
 export const homeHeroCollage = {
 	primary: {
-		chip: "347 Jane Street, Toronto",
-		src: "/therapy-room.webp",
-		alt: "Bright, calm assessment and therapy room at Kind Psychology",
-		width: 640,
-		height: 800,
+		chip: "Warm, calm care",
+		src: "/illustrations/home-conversation.webp",
+		alt: "Illustration of a child and psychologist talking warmly in comfortable armchairs",
+		width: 960,
+		height: 1200,
 	},
 	secondary: {
 		chip: "Dr. Hilary Scott-Row, C.Psych.",
@@ -35,11 +35,11 @@ export const homeHeroCollage = {
 
 export const assessmentHeroCollage = {
 	primary: {
-		chip: "West-end Toronto suite",
-		src: "/therapy-room.webp",
-		alt: "Bright, calm assessment room at Kind Psychology",
-		width: 640,
-		height: 800,
+		chip: "Strengths & needs",
+		src: "/illustrations/assessments-mind-map.webp",
+		alt: "Illustration of a child’s profile filled with symbols of learning, strengths and curiosity",
+		width: 960,
+		height: 1200,
 	},
 	secondary: {
 		chip: "Dr. Hilary Scott-Row, C.Psych.",
@@ -54,10 +54,10 @@ export const assessmentHeroCollage = {
 export const autismHeroCollage = {
 	primary: {
 		chip: "Neuro-affirming care",
-		src: "/therapy-room.webp",
-		alt: "Calm assessment and therapy room at Kind Psychology",
-		width: 640,
-		height: 800,
+		src: "/illustrations/autism-favourite-things.webp",
+		alt: "Illustration of a child wearing headphones looking up at a starry sky filled with favourite things",
+		width: 960,
+		height: 1200,
 	},
 	secondary: {
 		chip: "Dr. Hilary Scott-Row, C.Psych.",
@@ -71,11 +71,11 @@ export const autismHeroCollage = {
 
 export const psychotherapyHeroCollage = {
 	primary: {
-		chip: "In-person & virtual Ontario-wide",
-		src: "/therapy-room.webp",
-		alt: "Calm therapy room at Kind Psychology",
-		width: 640,
-		height: 800,
+		chip: "Whole-child therapy",
+		src: "/illustrations/therapy-untangling.webp",
+		alt: "Illustration of two people facing each other as tangled thoughts gently untangle into calm",
+		width: 960,
+		height: 1200,
 	},
 	secondary: {
 		chip: "Dr. Hilary Scott-Row, C.Psych.",
@@ -87,6 +87,22 @@ export const psychotherapyHeroCollage = {
 	},
 } as const;
 
+export const feesHeroIllustration = {
+	chip: "Clear, transparent fees",
+	src: "/illustrations/fees-watering.webp",
+	alt: "Illustration of a watering can nurturing a potted plant blooming with a heart",
+	width: 960,
+	height: 1200,
+} as const;
+
+export const aboutHeroIllustration = {
+	chip: "Kindness & clinical care",
+	src: "/illustrations/about-umbrella.webp",
+	alt: "Illustration of a caring adult holding an umbrella over a child wearing headphones in gentle rain",
+	width: 960,
+	height: 1200,
+} as const;
+
 export const homeStartCards = [
 	{
 		href: "/assessments/",
@@ -94,6 +110,10 @@ export const homeStartCards = [
 		description:
 			"An assessment gives you a clear picture of your child’s strengths and needs, along with practical recommendations for home and school.",
 		linkText: "Explore assessments",
+		image: {
+			src: "/illustrations/assessments-mind-map.webp",
+			alt: "Illustration of a child’s profile filled with symbols of learning, strengths and curiosity",
+		},
 	},
 	{
 		href: "/autism-assessment/",
@@ -101,6 +121,10 @@ export const homeStartCards = [
 		description:
 			"Find out how an autism assessment works, and what support looks like before and after a diagnosis.",
 		linkText: "Explore autism services",
+		image: {
+			src: "/illustrations/autism-favourite-things.webp",
+			alt: "Illustration of a child wearing headphones looking up at a starry sky filled with favourite things",
+		},
 	},
 	{
 		href: "/psychotherapy/",
@@ -108,6 +132,10 @@ export const homeStartCards = [
 		description:
 			"Therapy gives young people tools they can use and a place to be heard. Parent coaching gives you the same.",
 		linkText: "Explore therapy",
+		image: {
+			src: "/illustrations/therapy-untangling.webp",
+			alt: "Illustration of two people facing each other as tangled thoughts gently untangle into calm",
+		},
 	},
 ] as const;
 

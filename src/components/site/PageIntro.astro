@@ -1,4 +1,8 @@
 ---
+import IllustrationCard, {
+	type IllustrationCardProps,
+} from "../patterns/IllustrationCard.astro";
+import BrandAccent from "../ui/BrandAccent.astro";
 import Button from "../ui/Button.astro";
 import Container from "../ui/Container.astro";
 import Section from "../ui/Section.astro";
@@ -15,6 +19,7 @@ interface Props {
 	meta?: string;
 	ctaHref?: string;
 	ctaLabel?: string;
+	illustration?: IllustrationCardProps;
 }
 
 const {
@@ -28,50 +33,99 @@ const {
 	meta,
 	ctaHref,
 	ctaLabel,
+	illustration,
 } = Astro.props;
 
 const useEditorial = Boolean(h1Strong);
 const titleStrong = h1Strong ?? h1 ?? "";
 ---
 
-<Section class="!pb-12 sm:!pb-16">
-	<Container width="prose">
-		{
-			seoH1 ? (
-				<>
-					<h1 class="home-section-eyebrow">{seoH1}</h1>
-					{useEditorial ? (
-						<p class="type-editorial type-editorial--page">
-							<span class="type-editorial__strong">{titleStrong}</span>
-							<span class="type-editorial__muted">{h1Muted}</span>
-						</p>
-					) : (
-						<p class="type-h1">{titleStrong}</p>
-					)}
-				</>
-			) : (
-				<>
-					{eyebrow && <p class="home-section-eyebrow">{eyebrow}</p>}
-					{useEditorial ? (
-						<h1 class="type-editorial type-editorial--page">
-							<span class="type-editorial__strong">{titleStrong}</span>
-							<span class="type-editorial__muted">{h1Muted}</span>
-						</h1>
-					) : (
-						<h1 class="type-h1">{titleStrong}</h1>
-					)}
-				</>
-			)
-		}
-		{byline && <p class="mt-4 text-lg font-medium text-primary sm:text-xl">{byline}</p>}
-		{lead && <p class="type-lead mt-5 text-muted-foreground">{lead}</p>}
-		{meta && <p class="mt-5 text-sm text-muted-foreground">{meta}</p>}
-		{
-			ctaHref && ctaLabel && (
-				<div class="mt-7">
-					<Button href={ctaHref}>{ctaLabel}</Button>
+{
+	illustration ? (
+		<Section
+			tone="background"
+			pad={false}
+			class="relative overflow-hidden border-b border-primary/8 pb-10 pt-8 sm:pb-14 sm:pt-10"
+		>
+			<BrandAccent position="top-right" />
+			<Container class="relative z-[1]">
+				<div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-center lg:gap-12">
+					<div class="max-w-[42.5rem]">
+						{seoH1 ? (
+							<>
+								<h1 class="home-section-eyebrow">{seoH1}</h1>
+								{useEditorial ? (
+									<p class="type-editorial type-editorial--page">
+										<span class="type-editorial__strong">{titleStrong}</span>
+										<span class="type-editorial__muted">{h1Muted}</span>
+									</p>
+								) : (
+									<p class="type-h1">{titleStrong}</p>
+								)}
+							</>
+						) : (
+							<>
+								{eyebrow && <p class="home-section-eyebrow">{eyebrow}</p>}
+								{useEditorial ? (
+									<h1 class="type-editorial type-editorial--page">
+										<span class="type-editorial__strong">{titleStrong}</span>
+										<span class="type-editorial__muted">{h1Muted}</span>
+									</h1>
+								) : (
+									<h1 class="type-h1">{titleStrong}</h1>
+								)}
+							</>
+						)}
+						{byline && <p class="mt-4 text-lg font-medium text-primary sm:text-xl">{byline}</p>}
+						{lead && <p class="type-lead mt-4 text-muted-foreground sm:mt-5">{lead}</p>}
+						{meta && <p class="mt-5 text-sm text-muted-foreground">{meta}</p>}
+						{ctaHref && ctaLabel && (
+							<div class="mt-6 sm:mt-8">
+								<Button href={ctaHref}>{ctaLabel}</Button>
+							</div>
+						)}
+					</div>
+					<IllustrationCard {...illustration} />
 				</div>
-			)
-		}
-	</Container>
-</Section>
+			</Container>
+		</Section>
+	) : (
+		<Section class="!pb-12 sm:!pb-16">
+			<Container width="prose">
+				{seoH1 ? (
+					<>
+						<h1 class="home-section-eyebrow">{seoH1}</h1>
+						{useEditorial ? (
+							<p class="type-editorial type-editorial--page">
+								<span class="type-editorial__strong">{titleStrong}</span>
+								<span class="type-editorial__muted">{h1Muted}</span>
+							</p>
+						) : (
+							<p class="type-h1">{titleStrong}</p>
+						)}
+					</>
+				) : (
+					<>
+						{eyebrow && <p class="home-section-eyebrow">{eyebrow}</p>}
+						{useEditorial ? (
+							<h1 class="type-editorial type-editorial--page">
+								<span class="type-editorial__strong">{titleStrong}</span>
+								<span class="type-editorial__muted">{h1Muted}</span>
+							</h1>
+						) : (
+							<h1 class="type-h1">{titleStrong}</h1>
+						)}
+					</>
+				)}
+				{byline && <p class="mt-4 text-lg font-medium text-primary sm:text-xl">{byline}</p>}
+				{lead && <p class="type-lead mt-5 text-muted-foreground">{lead}</p>}
+				{meta && <p class="mt-5 text-sm text-muted-foreground">{meta}</p>}
+				{ctaHref && ctaLabel && (
+					<div class="mt-7">
+						<Button href={ctaHref}>{ctaLabel}</Button>
+					</div>
+				)}
+			</Container>
+		</Section>
+	)
+}

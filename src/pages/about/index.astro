@@ -9,7 +9,7 @@ import AffiliationsSection from "../../components/site/AffiliationsSection.astro
 import MeetProvider from "../../components/site/MeetProvider.astro";
 import PageCta from "../../components/site/PageCta.astro";
 import PageIntro from "../../components/site/PageIntro.astro";
-import { aboutPage } from "../../data/staging-copy";
+import { aboutHeroIllustration, aboutPage } from "../../data/staging-copy";
 ---
 
 <SiteLayout
@@ -21,6 +21,7 @@ import { aboutPage } from "../../data/staging-copy";
 		h1Strong={aboutPage.displayTitleStrong}
 		h1Muted={aboutPage.displayTitleMuted}
 		byline={aboutPage.byline}
+		illustration={aboutHeroIllustration}
 	/>
 
 	<MeetProvider />

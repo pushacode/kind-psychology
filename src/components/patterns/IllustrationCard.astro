@@ -1,0 +1,140 @@
+---
+export interface IllustrationCardProps {
+	src: string;
+	alt: string;
+	chip?: string;
+	width?: number;
+	height?: number;
+	loading?: "eager" | "lazy";
+}
+
+interface Props extends IllustrationCardProps {
+	class?: string;
+}
+
+const {
+	src,
+	alt,
+	chip,
+	width = 960,
+	height = 1200,
+	loading = "eager",
+	class: className = "",
+} = Astro.props;
+---
+
+<div class:list={["illustration-card-wrap", className]}>
+	<div class="illustration-card-backdrop" aria-hidden="true"></div>
+	<figure class="illustration-card">
+		{chip && <span class="illustration-card__chip">{chip}</span>}
+		<div class="illustration-card__media">
+			<img
+				src={src}
+				alt={alt}
+				width={width}
+				height={height}
+				class="illustration-card__img"
+				loading={loading}
+				decoding="async"
+			/>
+		</div>
+	</figure>
+</div>
+
+<style>
+	.illustration-card-wrap {
+		position: relative;
+		width: 100%;
+		max-width: 14.5rem;
+		margin-inline: auto;
+	}
+
+	@media (min-width: 1024px) {
+		.illustration-card-wrap {
+			max-width: 16.5rem;
+			margin-inline: 0;
+			margin-left: auto;
+		}
+	}
+
+	.illustration-card-backdrop {
+		position: absolute;
+		inset: 4% -3% -3% 5%;
+		border-radius: 1rem;
+		border: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
+		background-color: color-mix(in srgb, var(--color-card) 72%, var(--color-background));
+		background-image: radial-gradient(
+			circle,
+			color-mix(in srgb, var(--color-primary) 14%, transparent) 1px,
+			transparent 1px
+		);
+		background-size: 12px 12px;
+		box-shadow: 0 20px 50px -24px color-mix(in srgb, var(--color-primary) 30%, transparent);
+		transform: rotate(1.75deg);
+	}
+
+	.illustration-card {
+		position: relative;
+		z-index: 1;
+		margin: 0;
+		overflow: hidden;
+		border-radius: 0.875rem;
+		border: 1px solid color-mix(in srgb, var(--color-card) 80%, var(--color-input));
+		background: var(--color-card);
+		box-shadow:
+			0 1px 0 color-mix(in srgb, white 90%, transparent) inset,
+			0 18px 40px -16px color-mix(in srgb, var(--color-primary) 26%, transparent),
+			0 4px 12px -4px color-mix(in srgb, var(--color-foreground) 10%, transparent);
+		transform: rotate(-1.25deg);
+	}
+
+	.illustration-card__chip {
+		position: absolute;
+		top: 0.625rem;
+		left: 0.625rem;
+		z-index: 2;
+		max-width: calc(100% - 1.25rem);
+		border-radius: 0.25rem;
+		background: color-mix(in srgb, var(--color-card) 94%, var(--color-background));
+		padding: 0.25rem 0.5rem;
+		font-family: var(--font-sans);
+		font-size: 0.625rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-primary);
+		box-shadow: 0 1px 2px color-mix(in srgb, var(--color-foreground) 8%, transparent);
+	}
+
+	.illustration-card__media {
+		aspect-ratio: 4 / 5;
+		background: var(--color-secondary);
+	}
+
+	.illustration-card__img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.illustration-card {
+			transition: transform 0.35s ease-out, box-shadow 0.35s ease-out;
+		}
+
+		@media (hover: hover) {
+			.illustration-card-wrap:hover .illustration-card {
+				transform: rotate(-0.5deg) translateY(-2px);
+			}
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.illustration-card-backdrop,
+		.illustration-card {
+			transform: none;
+		}
+	}
+</style>
